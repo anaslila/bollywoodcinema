@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Bollywood Cinema v1.12(j) — Studio Tycoon</title>
+  <title>Bollywood Cinema v1.12(k) — Studio Tycoon</title>
   
   <link rel="icon" type="image/jpeg" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <link rel="apple-touch-icon" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
@@ -206,7 +206,6 @@
       box-shadow: 0 4px 16px rgba(212, 175, 55, 0.45);
       white-space: nowrap;
     }
-    .btn-advance-mobile:active { transform: scale(0.96); }
 
     .mobile-footer-right-stats { display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
     .mobile-mini-badge {
@@ -289,8 +288,7 @@
 
     main.app-viewport { flex: 1; padding: 12px; max-width: 1300px; width: 100%; margin: 0 auto 120px auto; }
     .tab-view { display: none; }
-    .tab-view.active { display: block; animation: fadeIn 0.2s ease forwards; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-view.active { display: block; }
 
     .card { background: var(--bg-card); border: 1px solid var(--border-color-subtle); border-radius: 10px; padding: 14px; backdrop-filter: blur(12px); margin-bottom: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
     .card-title { font-family: var(--font-display); font-size: 1.05rem; color: var(--gold-bright); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
@@ -301,29 +299,33 @@
     .metric-lbl { font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
     .metric-num { font-size: 1.15rem; font-weight: 800; color: var(--text-main); }
 
+    /* ROCK-SOLID CHOICE BUTTONS — ZERO WIGGLE OR LAYOUT SHIFT */
     .curved-choice-btn {
       background: var(--bg-surface);
       border: 1.5px solid var(--border-color-subtle);
       color: var(--text-muted);
       padding: 6px 14px;
       border-radius: 20px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.78rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       user-select: none;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: none !important;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .curved-choice-btn:hover { border-color: var(--gold-primary); color: var(--text-main); transform: translateY(-1px); }
+    .curved-choice-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--text-main);
+    }
     .curved-choice-btn.active {
       background: var(--gold-gradient) !important;
       color: #0b0b0e !important;
       border-color: var(--gold-bright) !important;
       font-weight: 800 !important;
-      box-shadow: 0 2px 12px rgba(245, 197, 24, 0.45) !important;
-      transform: scale(1.03);
+      box-shadow: 0 2px 10px rgba(245, 197, 24, 0.35) !important;
     }
 
     .verdict-pill { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
@@ -416,7 +418,7 @@
       align-items: center;
       text-align: center;
       user-select: none;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
     .tile-card:hover { border-color: var(--gold-primary); }
     .tile-card.selected { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.14); box-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
@@ -517,7 +519,7 @@
 
     .theatre-run-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
     .theatre-run-card:hover { border-color: var(--gold-bright); }
-    .theatre-header { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+    .theatre-header { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
     .theatre-poster { width: 48px; height: 68px; border-radius: 5px; object-fit: cover; border: 1px solid var(--gold-primary); }
 
     .studios-intel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
@@ -607,7 +609,6 @@
       color: var(--text-main);
       cursor: pointer;
       margin-bottom: 8px;
-      transition: all 0.2s ease;
     }
     .event-choice-btn:hover {
       border-color: var(--gold-bright);
@@ -766,7 +767,7 @@
       </div>
     </section>
 
-    <!-- 2. NEW MOVIE PIPELINE TAB (8 STEPS — NO RESET FORM BUTTON) -->
+    <!-- 2. NEW MOVIE PIPELINE TAB (8 STEPS) -->
     <section id="tab-new-movie" class="tab-view">
       <div class="card">
         <div class="card-title">
@@ -784,12 +785,12 @@
           <div class="wizard-step-node" data-step="8"><span class="step-circle">8</span> Slate</div>
         </div>
 
-        <!-- STEP 1: SCRIPT, UNIVERSE, SET SCALE, VFX & POSTER -->
+        <!-- STEP 1: SCRIPT, UNIVERSE, DURATION, SET SCALE, VFX & POSTER -->
         <div class="pipeline-step-pane active" id="wizard-step-1">
           <div class="step-header-box">
             <span class="step-badge">Step 1 of 8</span>
-            <h3 class="step-heading">Script Concept, Sets & VFX Studios</h3>
-            <p class="step-subtext">Configure your production universe, project title, set scale, VFX studio, and genre.</p>
+            <h3 class="step-heading">Script Concept, Runtime, Sets & VFX</h3>
+            <p class="step-subtext">Configure your universe, title, movie runtime duration, set scale, VFX studio, and genre.</p>
           </div>
 
           <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Production Universe Model:</label>
@@ -818,6 +819,17 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
             <input type="text" id="movie-title" class="input-field" placeholder="Enter Movie Title..." style="flex:1; margin-bottom:0;">
             <button class="btn-outline" id="btn-random-title"><i class="fa-solid fa-dice"></i> Random Title</button>
+          </div>
+
+          <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Movie Runtime Duration (Longer = Higher Cost & +5% to +20% Hype):</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;" id="duration-pills">
+            <button class="curved-choice-btn" data-dur="1.0" onclick="setMovieDuration('1.0', this)"><i class="fa-regular fa-clock"></i> 1 hr (Base)</button>
+            <button class="curved-choice-btn" data-dur="1.5" onclick="setMovieDuration('1.5', this)"><i class="fa-regular fa-clock"></i> 1.30 hrs (+₹3Cr, +3% Hype)</button>
+            <button class="curved-choice-btn active" data-dur="2.0" onclick="setMovieDuration('2.0', this)"><i class="fa-regular fa-clock"></i> 2 hrs (+₹8Cr, +5% Hype)</button>
+            <button class="curved-choice-btn" data-dur="2.5" onclick="setMovieDuration('2.5', this)"><i class="fa-regular fa-clock"></i> 2.30 hrs (+₹18Cr, +9% Hype)</button>
+            <button class="curved-choice-btn" data-dur="3.0" onclick="setMovieDuration('3.0', this)"><i class="fa-regular fa-clock"></i> 3 hrs (+₹32Cr, +13% Hype)</button>
+            <button class="curved-choice-btn" data-dur="3.5" onclick="setMovieDuration('3.5', this)"><i class="fa-regular fa-clock"></i> 3.30 hrs (+₹50Cr, +17% Hype)</button>
+            <button class="curved-choice-btn" data-dur="4.0" onclick="setMovieDuration('4.0', this)"><i class="fa-regular fa-clock"></i> 4 hrs Epic (+₹75Cr, +20% Hype)</button>
           </div>
 
           <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Script Quality Tier:</label>
@@ -916,7 +928,7 @@
           <div class="step-header-box" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
               <span class="step-badge">Step 2 of 8</span>
-              <h3 class="step-heading">Star Cast & Ensemble</h3>
+              <h3 class="step-heading">Star Cast & Ensemble (Sorted by Highest Fee)</h3>
               <p class="step-subtext">Cast stars or launch a fresh debutant starting from 0 popularity & custom fee!</p>
             </div>
             <button class="btn-gold" style="font-size:0.74rem; padding:6px 12px;" onclick="openLaunchTalentModal('actor')">
@@ -931,7 +943,7 @@
           <div class="step-header-box" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
               <span class="step-badge">Step 3 of 8</span>
-              <h3 class="step-heading">Director & Visionary</h3>
+              <h3 class="step-heading">Director & Visionary (Sorted by Highest Fee)</h3>
               <p class="step-subtext">Select a visionary director or debut a new filmmaker.</p>
             </div>
             <button class="btn-gold" style="font-size:0.74rem; padding:6px 12px;" onclick="openLaunchTalentModal('director')">
@@ -965,7 +977,7 @@
             </button>
           </div>
 
-          <label style="font-size:0.78rem; font-weight:700;">Select Music Composer:</label>
+          <label style="font-size:0.78rem; font-weight:700;">Select Music Composer (Sorted by Highest Fee):</label>
           <div class="tiles-grid" id="composers-selection-grid"></div>
 
           <div style="margin-top:14px; margin-bottom:10px;">
@@ -996,7 +1008,7 @@
 
           <div id="singers-selection-section">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
-              <label style="font-size:0.78rem; font-weight:700;">Select Playback Singers:</label>
+              <label style="font-size:0.78rem; font-weight:700;">Select Playback Singers (Sorted by Highest Fee):</label>
               <button class="btn-outline" style="font-size:0.72rem; padding:4px 9px;" onclick="openLaunchTalentModal('singer')">
                 <i class="fa-solid fa-microphone"></i> Launch Singer
               </button>
@@ -1027,13 +1039,13 @@
           <div class="brand-tiles-grid" id="satellite-rights-grid"></div>
         </div>
 
-        <!-- STEP 7: TARGETED MARKETING (EXACT 100 RATIO & 350% SCALE) -->
+        <!-- STEP 7: TARGETED MARKETING (BUDGET-SCALED PRICES, SAME HYPE %) -->
         <div class="pipeline-step-pane" id="wizard-step-7">
           <div class="step-header-box" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
               <span class="step-badge">Step 7 of 8</span>
-              <h3 class="step-heading">Targeted Marketing Campaigns (100-Point Ratio)</h3>
-              <p class="step-subtext">Every campaign holds an exact ratio out of 100. Select all 26 campaigns to hit 100/100 Hype! Use Pre-Release Boost later to break past 100 for a Box Office Blast.</p>
+              <h3 class="step-heading">Targeted Marketing Campaigns</h3>
+              <p class="step-subtext">Campaign prices scale dynamically with your movie's production budget while keeping the exact hype ratio!</p>
             </div>
             <button class="btn-outline" style="font-size:0.72rem; padding:4px 10px;" onclick="selectAllMarketingCampaigns()">
               <i class="fa-solid fa-check-double"></i> Select All (100 Hype)
@@ -1123,7 +1135,7 @@
       <div class="card">
         <div class="card-title">
           <span><i class="fa-solid fa-ticket"></i> Live Theatrical Runs</span>
-          <span style="font-size:0.75rem; color:var(--text-muted);">Hype drives Cinema Screens; Zero Hype = Zero Screens!</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Boost Hype or Take Down from cinemas anytime!</span>
         </div>
         <div id="theatrical-runs-container">
           <p style="color:var(--text-muted); font-size:0.8rem;">No films currently running in cinema halls.</p>
@@ -1198,7 +1210,7 @@
     <section id="tab-stars" class="tab-view">
       <div class="card">
         <div class="card-title">
-          <span><i class="fa-solid fa-star"></i> Bollywood Talent Pool & Debutants</span>
+          <span><i class="fa-solid fa-star"></i> Bollywood Talent Pool & Debutants (Sorted by Fee)</span>
           <button class="btn-gold" style="font-size:0.74rem; padding:5px 12px;" onclick="openLaunchTalentModal('actor')">
             <i class="fa-solid fa-user-plus"></i> Launch New Talent
           </button>
@@ -1229,37 +1241,52 @@
       </div>
     </section>
 
-    <!-- 9. FINANCES & LOANS TAB -->
+    <!-- 9. FINANCES & LOANS TAB (100% STUDIO VALUATION LIMIT + FREE CUSTOM INPUTS) -->
     <section id="tab-finances" class="tab-view">
       <div class="card">
-        <div class="card-title"><i class="fa-solid fa-building-columns"></i> Studio Treasury & Credit Facility (Up to ₹500 Cr)</div>
+        <div class="card-title"><i class="fa-solid fa-building-columns"></i> Studio Treasury & Credit Facility (100% of Studio Valuation)</div>
         <div class="metrics-grid">
           <div class="metric-box"><div class="metric-lbl">Available Cash</div><div class="metric-num" id="fin-cash">₹50 Cr</div></div>
           <div class="metric-box"><div class="metric-lbl">Outstanding Debt</div><div class="metric-num" id="fin-debt">₹0</div></div>
+          <div class="metric-box"><div class="metric-lbl">Max Credit Limit (100%)</div><div class="metric-num" id="fin-max-loan" style="color:var(--gold-bright);">₹50 Cr</div></div>
           <div class="metric-box"><div class="metric-lbl">Weekly Interest</div><div class="metric-num" id="fin-interest">₹0 /wk</div></div>
         </div>
 
         <div style="margin-top:12px;">
-          <label style="font-size:0.78rem; font-weight:700; color:var(--gold-bright);">Take Studio Loan (1.5% weekly interest — cash can drop into negative if interest exceeds balance):</label>
+          <label style="font-size:0.78rem; font-weight:700; color:var(--gold-bright);">Quick Borrow Studio Loan (1.5% weekly interest):</label>
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
             <button class="btn-gold" onclick="takeStudioLoan(100000000)"><i class="fa-solid fa-hand-holding-dollar"></i> Borrow ₹10 Cr</button>
             <button class="btn-gold" onclick="takeStudioLoan(500000000)"><i class="fa-solid fa-hand-holding-dollar"></i> Borrow ₹50 Cr</button>
             <button class="btn-gold" onclick="takeStudioLoan(1000000000)"><i class="fa-solid fa-hand-holding-dollar"></i> Borrow ₹100 Cr</button>
-            <button class="btn-gold" onclick="takeStudioLoan(2500000000)"><i class="fa-solid fa-hand-holding-dollar"></i> Borrow ₹250 Cr</button>
-            <button class="btn-gold" onclick="takeStudioLoan(5000000000)"><i class="fa-solid fa-hand-holding-dollar"></i> Borrow ₹500 Cr</button>
+            <button class="btn-gold" onclick="takeMaxStudioLoan()"><i class="fa-solid fa-sack-dollar"></i> Borrow Max Available</button>
           </div>
         </div>
 
-        <div style="margin-top:16px; padding-top:10px; border-top:1px dashed var(--border-color-subtle); display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-outline" onclick="repayPartialLoan(500000000)"><i class="fa-solid fa-money-bill-transfer"></i> Repay ₹50 Cr</button>
-          <button class="btn-outline" onclick="repayStudioLoan()"><i class="fa-solid fa-check-double"></i> Repay All Debt</button>
+        <div style="margin-top:14px;">
+          <label style="font-size:0.78rem; font-weight:700; color:var(--text-main); display:block; margin-bottom:4px;">Custom Loan Amount (in ₹ Crores):</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="number" id="custom-loan-cr" class="input-field" placeholder="Enter amount in Crores (e.g. 75)" style="flex:1; margin-bottom:0;" min="1">
+            <button class="btn-gold" onclick="takeCustomStudioLoan()"><i class="fa-solid fa-plus"></i> Borrow Custom</button>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; padding-top:12px; border-top:1px dashed var(--border-color-subtle);">
+          <label style="font-size:0.78rem; font-weight:700; color:var(--text-main); display:block; margin-bottom:4px;">Custom Debt Repayment (in ₹ Crores):</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <input type="number" id="custom-repay-cr" class="input-field" placeholder="Enter repayment in Crores (e.g. 25)" style="flex:1; margin-bottom:0;" min="1">
+            <button class="btn-outline" onclick="repayCustomStudioLoan()"><i class="fa-solid fa-money-bill-transfer"></i> Repay Custom</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-outline" onclick="repayPartialLoan(500000000)"><i class="fa-solid fa-money-bill-transfer"></i> Repay ₹50 Cr</button>
+            <button class="btn-outline" onclick="repayStudioLoan()"><i class="fa-solid fa-check-double"></i> Repay All Debt</button>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- MODAL: PRE-RELEASE MARKETING BOOST (BREAKS 100/100 FOR CINEMA BLAST) -->
+  <!-- MODAL: PRE-RELEASE MARKETING BOOST -->
   <div class="modal-overlay" id="modal-prerelease-publicity">
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1277,7 +1304,7 @@
     </div>
   </div>
 
-  <!-- MODAL: LAUNCH NEW TALENT -->
+  <!-- MODAL: LAUNCH NEW TALENT (WITH LIVE RUPEE FORMAT READOUT) -->
   <div class="modal-overlay" id="modal-launch-talent">
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1300,7 +1327,8 @@
       <input type="text" id="launch-talent-name" class="input-field" placeholder="Enter Debutant Name...">
 
       <label style="font-size:0.76rem; font-weight:700; display:block; margin-bottom:4px;">Debut Fee (in ₹ Lakhs):</label>
-      <input type="number" id="launch-talent-fee-lakhs" class="input-field" placeholder="e.g. 25 for ₹25 Lakhs (or 0 for free debut)" value="25" min="0">
+      <input type="number" id="launch-talent-fee-lakhs" class="input-field" style="margin-bottom:4px;" placeholder="e.g. 25 for ₹25 Lakhs, 150 for ₹1.50 Cr" value="25" min="0" oninput="updateLaunchTalentFeePreview()">
+      <div id="launch-talent-fee-preview" style="font-size:0.76rem; font-weight:800; color:var(--success); margin-bottom:12px;">= ₹25.00 Lakh</div>
 
       <label style="font-size:0.76rem; font-weight:700; display:block; margin-bottom:6px;">Upload Profile Photo:</label>
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
@@ -1449,7 +1477,7 @@
     </div>
   </div>
 
-  <!-- MODAL: CREATE FRANCHISE (STARTS COMPLETELY EMPTY) -->
+  <!-- MODAL: CREATE FRANCHISE -->
   <div class="modal-overlay" id="modal-franchise">
     <div class="modal-window">
       <h3 style="font-family:var(--font-display); color:var(--gold-bright); font-size:1.1rem; margin-bottom:10px;">Create New Studio Universe</h3>
@@ -1476,11 +1504,11 @@
     </div>
   </div>
 
-  <!-- MODAL: 4K RE-RELEASE WEEK SCHEDULER -->
+  <!-- MODAL: 4K RE-RELEASE WEEK SCHEDULER (WITH COMPETITION & PERCENTAGE) -->
   <div class="modal-overlay" id="modal-rerelease">
     <div class="modal-window">
       <h3 style="font-family:var(--font-display); color:var(--gold-bright); font-size:1.1rem; margin-bottom:4px;">Schedule 4K Remaster Release</h3>
-      <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:10px;">Pick an upcoming week for the worldwide IMAX 4K re-release (Cost: ₹2 Cr marketing):</p>
+      <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:10px;">Pick a release window (Weeks 2 to 30) checking festival boosts & rival clashes (Cost: ₹2 Cr):</p>
       <div class="week-tiles-grid" id="rerelease-week-grid" style="margin-bottom:14px;"></div>
       <div style="display:flex; justify-content:flex-end; gap:6px;">
         <button class="btn-outline" onclick="closeReReleaseModal()">Cancel</button>
@@ -1497,7 +1525,7 @@
   <!-- END OF PART 1 — APPEND PART 2 IMMEDIATELY BELOW THIS LINE -->
 <script>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.12(j) — COMPLETE TYCOON ENGINE (PART 2)
+       BOLLYWOOD CINEMA v1.12(k) — COMPLETE TYCOON ENGINE (PART 2)
        ========================================================================= */
 
     let CARRIED_OVER_CAPITAL = null;
@@ -1508,7 +1536,7 @@
       const splash = document.getElementById("splash-screen");
       if (splash && !splash.classList.contains("hidden")) {
         splash.classList.add("hidden");
-        if (!localStorage.getItem("bollywood_tycoon_v112j_init")) {
+        if (!localStorage.getItem("bollywood_tycoon_v112k_init")) {
           openOnboardingModal(null);
         }
       }
@@ -1815,6 +1843,7 @@
     function getCleanDefaultDraft() {
       return {
         title: "",
+        duration: 2.0,
         genre: "Action",
         releaseFormat: "theatres_ott",
         franchiseId: null,
@@ -1886,6 +1915,9 @@
       const franContainer = document.getElementById("franchise-picker-container");
       if (franContainer) franContainer.style.display = "none";
 
+      document.querySelectorAll("#duration-pills .curved-choice-btn").forEach(b => {
+        b.classList.toggle("active", parseFloat(b.dataset.dur) === 2.0);
+      });
       document.querySelectorAll("#script-quality-pills .curved-choice-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.sq === "tight");
       });
@@ -2010,12 +2042,26 @@
       document.getElementById("launch-talent-name").value = "";
       document.getElementById("launch-talent-fee-lakhs").value = "25";
       document.getElementById("launch-talent-preview").src = LAUNCH_TALENT_PHOTO_DATA;
+      updateLaunchTalentFeePreview();
 
       document.querySelectorAll("#launch-talent-role-pills .curved-choice-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.trole === LAUNCH_TALENT_ROLE);
       });
 
       document.getElementById("modal-launch-talent").classList.add("active");
+    }
+
+    /* LIVE RUPEE FORMAT PREVIEW FOR DEBUT FEE INPUT (e.g. 25 -> ₹25 Lakhs, 150 -> ₹1.50 Cr) */
+    function updateLaunchTalentFeePreview() {
+      const val = parseFloat(document.getElementById("launch-talent-fee-lakhs").value);
+      const prevEl = document.getElementById("launch-talent-fee-preview");
+      if (!prevEl) return;
+      if (isNaN(val) || val < 0) {
+        prevEl.innerText = "= ₹0";
+        return;
+      }
+      const rupees = Math.round(val * 100000);
+      prevEl.innerText = `= ${formatINR(rupees)}`;
     }
 
     function closeLaunchTalentModal() {
@@ -2227,7 +2273,7 @@
       GAME_STATE.cash = CARRIED_OVER_CAPITAL !== null ? CARRIED_OVER_CAPITAL : SELECTED_ONBOARD_CAPITAL;
       CARRIED_OVER_CAPITAL = null;
 
-      localStorage.setItem("bollywood_tycoon_v112j_init", "true");
+      localStorage.setItem("bollywood_tycoon_v112k_init", "true");
       saveState();
       document.getElementById("modal-onboarding").classList.remove("active");
       document.getElementById("studio-name-display").value = chosenName;
@@ -2247,11 +2293,22 @@
       renderPaginatedNews();
     }
 
+    /* MOVIE RUNTIME DURATION SELECTION */
+    function setMovieDuration(durVal, el) {
+      CURRENT_DRAFT.duration = parseFloat(durVal);
+      document.querySelectorAll("#duration-pills .curved-choice-btn").forEach(b => b.classList.remove("active"));
+      if (el) el.classList.add("active");
+      rememberFranchisePreferences();
+      renderMarketingPromos();
+      updateCostHUD();
+    }
+
     function setScriptQuality(tier, el) {
       CURRENT_DRAFT.scriptQuality = tier;
       document.querySelectorAll("#script-quality-pills .curved-choice-btn").forEach(b => b.classList.remove("active"));
       if (el) el.classList.add("active");
       rememberFranchisePreferences();
+      renderMarketingPromos();
       updateCostHUD();
     }
 
@@ -2260,6 +2317,7 @@
       document.querySelectorAll("#set-scale-pills .curved-choice-btn").forEach(b => b.classList.remove("active"));
       if (el) el.classList.add("active");
       rememberFranchisePreferences();
+      renderMarketingPromos();
       updateCostHUD();
     }
 
@@ -2268,6 +2326,7 @@
       document.querySelectorAll("#vfx-quality-pills .curved-choice-btn").forEach(b => b.classList.remove("active"));
       if (el) el.classList.add("active");
       rememberFranchisePreferences();
+      renderMarketingPromos();
       updateCostHUD();
     }
 
@@ -2307,6 +2366,7 @@
       if (el) el.classList.add("active");
       rememberFranchisePreferences();
       renderBrandRights();
+      renderMarketingPromos();
       updateCostHUD();
     }
 
@@ -2351,7 +2411,7 @@
         renderBrandRights();
         updateCostHUD();
       }
-      if (CURRENT_WIZARD_STEP === 7) updateMarketingMeters();
+      if (CURRENT_WIZARD_STEP === 7) renderMarketingPromos();
       if (CURRENT_WIZARD_STEP === 8) renderReleaseWeekTiles();
 
       document.querySelectorAll(".wizard-step-node").forEach(node => {
@@ -2418,7 +2478,8 @@
       const mobRep = document.getElementById("mobile-stat-rep");
       if (mobRep) mobRep.innerText = GAME_STATE.reputation;
 
-      document.getElementById("dash-net-worth").innerText = formatINR(getStudioValuation() - GAME_STATE.debt);
+      const studioVal = getStudioValuation();
+      document.getElementById("dash-net-worth").innerText = formatINR(studioVal - GAME_STATE.debt);
       document.getElementById("dash-released-count").innerText = GAME_STATE.releasedMovies.length + GAME_STATE.theatreRuns.filter(r => r.active).length;
       document.getElementById("dash-awards-count").innerHTML = `<i class="fa-solid fa-award"></i> ${GAME_STATE.totalAwardsWon}`;
 
@@ -2430,6 +2491,8 @@
       finCashEl.innerText = formattedCash;
       finCashEl.style.color = isNegative ? "var(--danger)" : "var(--text-main)";
       document.getElementById("fin-debt").innerText = formatINR(GAME_STATE.debt);
+      const maxLoanEl = document.getElementById("fin-max-loan");
+      if (maxLoanEl) maxLoanEl.innerText = formatINR(studioVal);
       document.getElementById("fin-interest").innerText = formatINR(Math.round(GAME_STATE.debt * 0.015)) + " /wk";
     }
 
@@ -2554,8 +2617,8 @@
       closeSellCompanyModal();
       triggerConfetti();
 
-      localStorage.removeItem("bollywood_tycoon_v112j");
-      localStorage.removeItem("bollywood_tycoon_v112j_init");
+      localStorage.removeItem("bollywood_tycoon_v112k");
+      localStorage.removeItem("bollywood_tycoon_v112k_init");
 
       GAME_STATE = {
         studioName: "Novus Film Productions",
@@ -2803,6 +2866,7 @@
       }
       renderLocationsTiles();
       rememberFranchisePreferences();
+      renderMarketingPromos();
       updateCostHUD();
     }
 
@@ -2813,6 +2877,7 @@
         item.scope = newScope;
         renderLocationsTiles();
         rememberFranchisePreferences();
+        renderMarketingPromos();
         updateCostHUD();
       }
     }
@@ -2841,11 +2906,15 @@
       return Math.round(sng.fee * getFranchiseTalentMultiplier(0.30));
     }
 
+    /* ALL TALENT LISTS SORTED BY HIGHEST FEE FIRST */
     function renderActorTiles() {
       const container = document.getElementById("actors-selection-grid");
       const rosterContainer = document.getElementById("roster-actors-grid");
 
-      container.innerHTML = ALL_ACTORS.map(actor => {
+      const sortedForDraft = [...ALL_ACTORS].sort((a, b) => getDynamicActorFee(b) - getDynamicActorFee(a));
+      const sortedForRoster = [...ALL_ACTORS].sort((a, b) => b.fee - a.fee);
+
+      container.innerHTML = sortedForDraft.map(actor => {
         const selectedObj = CURRENT_DRAFT.cast.find(c => c.id === actor.id);
         const isSelected = !!selectedObj;
         const role = selectedObj ? selectedObj.role : 'Lead';
@@ -2869,7 +2938,7 @@
       }).join('');
 
       if (rosterContainer) {
-        rosterContainer.innerHTML = ALL_ACTORS.map(a => `
+        rosterContainer.innerHTML = sortedForRoster.map(a => `
           <div class="tile-card">
             ${a.isCustom ? `<span class="debut-badge">NEW</span>` : ''}
             <img src="${a.photo}" class="tile-img">
@@ -2894,7 +2963,7 @@
       renderLocationsTiles();
       rememberFranchisePreferences();
       renderBrandRights();
-      updateMarketingMeters();
+      renderMarketingPromos();
       updateCostHUD();
     }
 
@@ -2906,7 +2975,7 @@
         renderActorTiles();
         rememberFranchisePreferences();
         renderBrandRights();
-        updateMarketingMeters();
+        renderMarketingPromos();
         updateCostHUD();
       }
     }
@@ -2915,7 +2984,10 @@
       const container = document.getElementById("directors-selection-grid");
       const rosterContainer = document.getElementById("roster-directors-grid");
 
-      container.innerHTML = REAL_DIRECTORS.map(dir => {
+      const sortedForDraft = [...REAL_DIRECTORS].sort((a, b) => getDynamicDirectorFee(b) - getDynamicDirectorFee(a));
+      const sortedForRoster = [...REAL_DIRECTORS].sort((a, b) => b.fee - a.fee);
+
+      container.innerHTML = sortedForDraft.map(dir => {
         const dynamicFee = getDynamicDirectorFee(dir);
         return `
           <div class="tile-card ${CURRENT_DRAFT.directorId === dir.id ? 'selected' : ''}" onclick="selectDirector('${dir.id}')">
@@ -2929,7 +3001,7 @@
       }).join('');
 
       if (rosterContainer) {
-        rosterContainer.innerHTML = REAL_DIRECTORS.map(d => `
+        rosterContainer.innerHTML = sortedForRoster.map(d => `
           <div class="tile-card">
             ${d.isCustom ? `<span class="debut-badge">NEW</span>` : ''}
             <img src="${d.photo}" class="tile-img">
@@ -2945,6 +3017,7 @@
       CURRENT_DRAFT.directorId = CURRENT_DRAFT.directorId === id ? null : id;
       renderDirectorTiles();
       rememberFranchisePreferences();
+      renderMarketingPromos();
       updateCostHUD();
     }
 
@@ -2952,7 +3025,10 @@
       const container = document.getElementById("composers-selection-grid");
       const rosterContainer = document.getElementById("roster-composers-grid");
 
-      container.innerHTML = REAL_COMPOSERS.map(c => {
+      const sortedForDraft = [...REAL_COMPOSERS].sort((a, b) => getDynamicComposerFee(b) - getDynamicComposerFee(a));
+      const sortedForRoster = [...REAL_COMPOSERS].sort((a, b) => b.fee - a.fee);
+
+      container.innerHTML = sortedForDraft.map(c => {
         const dynamicFee = getDynamicComposerFee(c);
         return `
           <div class="tile-card ${CURRENT_DRAFT.composerId === c.id ? 'selected' : ''}" onclick="selectComposer('${c.id}')">
@@ -2966,7 +3042,7 @@
       }).join('');
 
       if (rosterContainer) {
-        rosterContainer.innerHTML = REAL_COMPOSERS.map(c => `
+        rosterContainer.innerHTML = sortedForRoster.map(c => `
           <div class="tile-card">
             ${c.isCustom ? `<span class="debut-badge">NEW</span>` : ''}
             <img src="${c.photo}" class="tile-img">
@@ -2983,6 +3059,7 @@
       renderComposerTiles();
       rememberFranchisePreferences();
       renderBrandRights();
+      renderMarketingPromos();
       updateCostHUD();
     }
 
@@ -2990,7 +3067,10 @@
       const container = document.getElementById("singers-selection-grid");
       const rosterContainer = document.getElementById("roster-singers-grid");
 
-      container.innerHTML = REAL_SINGERS.map(s => {
+      const sortedForDraft = [...REAL_SINGERS].sort((a, b) => getDynamicSingerFee(b) - getDynamicSingerFee(a));
+      const sortedForRoster = [...REAL_SINGERS].sort((a, b) => b.fee - a.fee);
+
+      container.innerHTML = sortedForDraft.map(s => {
         const dynamicFee = getDynamicSingerFee(s);
         return `
           <div class="tile-card ${CURRENT_DRAFT.singers.includes(s.id) ? 'selected' : ''}" onclick="toggleSinger('${s.id}')">
@@ -3004,7 +3084,7 @@
       }).join('');
 
       if (rosterContainer) {
-        rosterContainer.innerHTML = REAL_SINGERS.map(s => `
+        rosterContainer.innerHTML = sortedForRoster.map(s => `
           <div class="tile-card">
             ${s.isCustom ? `<span class="debut-badge">NEW</span>` : ''}
             <img src="${s.photo}" class="tile-img">
@@ -3024,10 +3104,10 @@
       }
       renderSingerTiles();
       rememberFranchisePreferences();
+      renderMarketingPromos();
       updateCostHUD();
     }
 
-    /* UPDATED TO USE "MARKET DROP" TAG FOR UNSUCCESSFUL FRANCHISES */
     function renderBrandRights() {
       const fran = CURRENT_DRAFT.franchiseId ? GAME_STATE.franchises.find(x => x.id === CURRENT_DRAFT.franchiseId) : null;
       const hasPrevFilms = fran && fran.films > 0;
@@ -3167,6 +3247,88 @@
       return Math.min(100, starPower);
     }
 
+    /* =========================================================================
+       BASE PRODUCTION BUDGET & BUDGET-SCALED MARKETING PRICES (HYPE % UNCHANGED)
+       ========================================================================= */
+    function getDurationSpec(dur) {
+      const d = dur || 2.0;
+      if (d <= 1.0) return { cost: 0, hype: 0 };
+      if (d <= 1.5) return { cost: 30000000, hype: 3 };
+      if (d <= 2.0) return { cost: 80000000, hype: 5 };
+      if (d <= 2.5) return { cost: 180000000, hype: 9 };
+      if (d <= 3.0) return { cost: 320000000, hype: 13 };
+      if (d <= 3.5) return { cost: 500000000, hype: 17 };
+      return { cost: 750000000, hype: 20 };
+    }
+
+    function calculateBaseProductionCost() {
+      let cost = 45000000;
+
+      // Movie Duration cost
+      cost += getDurationSpec(CURRENT_DRAFT.duration).cost;
+
+      if (CURRENT_DRAFT.scriptQuality === "masterpiece") cost += 50000000;
+      else if (CURRENT_DRAFT.scriptQuality === "tight") cost += 15000000;
+      else cost += 2500000;
+
+      if (CURRENT_DRAFT.setScale === "vfxgrand") cost += 350000000;
+      else if (CURRENT_DRAFT.setScale === "grandcity") cost += 180000000;
+      else if (CURRENT_DRAFT.setScale === "filmcity") cost += 60000000;
+      else if (CURRENT_DRAFT.setScale === "real") cost += 20000000;
+      else cost += 5000000;
+
+      if (CURRENT_DRAFT.vfxQuality === "dneg") cost += 650000000;
+      else if (CURRENT_DRAFT.vfxQuality === "redchillies") cost += 350000000;
+      else if (CURRENT_DRAFT.vfxQuality === "nyvfx") cost += 150000000;
+      else if (CURRENT_DRAFT.vfxQuality === "primefocus") cost += 60000000;
+      else cost += 2000000;
+
+      CURRENT_DRAFT.locations.forEach(locEntry => {
+        const locObj = SHOOTING_LOCATIONS.find(l => l.id === locEntry.id);
+        if (locObj) cost += calculateLocationEntryCost(locObj, locEntry.scope);
+      });
+
+      CURRENT_DRAFT.cast.forEach(c => {
+        const a = ALL_ACTORS.find(x => x.id === c.id);
+        if (a) {
+          const dynamicFee = getDynamicActorFee(a);
+          cost += c.role === 'Lead' ? dynamicFee : Math.round(dynamicFee * 0.45);
+        }
+      });
+
+      if (CURRENT_DRAFT.directorId) {
+        const d = REAL_DIRECTORS.find(x => x.id === CURRENT_DRAFT.directorId);
+        if (d) cost += getDynamicDirectorFee(d);
+      }
+
+      if (CURRENT_DRAFT.composerId) {
+        const comp = REAL_COMPOSERS.find(x => x.id === CURRENT_DRAFT.composerId);
+        if (comp) cost += getDynamicComposerFee(comp);
+      }
+
+      if (CURRENT_DRAFT.songCount > 0) {
+        if (CURRENT_DRAFT.lyricsTier === 'legend') cost += 18000000;
+        else if (CURRENT_DRAFT.lyricsTier === 'poetic') cost += 6000000;
+        else cost += 1500000;
+      }
+
+      if (CURRENT_DRAFT.songCount > 0 && CURRENT_DRAFT.singers.length > 0) {
+        CURRENT_DRAFT.singers.forEach(sId => {
+          const sng = REAL_SINGERS.find(x => x.id === sId);
+          if (sng) cost += (getDynamicSingerFee(sng) * CURRENT_DRAFT.songCount);
+        });
+      }
+
+      return cost;
+    }
+
+    function getBudgetScaledMarketingPrice(baseFee, prodBudget) {
+      const budget = prodBudget !== undefined ? prodBudget : calculateBaseProductionCost();
+      // Scales smoothly as movie budget rises (1.0x at ₹20 Cr, up to 3.5x+ for ₹300+ Cr mega-productions)
+      const scaleMult = 1 + (Math.max(0, budget - 150000000) / 1200000000);
+      return Math.round(baseFee * scaleMult);
+    }
+
     function filterMarketing(category, el) {
       CURRENT_MARKETING_FILTER = category;
       document.querySelectorAll("#marketing-filters .curved-choice-btn").forEach(p => p.classList.remove("active"));
@@ -3187,16 +3349,21 @@
 
     function renderMarketingPromos() {
       const container = document.getElementById("marketing-campaigns-grid");
+      if (!container) return;
       const list = CURRENT_MARKETING_FILTER === "all" ? TARGETED_MARKETING : TARGETED_MARKETING.filter(m => m.cat === CURRENT_MARKETING_FILTER);
+      const baseProdCost = calculateBaseProductionCost();
 
-      container.innerHTML = list.map(promo => `
-        <div class="tile-card ${CURRENT_DRAFT.promos.includes(promo.id) ? 'selected' : ''}" onclick="togglePromo('${promo.id}')">
-          <i class="fa-solid ${getMarketingIcon(promo.cat)}" style="font-size:1.1rem; color:var(--gold-bright); margin-bottom:4px;"></i>
-          <div class="tile-name" title="${promo.name}">${promo.name}</div>
-          <div class="tile-meta">+${promo.hype.toFixed(1)}% Hype</div>
-          <div class="tile-fee">${formatINR(promo.fee)}</div>
-        </div>
-      `).join('');
+      container.innerHTML = list.map(promo => {
+        const scaledPrice = getBudgetScaledMarketingPrice(promo.fee, baseProdCost);
+        return `
+          <div class="tile-card ${CURRENT_DRAFT.promos.includes(promo.id) ? 'selected' : ''}" onclick="togglePromo('${promo.id}')">
+            <i class="fa-solid ${getMarketingIcon(promo.cat)}" style="font-size:1.1rem; color:var(--gold-bright); margin-bottom:4px;"></i>
+            <div class="tile-name" title="${promo.name}">${promo.name}</div>
+            <div class="tile-meta">+${promo.hype.toFixed(1)}% Hype</div>
+            <div class="tile-fee">${formatINR(scaledPrice)}</div>
+          </div>
+        `;
+      }).join('');
 
       updateMarketingMeters();
     }
@@ -3205,17 +3372,24 @@
       let marketingHype = 0;
       let totalSpend = 0;
       let reachPopulation = 0;
+      const baseProdCost = calculateBaseProductionCost();
 
       CURRENT_DRAFT.promos.forEach(pId => {
         const p = TARGETED_MARKETING.find(x => x.id === pId);
         if (p) {
           marketingHype += p.hype;
-          totalSpend += p.fee;
+          totalSpend += getBudgetScaledMarketingPrice(p.fee, baseProdCost);
           reachPopulation += p.reach;
         }
       });
 
       marketingHype = Math.round(marketingHype * 10) / 10;
+
+      // Duration attracts 5-20% more hype
+      const durationHype = getDurationSpec(CURRENT_DRAFT.duration).hype;
+      if (durationHype > 0) {
+        reachPopulation += (durationHype * 1500000);
+      }
 
       let castHype = 0;
       if (CURRENT_DRAFT.cast.length > 0) {
@@ -3240,7 +3414,7 @@
 
       let exclusiveBonus = (CURRENT_DRAFT.releaseFormat === "only_theatres" && (marketingHype > 0 || castHype > 0)) ? 3 : 0;
 
-      const totalHype = Math.min(100, Math.round((marketingHype + castHype + franchiseHype + exclusiveBonus) * 10) / 10);
+      const totalHype = Math.min(100, Math.round((marketingHype + durationHype + castHype + franchiseHype + exclusiveBonus) * 10) / 10);
       reachPopulation = Math.min(1050000000, reachPopulation);
 
       return { marketingHype, totalHype, totalSpend, reachPopulation };
@@ -3342,66 +3516,13 @@
     }
 
     function calculateProductionCosts() {
-      let cost = 45000000;
-
-      if (CURRENT_DRAFT.scriptQuality === "masterpiece") cost += 50000000;
-      else if (CURRENT_DRAFT.scriptQuality === "tight") cost += 15000000;
-      else cost += 2500000;
-
-      if (CURRENT_DRAFT.setScale === "vfxgrand") cost += 350000000;
-      else if (CURRENT_DRAFT.setScale === "grandcity") cost += 180000000;
-      else if (CURRENT_DRAFT.setScale === "filmcity") cost += 60000000;
-      else if (CURRENT_DRAFT.setScale === "real") cost += 20000000;
-      else cost += 5000000;
-
-      if (CURRENT_DRAFT.vfxQuality === "dneg") cost += 650000000;
-      else if (CURRENT_DRAFT.vfxQuality === "redchillies") cost += 350000000;
-      else if (CURRENT_DRAFT.vfxQuality === "nyvfx") cost += 150000000;
-      else if (CURRENT_DRAFT.vfxQuality === "primefocus") cost += 60000000;
-      else cost += 2000000;
-
-      CURRENT_DRAFT.locations.forEach(locEntry => {
-        const locObj = SHOOTING_LOCATIONS.find(l => l.id === locEntry.id);
-        if (locObj) cost += calculateLocationEntryCost(locObj, locEntry.scope);
-      });
-
-      CURRENT_DRAFT.cast.forEach(c => {
-        const a = ALL_ACTORS.find(x => x.id === c.id);
-        if (a) {
-          const dynamicFee = getDynamicActorFee(a);
-          cost += c.role === 'Lead' ? dynamicFee : Math.round(dynamicFee * 0.45);
-        }
-      });
-
-      if (CURRENT_DRAFT.directorId) {
-        const d = REAL_DIRECTORS.find(x => x.id === CURRENT_DRAFT.directorId);
-        if (d) cost += getDynamicDirectorFee(d);
-      }
-
-      if (CURRENT_DRAFT.composerId) {
-        const comp = REAL_COMPOSERS.find(x => x.id === CURRENT_DRAFT.composerId);
-        if (comp) cost += getDynamicComposerFee(comp);
-      }
-
-      if (CURRENT_DRAFT.songCount > 0) {
-        if (CURRENT_DRAFT.lyricsTier === 'legend') cost += 18000000;
-        else if (CURRENT_DRAFT.lyricsTier === 'poetic') cost += 6000000;
-        else cost += 1500000;
-      }
-
-      if (CURRENT_DRAFT.songCount > 0 && CURRENT_DRAFT.singers.length > 0) {
-        CURRENT_DRAFT.singers.forEach(sId => {
-          const sng = REAL_SINGERS.find(x => x.id === sId);
-          if (sng) cost += (getDynamicSingerFee(sng) * CURRENT_DRAFT.songCount);
-        });
-      }
-
+      const baseProdCost = calculateBaseProductionCost();
+      let marketingCost = 0;
       CURRENT_DRAFT.promos.forEach(pId => {
         const p = TARGETED_MARKETING.find(x => x.id === pId);
-        if (p) cost += p.fee;
+        if (p) marketingCost += getBudgetScaledMarketingPrice(p.fee, baseProdCost);
       });
-
-      return cost;
+      return baseProdCost + marketingCost;
     }
 
     function calculateGuaranteedInflow() {
@@ -3446,8 +3567,10 @@
       const totalInflow = calculateGuaranteedInflow();
       const netCashRequired = totalCost - totalInflow;
 
+      /* SHORT FORMAT NOTIFICATION SHOWING EXACT DEFICIT AMOUNT NEEDED */
       if (netCashRequired > 0 && GAME_STATE.cash < netCashRequired) {
-        showToast("Insufficient funds! Borrow from Finances or sell a Franchise.", "error");
+        const shortfall = netCashRequired - GAME_STATE.cash;
+        showToast(`Insufficient funds! Need ${formatINR(shortfall)} more.`, "error");
         return;
       }
 
@@ -3463,6 +3586,7 @@
       const newFilm = {
         id: "film_" + Date.now(),
         title: CURRENT_DRAFT.title,
+        duration: CURRENT_DRAFT.duration,
         genre: CURRENT_DRAFT.genre,
         releaseFormat: CURRENT_DRAFT.releaseFormat,
         franchiseId: CURRENT_DRAFT.franchiseId,
@@ -3624,7 +3748,8 @@
         const choice = ev.choices[choiceIdx];
 
         if (choice.cashDelta < 0 && GAME_STATE.cash < Math.abs(choice.cashDelta)) {
-          showToast("Insufficient treasury cash for this option!", "error");
+          const shortfall = Math.abs(choice.cashDelta) - GAME_STATE.cash;
+          showToast(`Insufficient funds! Need ${formatINR(shortfall)} more.`, "error");
           return;
         }
 
@@ -3682,7 +3807,6 @@
       });
     }
 
-    /* HYPE > 100 TRIGGERS CINEMA BLAST MULTIPLIER IN WEEK 1 BOX OFFICE */
     function startTheatricalRun(film) {
       if (film.releaseFormat === "ott_satellite") {
         const digitalRoyalties = Math.round(film.inflow * 0.15);
@@ -3719,7 +3843,6 @@
       const hypeVal = film.hype || 0;
       const activeScreens = film.screens || computeScreensFromHype(hypeVal);
       
-      // Overdrive multiplier when hype breaks past 100/100!
       const isCinemaBlast = hypeVal > 100;
       const blastBonus = isCinemaBlast ? (1 + ((hypeVal - 100) * 0.035)) : 1.0;
       
@@ -3753,6 +3876,7 @@
       triggerConfetti();
     }
 
+    /* ALL JUBILEES + 5 YEAR LEGACY (210 WKS), 10 YEAR LEGACY (480 WKS) & CONTINUING EVERY 5 YEARS */
     function processTheatreCollections() {
       GAME_STATE.theatreRuns.forEach(run => {
         if (!run.active) return;
@@ -3816,39 +3940,68 @@
         run.producerEarnings += share;
         GAME_STATE.cash += share;
 
-        if (run.currentWeekOfRun === 15) {
+        const wk = run.currentWeekOfRun;
+        if (wk === 15) {
           run.jubilee = "Crystal Jubilee (15 Weeks)";
           GAME_STATE.reputation = Math.min(100, GAME_STATE.reputation + 4);
           addTradeNews(`[${GAME_STATE.studioName}] "${run.title}" celebrates Crystal Jubilee (15 Weeks) in theatres!`);
           showToast(`CRYSTAL JUBILEE! "${run.title}" completes 15 weeks!`, "success");
-        } else if (run.currentWeekOfRun === 25) {
+        } else if (wk === 25) {
           run.jubilee = "Silver Jubilee (25 Weeks)";
           GAME_STATE.reputation = Math.min(100, GAME_STATE.reputation + 8);
           addTradeNews(`[${GAME_STATE.studioName}] "${run.title}" achieves Silver Jubilee (25 Weeks) milestone!`);
           showToast(`SILVER JUBILEE! "${run.title}" completes 25 weeks!`, "success");
-        } else if (run.currentWeekOfRun === 50) {
+        } else if (wk === 50) {
           run.jubilee = "Golden Jubilee (50 Weeks)";
           GAME_STATE.reputation = Math.min(100, GAME_STATE.reputation + 15);
           addTradeNews(`[${GAME_STATE.studioName}] HISTORIC! "${run.title}" completes a Golden Jubilee (50 Weeks) run!`);
           showToast(`GOLDEN JUBILEE! "${run.title}" completes 50 weeks!`, "success");
-        } else if (run.currentWeekOfRun === 60) {
+        } else if (wk === 60) {
           run.jubilee = "Diamond Jubilee (60 Weeks)";
           addTradeNews(`[${GAME_STATE.studioName}] "${run.title}" crosses 60 weeks to achieve Diamond Jubilee!`);
           showToast(`DIAMOND JUBILEE! "${run.title}" completes 60 weeks!`, "success");
-        } else if (run.currentWeekOfRun === 75) {
+        } else if (wk === 75) {
           run.jubilee = "Platinum Jubilee (75 Weeks)";
           addTradeNews(`[${GAME_STATE.studioName}] "${run.title}" hits 75 weeks in cinemas — Platinum Jubilee!`);
           showToast(`PLATINUM JUBILEE! "${run.title}" completes 75 weeks!`, "success");
-        } else if (run.currentWeekOfRun === 150) {
+        } else if (wk === 150) {
           run.jubilee = "Double Platinum Jubilee (150 Weeks)";
           GAME_STATE.reputation = 100;
           addTradeNews(`[${GAME_STATE.studioName}] UNPRECEDENTED! "${run.title}" completes 150 weeks — Double Platinum Jubilee!`);
           showToast(`DOUBLE PLATINUM JUBILEE! "${run.title}" hits 150 weeks!`, "success");
+        } else if (wk === 210) {
+          run.jubilee = "5 Year Legacy (210 Weeks)";
+          GAME_STATE.reputation = 100;
+          addTradeNews(`[${GAME_STATE.studioName}] ALL-TIME CULT CLASSIC! "${run.title}" completes a 5 Year Legacy (210 Weeks) in theatres!`);
+          showToast(`5 YEAR LEGACY! "${run.title}" hits 210 weeks!`, "success");
+        } else if (wk === 480) {
+          run.jubilee = "10 Year Legacy (480 Weeks)";
+          GAME_STATE.reputation = 100;
+          addTradeNews(`[${GAME_STATE.studioName}] IMMORTAL CINEMA! "${run.title}" completes a 10 Year Legacy (480 Weeks) in theatres!`);
+          showToast(`10 YEAR LEGACY! "${run.title}" hits 480 weeks!`, "success");
+        } else if (wk > 480 && wk % 240 === 0) {
+          const years = Math.round(wk / 48);
+          run.jubilee = `${years} Year Legacy (${wk} Weeks)`;
+          addTradeNews(`[${GAME_STATE.studioName}] UNSTOPPABLE! "${run.title}" reaches ${years} Year Legacy (${wk} Weeks) in cinemas!`);
+          showToast(`${years} YEAR LEGACY! "${run.title}" reaches ${wk} weeks!`, "success");
         }
       });
     }
 
-    /* PRE-RELEASE MARKETING BOOST BREAKS PAST 100/100 FOR CINEMA BLAST */
+    /* IMMEDIATE TAKE DOWN FROM CINEMAS BUTTON */
+    function takeDownFilmFromCinemas(runId) {
+      const run = GAME_STATE.theatreRuns.find(r => r.id === runId);
+      if (!run || !run.active) return;
+
+      run.active = false;
+      run.activeScreens = 0;
+      archiveReleasedMovie(run);
+      saveState();
+      renderAll();
+      showToast(`"${run.title}" taken down from cinemas & archived.`, "info");
+    }
+
+    /* PRE-RELEASE MARKETING BOOST (PRICES SCALED TO MOVIE BUDGET) */
     function openPreReleasePublicityModal(prodId) {
       ACTIVE_PREREL_PROD_ID = prodId;
       const prod = GAME_STATE.activeProductions.find(p => p.id === prodId);
@@ -3860,20 +4013,23 @@
       document.getElementById("prerel-current-screens").innerText = prod.releaseFormat === "ott_satellite" ? "Direct Digital" : `${(prod.screens || 0).toLocaleString()} Screens`;
 
       const listContainer = document.getElementById("prerelease-publicity-options");
-      listContainer.innerHTML = PRE_RELEASE_CAMPAIGNS.map(c => `
-        <div style="background:var(--bg-input); border:1px solid var(--border-color-subtle); border-radius:8px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
-          <div>
-            <div style="font-weight:700; font-size:0.84rem; color:var(--gold-bright);">${c.name}</div>
-            <div style="font-size:0.72rem; color:var(--text-muted);">${c.desc}</div>
-            <div style="font-size:0.72rem; color:var(--success); font-weight:700; margin-top:2px;">
-              +${c.hypeAdd} Hype (Breaks 100+!) • +${c.screenBoost} Week 1 Screens
+      listContainer.innerHTML = PRE_RELEASE_CAMPAIGNS.map(c => {
+        const scaledPrice = getBudgetScaledMarketingPrice(c.fee, prod.cost);
+        return `
+          <div style="background:var(--bg-input); border:1px solid var(--border-color-subtle); border-radius:8px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <div style="font-weight:700; font-size:0.84rem; color:var(--gold-bright);">${c.name}</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">${c.desc}</div>
+              <div style="font-size:0.72rem; color:var(--success); font-weight:700; margin-top:2px;">
+                +${c.hypeAdd} Hype (Breaks 100+!) • +${c.screenBoost} Week 1 Screens
+              </div>
             </div>
+            <button class="btn-gold" style="white-space:nowrap; font-size:0.76rem;" onclick="applyPreReleasePublicity('${c.id}')">
+              ${formatINR(scaledPrice)}
+            </button>
           </div>
-          <button class="btn-gold" style="white-space:nowrap; font-size:0.76rem;" onclick="applyPreReleasePublicity('${c.id}')">
-            ${formatINR(c.fee)}
-          </button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       document.getElementById("modal-prerelease-publicity").classList.add("active");
     }
@@ -3887,14 +4043,15 @@
       const camp = PRE_RELEASE_CAMPAIGNS.find(c => c.id === campId);
       if (!prod || !camp) return;
 
-      if (GAME_STATE.cash < camp.fee) {
-        showToast("Insufficient treasury cash for pre-release marketing!", "error");
+      const scaledPrice = getBudgetScaledMarketingPrice(camp.fee, prod.cost);
+      if (GAME_STATE.cash < scaledPrice) {
+        const shortfall = scaledPrice - GAME_STATE.cash;
+        showToast(`Insufficient funds! Need ${formatINR(shortfall)} more.`, "error");
         return;
       }
 
-      GAME_STATE.cash -= camp.fee;
-      prod.cost += camp.fee;
-      // Uncapped overdrive past 100!
+      GAME_STATE.cash -= scaledPrice;
+      prod.cost += scaledPrice;
       prod.hype = Math.round(((prod.hype || 0) + camp.hypeAdd) * 10) / 10;
       if (prod.releaseFormat !== "ott_satellite") {
         prod.screens = (prod.screens || 350) + camp.screenBoost;
@@ -3915,20 +4072,23 @@
       if (!run) return;
 
       const listContainer = document.getElementById("post-publicity-options");
-      listContainer.innerHTML = POST_RELEASE_CAMPAIGNS.map(c => `
-        <div style="background:var(--bg-input); border:1px solid var(--border-color-subtle); border-radius:8px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
-          <div>
-            <div style="font-weight:700; font-size:0.84rem; color:var(--gold-bright);">${c.name}</div>
-            <div style="font-size:0.72rem; color:var(--text-muted);">${c.desc}</div>
-            <div style="font-size:0.72rem; color:var(--success); font-weight:700; margin-top:2px;">
-              +${c.hypeAdd} Hype • +${c.screenBoost} Screens • 3-Week Gross Surge
+      listContainer.innerHTML = POST_RELEASE_CAMPAIGNS.map(c => {
+        const scaledPrice = getBudgetScaledMarketingPrice(c.fee, run.cost);
+        return `
+          <div style="background:var(--bg-input); border:1px solid var(--border-color-subtle); border-radius:8px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <div style="font-weight:700; font-size:0.84rem; color:var(--gold-bright);">${c.name}</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">${c.desc}</div>
+              <div style="font-size:0.72rem; color:var(--success); font-weight:700; margin-top:2px;">
+                +${c.hypeAdd} Hype • +${c.screenBoost} Screens • 3-Week Gross Surge
+              </div>
             </div>
+            <button class="btn-gold" style="white-space:nowrap; font-size:0.76rem;" onclick="applyPostPublicity('${c.id}')">
+              ${formatINR(scaledPrice)}
+            </button>
           </div>
-          <button class="btn-gold" style="white-space:nowrap; font-size:0.76rem;" onclick="applyPostPublicity('${c.id}')">
-            ${formatINR(c.fee)}
-          </button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       document.getElementById("modal-post-publicity").classList.add("active");
     }
@@ -3940,13 +4100,15 @@
       const camp = POST_RELEASE_CAMPAIGNS.find(c => c.id === campId);
       if (!run || !camp) return;
 
-      if (GAME_STATE.cash < camp.fee) {
-        showToast("Insufficient funds for publicity campaign!", "error");
+      const scaledPrice = getBudgetScaledMarketingPrice(camp.fee, run.cost);
+      if (GAME_STATE.cash < scaledPrice) {
+        const shortfall = scaledPrice - GAME_STATE.cash;
+        showToast(`Insufficient funds! Need ${formatINR(shortfall)} more.`, "error");
         return;
       }
 
-      GAME_STATE.cash -= camp.fee;
-      run.cost += camp.fee;
+      GAME_STATE.cash -= scaledPrice;
+      run.cost += scaledPrice;
       run.activeHype = Math.round(((run.activeHype || 0) + camp.hypeAdd) * 10) / 10;
       run.activeScreens = (run.activeScreens || 500) + camp.screenBoost;
       run.boostTurnsRemaining = 3;
@@ -4009,6 +4171,7 @@
       renderFranchiseView();
     }
 
+    /* LIVE RUNS INCLUDE BOTH "BOOST HYPE" AND "TAKE DOWN" BUTTONS */
     function renderTheatricalRuns() {
       const container = document.getElementById("theatrical-runs-container");
       const upContainer = document.getElementById("theatrical-upcoming-container");
@@ -4051,7 +4214,7 @@
               <div class="theatre-run-card" onclick="openMovieDossier('${run.id}', true)">
                 <div class="theatre-header">
                   <img src="${run.posterUrl}" class="theatre-poster" alt="${run.title}">
-                  <div style="flex:1; min-width:0;">
+                  <div style="flex:1; min-width:160px;">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                       <span style="font-family:var(--font-display); font-size:0.95rem; color:var(--gold-bright);">${run.title}</span>
                       <span class="verdict-pill ${currentVerdict.css}">${currentVerdict.label}</span>
@@ -4068,11 +4231,16 @@
                       Budget: <strong style="color:var(--danger);">${formatINR(run.cost)}</strong> | Gross: <strong style="color:var(--success);">${formatINR(run.totalGross)}</strong>
                     </div>
                   </div>
-                  ${run.releaseFormat !== 'ott_satellite' ? `
-                    <button class="btn-gold" style="font-size:0.7rem; padding:5px 9px;" onclick="event.stopPropagation(); openPostPublicityModal('${run.id}')">
-                      <i class="fa-solid fa-bullhorn"></i> Boost Hype
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;" onclick="event.stopPropagation()">
+                    ${run.releaseFormat !== 'ott_satellite' ? `
+                      <button class="btn-gold" style="font-size:0.7rem; padding:5px 9px;" onclick="openPostPublicityModal('${run.id}')">
+                        <i class="fa-solid fa-bullhorn"></i> Boost Hype
+                      </button>
+                    ` : ''}
+                    <button class="btn-danger" style="font-size:0.7rem; padding:5px 9px;" onclick="takeDownFilmFromCinemas('${run.id}')">
+                      <i class="fa-solid fa-circle-stop"></i> Take Down
                     </button>
-                  ` : ''}
+                  </div>
                 </div>
                 <div style="display:flex; gap:4px; overflow-x:auto; padding-bottom:2px;">
                   ${run.weeklyHistory.map((amt, idx) => `
@@ -4177,6 +4345,7 @@
           <img src="${film.posterUrl}" style="width:75px; height:105px; border-radius:6px; object-fit:cover; border:1.5px solid var(--gold-bright);">
           <div style="flex:1; font-size:0.78rem;">
             <div>Format: <strong style="color:var(--gold-bright);">${film.releaseFormat === 'only_theatres' ? 'Only Theatres (Exclusive)' : (film.releaseFormat === 'ott_satellite' ? 'Direct OTT & Satellite' : 'Theatres & OTT')}</strong></div>
+            <div style="margin-top:2px;">Runtime: <strong>${film.duration ? film.duration.toFixed(2) + ' hrs' : '2.00 hrs'}</strong></div>
             <div style="margin-top:2px;">Director: <strong style="color:var(--text-main);">${dir ? dir.name : 'Director'}</strong></div>
             <div style="margin-top:2px;">Cast: <span style="color:var(--text-muted);">${castNames}</span></div>
             <div style="margin-top:2px;">Locations: <span style="color:var(--text-muted);">${locsText || 'Indoor Set'}</span></div>
@@ -4202,17 +4371,42 @@
 
     function closeMovieDossier() { document.getElementById("modal-dossier").classList.remove("active"); }
 
+    /* =========================================================================
+       4K RE-RELEASE SCHEDULER WITH FULL COMPETITION, HOLIDAYS & PERCENTAGES
+       ========================================================================= */
     function openReReleaseScheduler(movieId) {
       ACTIVE_RERELEASE_FILM_ID = movieId;
+      const film = GAME_STATE.releasedMovies.find(m => m.id === movieId);
       const container = document.getElementById("rerelease-week-grid");
       let html = "";
-      for (let offset = 2; offset <= 16; offset++) {
+      for (let offset = 2; offset <= 30; offset++) {
         const targetWeek = GAME_STATE.week + offset;
+        const cycleWeek = ((targetWeek - 1) % 52) + 1;
         const season = getSeasonEvent(targetWeek);
+        const rival = RIVAL_SCHEDULED_RELEASES[cycleWeek];
+        const myScheduled = GAME_STATE.activeProductions.find(p => p.releaseWeek === targetWeek);
+
+        let netImpact = Math.round((season.mult - 1) * 100);
+        let patrioticNote = "";
+        if (film && film.genre === "Patriotic" && (cycleWeek === 4 || cycleWeek === 33)) {
+          netImpact += 35;
+          patrioticNote = "Patriotic Bonus!";
+        }
+        if (rival) netImpact += rival.clash;
+        if (myScheduled) netImpact -= 20;
+
+        const impactClass = netImpact > 0 ? "pos" : netImpact < 0 ? "neg" : "neu";
+        const impactText = (netImpact > 0 ? "+" : "") + netImpact + "%";
+
         html += `
           <div class="week-tile ${SELECTED_RERELEASE_OFFSET === offset ? 'selected' : ''}" onclick="selectReReleaseOffset(${offset})">
-            <div class="week-tile-num">+${offset} Wks (W${targetWeek})</div>
-            <div class="week-tile-fest">${season.name}</div>
+            <div class="week-tile-header">
+              <span class="week-tile-num">+${offset} Wks (W${targetWeek})</span>
+              <span class="week-tile-impact ${impactClass}">${impactText}</span>
+            </div>
+            <div class="week-tile-fest">${season.name} ${patrioticNote ? `<strong style="color:var(--gold-bright);">(${patrioticNote})</strong>` : ''}</div>
+            ${myScheduled ? `<div style="font-size:0.64rem; color:var(--success); font-weight:700;"><i class="fa-solid fa-clapperboard"></i> Our: ${myScheduled.title}</div>` : ''}
+            ${rival ? `<div class="week-tile-rival" title="${rival.title} (${rival.studio})"><i class="fa-solid fa-triangle-exclamation"></i> ${rival.title}</div>` : (!myScheduled ? `<div style="font-size:0.62rem; color:var(--text-subtle);">Clear Window</div>` : '')}
           </div>
         `;
       }
@@ -4230,7 +4424,11 @@
     function confirmReReleaseExecution() {
       const film = GAME_STATE.releasedMovies.find(m => m.id === ACTIVE_RERELEASE_FILM_ID);
       if (!film) return;
-      if (GAME_STATE.cash < 20000000) { showToast("Need ₹2 Cr for 4K release!", "error"); return; }
+      if (GAME_STATE.cash < 20000000) {
+        const shortfall = 20000000 - GAME_STATE.cash;
+        showToast(`Insufficient funds! Need ${formatINR(shortfall)} more.`, "error");
+        return;
+      }
       
       GAME_STATE.cash -= 20000000;
       const releaseWeek = GAME_STATE.week + SELECTED_RERELEASE_OFFSET;
@@ -4260,9 +4458,6 @@
       renderAll();
     }
 
-    /* =========================================================================
-       FRANCHISE TEMPLATE LOAD & SAVE (COPIES FRANCHISE NAME FIRST, THEN CONTINUES)
-       ========================================================================= */
     function autoLoadFranchisePackage(franId) {
       const f = GAME_STATE.franchises.find(x => x.id === franId);
       if (!f) return;
@@ -4272,6 +4467,11 @@
       CURRENT_DRAFT.title = titleToUse;
       const titleInput = document.getElementById("movie-title");
       if (titleInput) titleInput.value = titleToUse;
+
+      if (pkg.duration) {
+        CURRENT_DRAFT.duration = pkg.duration;
+        document.querySelectorAll("#duration-pills .curved-choice-btn").forEach(x => x.classList.toggle("active", parseFloat(x.dataset.dur) === pkg.duration));
+      }
 
       if (pkg.posterUrl) {
         CURRENT_DRAFT.posterUrl = pkg.posterUrl;
@@ -4350,6 +4550,7 @@
       if (f) {
         f.savedPackage = {
           title: CURRENT_DRAFT.title || f.name,
+          duration: CURRENT_DRAFT.duration,
           posterUrl: CURRENT_DRAFT.posterUrl,
           customPosterUploaded: CURRENT_DRAFT.customPosterUploaded,
           genre: CURRENT_DRAFT.genre,
@@ -4398,8 +4599,8 @@
       renderComposerTiles();
       renderSingerTiles();
       renderBrandRights();
+      renderMarketingPromos();
       updateCostHUD();
-      updateMarketingMeters();
     }
 
     function renderPipelineFranchiseTiles() {
@@ -4472,7 +4673,6 @@
       }
     }
 
-    /* NEW FRANCHISE INPUT STARTS EMPTY; COPIES NAME INTO PROJECT TITLE UPON CREATION */
     function openCreateFranchiseModal() {
       document.getElementById("new-franchise-name").value = "";
       document.getElementById("new-franchise-desc").value = "";
@@ -4496,7 +4696,6 @@
       GAME_STATE.franchises.push(newFran);
       CURRENT_DRAFT.franchiseId = newFran.id;
 
-      // Copy franchise name directly into Project Title for the first movie
       CURRENT_DRAFT.title = name;
       const titleInput = document.getElementById("movie-title");
       if (titleInput) titleInput.value = name;
@@ -4518,8 +4717,8 @@
       renderComposerTiles();
       renderSingerTiles();
       renderBrandRights();
+      renderMarketingPromos();
       updateCostHUD();
-      updateMarketingMeters();
       addTradeNews(`[${GAME_STATE.studioName}] Registered a brand-new cinematic universe: "${name}"!`);
       showToast(`Franchise "${name}" created & copied to Project Title!`, "success");
     }
@@ -4547,8 +4746,16 @@
       container.innerHTML = html;
     }
 
+    /* =========================================================================
+       100% STUDIO VALUATION CREDIT FACILITY + FREE CUSTOM BORROW & REPAY
+       ========================================================================= */
     function takeStudioLoan(amt) {
-      if (GAME_STATE.debt + amt > 5000000000) { showToast("Max limit is ₹500 Crores!", "error"); return; }
+      const maxLimit = getStudioValuation();
+      if (GAME_STATE.debt + amt > maxLimit) {
+        const avail = Math.max(0, maxLimit - GAME_STATE.debt);
+        showToast(`Credit limit is 100% of valuation (${formatINR(avail)} available).`, "error");
+        return;
+      }
       GAME_STATE.debt += amt;
       GAME_STATE.cash += amt;
       saveState();
@@ -4557,10 +4764,46 @@
       showToast(`Borrowed ${formatINR(amt)}!`, "success");
     }
 
+    function takeMaxStudioLoan() {
+      const maxLimit = getStudioValuation();
+      const avail = maxLimit - GAME_STATE.debt;
+      if (avail <= 0) {
+        showToast("Already at 100% studio valuation credit limit!", "error");
+        return;
+      }
+      takeStudioLoan(avail);
+    }
+
+    function takeCustomStudioLoan() {
+      const crVal = parseFloat(document.getElementById("custom-loan-cr").value);
+      if (isNaN(crVal) || crVal <= 0) {
+        showToast("Enter a valid loan amount in Crores!", "error");
+        return;
+      }
+      const rupees = Math.round(crVal * 10000000);
+      takeStudioLoan(rupees);
+      document.getElementById("custom-loan-cr").value = "";
+    }
+
+    function repayCustomStudioLoan() {
+      const crVal = parseFloat(document.getElementById("custom-repay-cr").value);
+      if (isNaN(crVal) || crVal <= 0) {
+        showToast("Enter a valid repayment amount in Crores!", "error");
+        return;
+      }
+      const rupees = Math.round(crVal * 10000000);
+      repayPartialLoan(rupees);
+      document.getElementById("custom-repay-cr").value = "";
+    }
+
     function repayPartialLoan(amt) {
       if (GAME_STATE.debt <= 0) { showToast("No debt to repay!", "info"); return; }
       const pay = Math.min(amt, GAME_STATE.debt);
-      if (GAME_STATE.cash < pay) { showToast("Insufficient funds!", "error"); return; }
+      if (GAME_STATE.cash < pay) {
+        const shortfall = pay - GAME_STATE.cash;
+        showToast(`Insufficient funds! Need ${formatINR(shortfall)} more.`, "error");
+        return;
+      }
       GAME_STATE.cash -= pay;
       GAME_STATE.debt -= pay;
       saveState();
@@ -4571,7 +4814,11 @@
 
     function repayStudioLoan() {
       if (GAME_STATE.debt <= 0) { showToast("No debt to repay!", "info"); return; }
-      if (GAME_STATE.cash < GAME_STATE.debt) { showToast("Insufficient cash!", "error"); return; }
+      if (GAME_STATE.cash < GAME_STATE.debt) {
+        const shortfall = GAME_STATE.debt - GAME_STATE.cash;
+        showToast(`Insufficient funds! Need ${formatINR(shortfall)} more.`, "error");
+        return;
+      }
       GAME_STATE.cash -= GAME_STATE.debt;
       GAME_STATE.debt = 0;
       saveState();
@@ -4692,12 +4939,12 @@
     }
 
     function saveState() {
-      try { localStorage.setItem("bollywood_tycoon_v112j", JSON.stringify(GAME_STATE)); } catch (e) {}
+      try { localStorage.setItem("bollywood_tycoon_v112k", JSON.stringify(GAME_STATE)); } catch (e) {}
     }
 
     function loadSaveState() {
       try {
-        const raw = localStorage.getItem("bollywood_tycoon_v112j");
+        const raw = localStorage.getItem("bollywood_tycoon_v112k");
         if (raw) GAME_STATE = { ...GAME_STATE, ...JSON.parse(raw) };
       } catch (e) {}
     }
