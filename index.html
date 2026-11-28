@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Bollywood Cinema v1.12(k) — Studio Tycoon</title>
+  <title>Bollywood Cinema v1.12(m) — Studio Tycoon</title>
   
   <link rel="icon" type="image/jpeg" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <link rel="apple-touch-icon" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
   <style>
@@ -39,8 +39,8 @@
       --toast-bg: #1c1c26;
       --toast-text: #ffffff;
       --toast-border: rgba(255, 255, 255, 0.12);
-      --font-display: 'Cinzel', serif;
-      --font-body: 'Outfit', sans-serif;
+      --font-display: 'OPPO Sans EN Medium', sans-serif;
+      --font-body: 'OPPO Sans EN', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     [data-theme="light"] {
@@ -306,7 +306,8 @@
       color: var(--text-muted);
       padding: 6px 14px;
       border-radius: 20px;
-      font-weight: 700;
+      font-family: var(--font-body);
+      font-weight: 600;
       font-size: 0.78rem;
       cursor: pointer;
       display: inline-flex;
@@ -403,8 +404,8 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
 
-    .tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 8px; margin-top: 8px; }
-    @media (max-width: 600px) { .tiles-grid { grid-template-columns: repeat(auto-fill, minmax(95px, 1fr)); gap: 6px; } }
+    .tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 8px; margin-top: 8px; }
+    @media (max-width: 600px) { .tiles-grid { grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 6px; } }
     
     .tile-card {
       background: var(--bg-surface);
@@ -425,12 +426,31 @@
     .tile-img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; margin-bottom: 4px; border: 1.5px solid var(--border-color); background: #202028; }
     .tile-icon-box { width: 42px; height: 42px; border-radius: 50%; background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold-primary); display: flex; align-items: center; justify-content: center; color: var(--gold-bright); font-size: 1.1rem; margin-bottom: 4px; }
     .tile-name { font-size: 0.74rem; font-weight: 700; color: var(--text-main); line-height: 1.1; margin-bottom: 2px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .tile-meta { font-size: 0.65rem; color: var(--text-muted); line-height: 1.1; margin-bottom: 2px; }
-    .tile-fee { font-size: 0.68rem; font-weight: 700; color: var(--gold-bright); margin-top: auto; }
+    .tile-meta { font-size: 0.64rem; color: var(--text-muted); line-height: 1.15; margin-bottom: 2px; }
+    .tile-fee { font-size: 0.67rem; font-weight: 700; color: var(--gold-bright); margin-top: auto; }
+    .tile-pct { font-size: 0.61rem; font-weight: 700; color: var(--warning); }
 
     .role-toggle { display: flex; width: 100%; background: var(--bg-surface-elevated); border-radius: 4px; margin-top: 4px; overflow: hidden; border: 1px solid var(--border-color-subtle); }
     .role-btn { flex: 1; padding: 2px 0; font-size: 0.62rem; font-weight: 700; background: transparent; border: none; color: var(--text-muted); cursor: pointer; }
     .role-btn.active { background: var(--gold-primary); color: #000; }
+
+    .negotiate-mini-btn {
+      width: 100%;
+      margin-top: 4px;
+      padding: 3px 4px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      border-radius: 4px;
+      border: 1px solid var(--gold-primary);
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-bright);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .negotiate-mini-btn:hover { background: var(--gold-primary); color: #000; }
 
     .loc-scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 100%; margin-top: 4px; background: var(--bg-surface-elevated); padding: 2px; border-radius: 4px; }
     .loc-scope-btn { padding: 2px 0; font-size: 0.58rem; font-weight: 700; background: transparent; border: none; color: var(--text-muted); cursor: pointer; border-radius: 2px; }
@@ -621,6 +641,7 @@
       border: none;
       padding: 8px 16px;
       border-radius: 6px;
+      font-family: var(--font-body);
       font-weight: 800;
       font-size: 0.82rem;
       cursor: pointer;
@@ -634,6 +655,7 @@
       color: var(--text-main);
       padding: 7px 14px;
       border-radius: 6px;
+      font-family: var(--font-body);
       font-weight: 600;
       font-size: 0.8rem;
       cursor: pointer;
@@ -647,6 +669,7 @@
       color: var(--danger);
       padding: 7px 14px;
       border-radius: 6px;
+      font-family: var(--font-body);
       font-weight: 700;
       font-size: 0.8rem;
       cursor: pointer;
@@ -821,7 +844,7 @@
             <button class="btn-outline" id="btn-random-title"><i class="fa-solid fa-dice"></i> Random Title</button>
           </div>
 
-          <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Movie Runtime Duration (Longer = Higher Cost & +5% to +20% Hype):</label>
+          <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Movie Runtime Duration (Higher Duration = Higher Cost & +5% to +20% Hype):</label>
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;" id="duration-pills">
             <button class="curved-choice-btn" data-dur="1.0" onclick="setMovieDuration('1.0', this)"><i class="fa-regular fa-clock"></i> 1 hr (Base)</button>
             <button class="curved-choice-btn" data-dur="1.5" onclick="setMovieDuration('1.5', this)"><i class="fa-regular fa-clock"></i> 1.30 hrs (+₹3Cr, +3% Hype)</button>
@@ -923,13 +946,13 @@
           <div class="tiles-grid" id="preset-posters-grid" style="grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));"></div>
         </div>
 
-        <!-- STEP 2: CAST SELECTION -->
+        <!-- STEP 2: CAST SELECTION & NEGOTIATION -->
         <div class="pipeline-step-pane" id="wizard-step-2">
           <div class="step-header-box" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
               <span class="step-badge">Step 2 of 8</span>
-              <h3 class="step-heading">Star Cast & Ensemble (Sorted by Highest Fee)</h3>
-              <p class="step-subtext">Cast stars or launch a fresh debutant starting from 0 popularity & custom fee!</p>
+              <h3 class="step-heading">Star Cast & Deal Negotiation</h3>
+              <p class="step-subtext">Select actors to lock their standard fee & backend %, then tap "Negotiate" to structure Fixed Fee, Profit %, or Hybrid deals!</p>
             </div>
             <button class="btn-gold" style="font-size:0.74rem; padding:6px 12px;" onclick="openLaunchTalentModal('actor')">
               <i class="fa-solid fa-user-plus"></i> Launch New Actor
@@ -938,13 +961,13 @@
           <div class="tiles-grid" id="actors-selection-grid"></div>
         </div>
 
-        <!-- STEP 3: DIRECTOR SELECTION -->
+        <!-- STEP 3: DIRECTOR SELECTION & NEGOTIATION -->
         <div class="pipeline-step-pane" id="wizard-step-3">
           <div class="step-header-box" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
               <span class="step-badge">Step 3 of 8</span>
-              <h3 class="step-heading">Director & Visionary (Sorted by Highest Fee)</h3>
-              <p class="step-subtext">Select a visionary director or debut a new filmmaker.</p>
+              <h3 class="step-heading">Director & Deal Negotiation</h3>
+              <p class="step-subtext">Select a director and tap "Negotiate" to customize their upfront fee & profit share %.</p>
             </div>
             <button class="btn-gold" style="font-size:0.74rem; padding:6px 12px;" onclick="openLaunchTalentModal('director')">
               <i class="fa-solid fa-user-plus"></i> Launch New Director
@@ -970,7 +993,7 @@
             <div>
               <span class="step-badge">Step 5 of 8</span>
               <h3 class="step-heading">Music Direction, Lyrics & Playback</h3>
-              <p class="step-subtext">Select music composer, lyrics pedigree, tracks, and playback voices.</p>
+              <p class="step-subtext">Select music composer, lyrics pedigree, tracks, and playback voices (with contract negotiation).</p>
             </div>
             <button class="btn-outline" style="font-size:0.74rem; padding:5px 10px;" onclick="openLaunchTalentModal('composer')">
               <i class="fa-solid fa-music"></i> Launch Composer
@@ -1039,7 +1062,7 @@
           <div class="brand-tiles-grid" id="satellite-rights-grid"></div>
         </div>
 
-        <!-- STEP 7: TARGETED MARKETING (BUDGET-SCALED PRICES, SAME HYPE %) -->
+        <!-- STEP 7: TARGETED MARKETING -->
         <div class="pipeline-step-pane" id="wizard-step-7">
           <div class="step-header-box" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
@@ -1170,7 +1193,7 @@
     <section id="tab-franchises" class="tab-view">
       <div class="card">
         <div class="card-title">
-          <span><i class="fa-solid fa-sitemap"></i> Studio Universes (Sell IP Anytime for Liquidity)</span>
+          <span><i class="fa-solid fa-sitemap"></i> Studio Universes (Sell IP Anytime — Past Movies & 4K Rights Stay Yours)</span>
           <button class="btn-gold" style="font-size:0.72rem; padding:3px 8px;" onclick="openCreateFranchiseModal()"><i class="fa-solid fa-plus"></i> New Franchise</button>
         </div>
         <div id="studio-franchises-list" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:10px; margin-bottom:16px;"></div>
@@ -1216,7 +1239,7 @@
           </button>
         </div>
         <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:10px;">
-          Launched newcomers start at 0 popularity & stats with your custom fee. As their films achieve Hit or Blockbuster verdicts, their stardom and market price grow!
+          Launched newcomers start at 0 popularity & stats with your custom fee. As their films achieve Hit or Blockbuster verdicts, their stardom, fee, and market profit % grow steadily!
         </p>
 
         <h4 style="font-size:0.85rem; color:var(--gold-bright); margin-top:8px; margin-bottom:4px;">Actors & Actresses</h4>
@@ -1241,7 +1264,7 @@
       </div>
     </section>
 
-    <!-- 9. FINANCES & LOANS TAB (100% STUDIO VALUATION LIMIT + FREE CUSTOM INPUTS) -->
+    <!-- 9. FINANCES & LOANS TAB -->
     <section id="tab-finances" class="tab-view">
       <div class="card">
         <div class="card-title"><i class="fa-solid fa-building-columns"></i> Studio Treasury & Credit Facility (100% of Studio Valuation)</div>
@@ -1286,6 +1309,54 @@
 
   </main>
 
+  <!-- MODAL: TALENT CONTRACT NEGOTIATION STUDIO -->
+  <div class="modal-overlay" id="modal-negotiate-talent">
+    <div class="modal-window">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-family:var(--font-display); color:var(--gold-bright); font-size:1.1rem;"><i class="fa-solid fa-file-signature"></i> Talent Deal Negotiation</h3>
+        <button class="btn-outline" style="padding:2px 8px;" onclick="closeNegotiateModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:10px; background:var(--bg-input); border:1px solid var(--border-color-subtle); border-radius:8px; padding:10px; margin-bottom:12px;">
+        <img id="neg-talent-photo" src="" style="width:52px; height:52px; border-radius:50%; object-fit:cover; border:1.5px solid var(--gold-bright);">
+        <div style="flex:1; font-size:0.78rem;">
+          <div style="font-weight:800; font-size:0.95rem; color:var(--gold-bright);" id="neg-talent-name">Star Name</div>
+          <div style="color:var(--text-muted);" id="neg-talent-meta">Popularity: 95 | Role: Lead</div>
+          <div style="margin-top:3px;">Market Demand: <strong style="color:var(--text-main);" id="neg-market-demand">₹50 Cr + 15% Profit</strong></div>
+        </div>
+      </div>
+
+      <div style="background:rgba(212,175,55,0.08); border:1px dashed var(--gold-primary); border-radius:8px; padding:8px 10px; margin-bottom:12px; font-size:0.78rem;">
+        <div>Current Agreed / Counter Terms:</div>
+        <div style="font-weight:800; font-size:0.9rem; color:var(--success); margin-top:2px;" id="neg-current-terms">₹50.00 Cr Upfront + 15% Net Profit Share</div>
+        <div id="neg-status-msg" style="font-size:0.74rem; color:var(--warning); margin-top:4px; font-weight:600;"></div>
+      </div>
+
+      <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:6px;">Contract Deal Structure:</label>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;" id="neg-deal-mode-pills">
+        <button class="curved-choice-btn active" data-dmode="both" onclick="setNegotiationDealMode('both', this)">Both (Fee + Profit %)</button>
+        <button class="curved-choice-btn" data-dmode="fixed" onclick="setNegotiationDealMode('fixed', this)">Fixed Fee Only (0% Share)</button>
+        <button class="curved-choice-btn" data-dmode="pct" onclick="setNegotiationDealMode('pct', this)">Profit % Only (₹0 Upfront)</button>
+      </div>
+
+      <div id="neg-fee-input-wrap">
+        <label style="font-size:0.74rem; font-weight:700; display:block; margin-bottom:3px;">Your Upfront Fee Offer (in ₹ Lakhs):</label>
+        <input type="number" id="neg-offer-fee-lakhs" class="input-field" style="margin-bottom:3px;" min="0" oninput="updateNegotiationOfferPreview()">
+        <div id="neg-offer-fee-preview" style="font-size:0.72rem; font-weight:700; color:var(--gold-bright); margin-bottom:10px;">= ₹0</div>
+      </div>
+
+      <div id="neg-pct-input-wrap">
+        <label style="font-size:0.74rem; font-weight:700; display:block; margin-bottom:3px;">Your Profit Share % Offer (0% to 50%):</label>
+        <input type="number" id="neg-offer-pct" class="input-field" min="0" max="50" step="1" placeholder="e.g. 12">
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:8px; margin-top:6px;">
+        <button class="btn-outline" onclick="pitchTalentCounterOffer()"><i class="fa-solid fa-comments-dollar"></i> Pitch Counter-Offer</button>
+        <button class="btn-gold" onclick="acceptTalentTerms()"><i class="fa-solid fa-check"></i> Sign Deal</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: PRE-RELEASE MARKETING BOOST -->
   <div class="modal-overlay" id="modal-prerelease-publicity">
     <div class="modal-window">
@@ -1304,7 +1375,7 @@
     </div>
   </div>
 
-  <!-- MODAL: LAUNCH NEW TALENT (WITH LIVE RUPEE FORMAT READOUT) -->
+  <!-- MODAL: LAUNCH NEW TALENT -->
   <div class="modal-overlay" id="modal-launch-talent">
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1312,7 +1383,7 @@
         <button class="btn-outline" style="padding:2px 8px;" onclick="closeLaunchTalentModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <p style="font-size:0.74rem; color:var(--text-muted); margin-bottom:12px;">
-        Debut a newcomer with 0 popularity & 0 craft stats. Set their initial debut fee—as their films score Hits & Blockbusters, their stats and fee rise automatically!
+        Debut a newcomer with 0 popularity & 0 craft stats. Set their initial debut fee—as their films score Hits & Blockbusters, their stats, fee, and profit share rise steadily!
       </p>
 
       <label style="font-size:0.76rem; font-weight:700; display:block; margin-bottom:4px;">Talent Role Category:</label>
@@ -1504,7 +1575,7 @@
     </div>
   </div>
 
-  <!-- MODAL: 4K RE-RELEASE WEEK SCHEDULER (WITH COMPETITION & PERCENTAGE) -->
+  <!-- MODAL: 4K RE-RELEASE WEEK SCHEDULER -->
   <div class="modal-overlay" id="modal-rerelease">
     <div class="modal-window">
       <h3 style="font-family:var(--font-display); color:var(--gold-bright); font-size:1.1rem; margin-bottom:4px;">Schedule 4K Remaster Release</h3>
@@ -1525,7 +1596,7 @@
   <!-- END OF PART 1 — APPEND PART 2 IMMEDIATELY BELOW THIS LINE -->
 <script>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.12(k) — COMPLETE TYCOON ENGINE (PART 2)
+       BOLLYWOOD CINEMA v1.12(m) — COMPLETE TYCOON ENGINE (PART 2)
        ========================================================================= */
 
     let CARRIED_OVER_CAPITAL = null;
@@ -1536,7 +1607,7 @@
       const splash = document.getElementById("splash-screen");
       if (splash && !splash.classList.contains("hidden")) {
         splash.classList.add("hidden");
-        if (!localStorage.getItem("bollywood_tycoon_v112k_init")) {
+        if (!localStorage.getItem("bollywood_tycoon_v112m_init")) {
           openOnboardingModal(null);
         }
       }
@@ -1563,62 +1634,62 @@
     ];
 
     let REAL_DIRECTORS = [
-      { id: "dir_hirani", name: "Rajkumar Hirani", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtWXrrDG1kiC5p2dk66JCTl0PMyBNpYOYFV9ZbQi6PaS0N73jGOFKgZYw&s=10", skill: 98, fee: 300000000, style: "Feel-Good 100% Hit Ratio" },
-      { id: "dir_rajamouli", name: "S.S. Rajamouli", photo: "https://i.pinimg.com/736x/f2/93/67/f2936791a5a8de161a27d4e20409dd15.jpg", skill: 99, fee: 500000000, style: "Pan-India Mythological Spectacles" },
-      { id: "dir_slb", name: "Sanjay Leela Bhansali", photo: "https://m.media-amazon.com/images/M/MV5BMzFiODBlYzEtN2Y0Ni00YzM0LWJlYTgtNTkwZGMwMzhjZWMwXkEyXkFqcGc@._V1_.jpg", skill: 95, fee: 250000000, style: "Lavish Visual Period Drama" },
-      { id: "dir_rohit", name: "Rohit Shetty", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-HBq6UCVWoG2G19fJEnP-1Gairw2MPvf_YlFcTjgTwAC7Bc1OUdSxms4D&s=10", skill: 92, fee: 200000000, style: "High-Octane Cop Universe & Comedy" },
-      { id: "dir_vanga", name: "Sandeep Reddy Vanga", photo: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Sandeep_Vanga_Dallas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original/330px-Sandeep_Reddy_Vanga_at_an_interview_for_Animal_in_2023.jpg", skill: 93, fee: 220000000, style: "Raw, Intense Masala Alpha Dramas" },
-      { id: "dir_karan", name: "Karan Johar", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2ThRrOQDpEorf8hY5md0lCUjB4tIVNepYgpU0mMA0Xg&s=10/330px-Karan_Johar_at_an_interview_with_Film_Companion.jpg", skill: 90, fee: 180000000, style: "Family Dynasties & Romance" },
-      { id: "dir_anurag", name: "Anurag Kashyap", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXyTCXzRY6LKBQgoHlV8pLekyVdOxPpzWtm1dPamvgAA&s=10/330px-Anurag_Kashyap_at_the_screening_of_Kennedy_at_Sydney_Film_Festival.jpg", skill: 92, fee: 60000000, style: "Gritty Gangster Noir & Cult Hits" },
-      { id: "dir_siddharth", name: "Siddharth Anand", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShc2YwwJKSr2ZwUaI8J023FJ77Km0a5bJlBv91GuCIf2cooww5jnij7EO3&s=10", skill: 94, fee: 280000000, style: "Slick International Spy Thrillers" }
+      { id: "dir_hirani", name: "Rajkumar Hirani", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtWXrrDG1kiC5p2dk66JCTl0PMyBNpYOYFV9ZbQi6PaS0N73jGOFKgZYw&s=10", skill: 98, fee: 300000000, defaultPct: 12, style: "Feel-Good 100% Hit Ratio" },
+      { id: "dir_rajamouli", name: "S.S. Rajamouli", photo: "https://i.pinimg.com/736x/f2/93/67/f2936791a5a8de161a27d4e20409dd15.jpg", skill: 99, fee: 500000000, defaultPct: 15, style: "Pan-India Mythological Spectacles" },
+      { id: "dir_slb", name: "Sanjay Leela Bhansali", photo: "https://m.media-amazon.com/images/M/MV5BMzFiODBlYzEtN2Y0Ni00YzM0LWJlYTgtNTkwZGMwMzhjZWMwXkEyXkFqcGc@._V1_.jpg", skill: 95, fee: 250000000, defaultPct: 10, style: "Lavish Visual Period Drama" },
+      { id: "dir_rohit", name: "Rohit Shetty", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-HBq6UCVWoG2G19fJEnP-1Gairw2MPvf_YlFcTjgTwAC7Bc1OUdSxms4D&s=10", skill: 92, fee: 200000000, defaultPct: 10, style: "High-Octane Cop Universe & Comedy" },
+      { id: "dir_vanga", name: "Sandeep Reddy Vanga", photo: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Sandeep_Vanga_Dallas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original/330px-Sandeep_Reddy_Vanga_at_an_interview_for_Animal_in_2023.jpg", skill: 93, fee: 220000000, defaultPct: 12, style: "Raw, Intense Masala Alpha Dramas" },
+      { id: "dir_karan", name: "Karan Johar", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2ThRrOQDpEorf8hY5md0lCUjB4tIVNepYgpU0mMA0Xg&s=10/330px-Karan_Johar_at_an_interview_with_Film_Companion.jpg", skill: 90, fee: 180000000, defaultPct: 8, style: "Family Dynasties & Romance" },
+      { id: "dir_anurag", name: "Anurag Kashyap", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXyTCXzRY6LKBQgoHlV8pLekyVdOxPpzWtm1dPamvgAA&s=10/330px-Anurag_Kashyap_at_the_screening_of_Kennedy_at_Sydney_Film_Festival.jpg", skill: 92, fee: 60000000, defaultPct: 5, style: "Gritty Gangster Noir & Cult Hits" },
+      { id: "dir_siddharth", name: "Siddharth Anand", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShc2YwwJKSr2ZwUaI8J023FJ77Km0a5bJlBv91GuCIf2cooww5jnij7EO3&s=10", skill: 94, fee: 280000000, defaultPct: 10, style: "Slick International Spy Thrillers" }
     ];
 
     let REAL_COMPOSERS = [
-      { id: "comp_pritam", name: "Pritam", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuaK3qqD4sW4nlSG9Xq5z5kgcZECr2wFMyPLhHHmI6jQ&s", skill: 97, fee: 30000000 },
-      { id: "comp_rahman", name: "A.R. Rahman", photo: "https://media.assettype.com/outlookbusiness/2025-03-17/fdj708md/Screenshot-2025-03-17-144454.png", skill: 99, fee: 45000000 },
-      { id: "comp_anirudh", name: "Anirudh Ravichander", photo: "https://in.bmscdn.com/iedb/artist/images/website/poster/large/anirudh-ravichander-34897-1738571201.jpg", skill: 98, fee: 40000000 },
-      { id: "comp_vishalshekhar", name: "Vishal-Shekhar", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnXgrYvYvQXRRk2LAbsSHOI8Duvu0XWojr5o-GKSmlR7f6zAhl8echjA4&s=10/330px-Vishal_Dadlani_and_Shekhar_Ravjiani.jpg", skill: 92, fee: 20000000 },
-      { id: "comp_sachinjigar", name: "Sachin-Jigar", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGGinwDUA4to5Xi5l1lJTRRLGfqTJsORyuozM7hlry7g&s", skill: 89, fee: 12000000 },
-      { id: "comp_sel", name: "Shankar-Ehsaan-Loy", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHExUTTAIa6RlCKVNqlnJ_RXI6SeXRMSwAAZOVDbXMGNRw7X8GP7b_qUA&s=10", skill: 94, fee: 22000000 },
-      { id: "comp_amittrivedi", name: "Amit Trivedi", photo: "https://book-my-singer.s3.ap-south-1.amazonaws.com/website-assets/artist/Amit+Trivedi/Book+Amit+Trivedi+for+Corporate+Event.webp", skill: 93, fee: 15000000 },
-      { id: "comp_mithoon", name: "Mithoon", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_0IWqA3Z7Q2oIqAy3JKyGx7mjTZ4pVwMK3AzG_o4XPg&s=10", skill: 90, fee: 14000000 }
+      { id: "comp_pritam", name: "Pritam", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuaK3qqD4sW4nlSG9Xq5z5kgcZECr2wFMyPLhHHmI6jQ&s", skill: 97, fee: 30000000, defaultPct: 3 },
+      { id: "comp_rahman", name: "A.R. Rahman", photo: "https://media.assettype.com/outlookbusiness/2025-03-17/fdj708md/Screenshot-2025-03-17-144454.png", skill: 99, fee: 45000000, defaultPct: 4 },
+      { id: "comp_anirudh", name: "Anirudh Ravichander", photo: "https://in.bmscdn.com/iedb/artist/images/website/poster/large/anirudh-ravichander-34897-1738571201.jpg", skill: 98, fee: 40000000, defaultPct: 4 },
+      { id: "comp_vishalshekhar", name: "Vishal-Shekhar", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnXgrYvYvQXRRk2LAbsSHOI8Duvu0XWojr5o-GKSmlR7f6zAhl8echjA4&s=10/330px-Vishal_Dadlani_and_Shekhar_Ravjiani.jpg", skill: 92, fee: 20000000, defaultPct: 2 },
+      { id: "comp_sachinjigar", name: "Sachin-Jigar", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGGinwDUA4to5Xi5l1lJTRRLGfqTJsORyuozM7hlry7g&s", skill: 89, fee: 12000000, defaultPct: 1 },
+      { id: "comp_sel", name: "Shankar-Ehsaan-Loy", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHExUTTAIa6RlCKVNqlnJ_RXI6SeXRMSwAAZOVDbXMGNRw7X8GP7b_qUA&s=10", skill: 94, fee: 22000000, defaultPct: 2 },
+      { id: "comp_amittrivedi", name: "Amit Trivedi", photo: "https://book-my-singer.s3.ap-south-1.amazonaws.com/website-assets/artist/Amit+Trivedi/Book+Amit+Trivedi+for+Corporate+Event.webp", skill: 93, fee: 15000000, defaultPct: 2 },
+      { id: "comp_mithoon", name: "Mithoon", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_0IWqA3Z7Q2oIqAy3JKyGx7mjTZ4pVwMK3AzG_o4XPg&s=10", skill: 90, fee: 14000000, defaultPct: 1 }
     ];
 
     let ALL_ACTORS = [
-      { id: "srk", name: "Shah Rukh Khan", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro.jpg/330px-Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro.jpg", popularity: 99, skill: 95, fee: 1000000000, tier: "Megastar" },
-      { id: "salman", name: "Salman Khan", photo: "https://m.media-amazon.com/images/M/MV5BMjMwNTIxODg0OF5BMl5BanBnXkFtZTgwODg2NzM0OTE@._V1_FMjpg_UX1000_.jpg/330px-Salman_Khan_at_CCF_event.jpg", popularity: 98, skill: 86, fee: 900000000, tier: "Megastar" },
-      { id: "aamir", name: "Aamir Khan", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRsS0YGpL1seqR4XvLGUquQo8yrxoEZyWfG8OTQFMtZQ&s=10/330px-Aamir_Khan_at_an_event_for_Secret_Superstar.jpg", popularity: 97, skill: 98, fee: 850000000, tier: "Megastar" },
-      { id: "prabhas", name: "Prabhas", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrL1oe7YIUKhOkKubTP6RLz24TJ4MyDNk0LCzJOUzn7g&s=10/330px-Prabhas_at_an_interview_for_Radhe_Shyam.png", popularity: 98, skill: 86, fee: 950000000, tier: "Megastar" },
-      { id: "allu_arjun", name: "Allu Arjun", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-Oq5wSndubh0ZdD2pVGcCIoQw1H136yP4_0jWV2lBDg&s=10/330px-Allu_Arjun_at_the_69th_National_Film_Awards.jpg", popularity: 97, skill: 92, fee: 900000000, tier: "Megastar" },
-      { id: "ranbir", name: "Ranbir Kapoor", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJU_V9EyCmm9Q2q8N-utoY813axx4vgis5mk4ePaRbzQ&s=10/330px-Ranbir_Kapoor_promoting_Brahmastra.jpg", popularity: 96, skill: 96, fee: 700000000, tier: "Superstar" },
-      { id: "ranveer", name: "Ranveer Singh", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_1ocaLu7ZXY25EpR6s3YyE1YvUxSotWHj0ZLoQxYU1laF3U8zq_1eJdcT&s=10/330px-Ranveer_Singh_promoting_Rocky_Aur_Rani_Kii_Prem_Kahaani.jpg", popularity: 94, skill: 94, fee: 550000000, tier: "Superstar" },
-      { id: "hrithik", name: "Hrithik Roshan", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSShduYx9j8yMoov3hk7ikOZ8fEhfk-ab_4Aq5s52bF8t9oiT439yEOZDSE&s=10", popularity: 95, skill: 92, fee: 650000000, tier: "Superstar" },
-      { id: "deepika", name: "Deepika Padukone", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Deepika_Padukone_Cannes_2018_%28cropped%29.jpg/330px-Deepika_Padukone_Cannes_2018_%28cropped%29.jpg", popularity: 97, skill: 93, fee: 300000000, tier: "Superstar" },
-      { id: "alia", name: "Alia Bhatt", photo: "https://upload.wikimedia.org/wikipedia/commons/e/e8/Alia_Bhatt_attends_at_the_2026_Cannes_Film_Festival_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", popularity: 96, skill: 95, fee: 280000000, tier: "Superstar" },
-      { id: "akshay", name: "Akshay Kumar", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Akshay_Kumar.jpg/330px-Akshay_Kumar.jpg", popularity: 93, skill: 84, fee: 550000000, tier: "Superstar" },
-      { id: "ajay", name: "Ajay Devgn", photo: "https://m.media-amazon.com/images/M/MV5BMTY0MDY2MDMwOV5BMl5BanBnXkFtZTgwNDE4MDM0OTE@._V1_.jpg/330px-Ajay_Devgn_at_an_interview_for_Tanhaji.jpg", popularity: 93, skill: 91, fee: 500000000, tier: "Superstar" },
-      { id: "kartik", name: "Kartik Aaryan", photo: "https://upload.wikimedia.org/wikipedia/commons/6/66/Kartik_Aaryan_at_the_Red_Sea_International_Film_Festival_2025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original/330px-Kartik_Aaryan_promoting_Bhool_Bhulaiyaa_2.jpg", popularity: 90, skill: 85, fee: 350000000, tier: "A-Lister" },
-      { id: "vicky", name: "Vicky Kaushal", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-WsCmi7cQ7S2AuAKHD7UL1j69-rHixrJcAyemsQCCmA&s=10/330px-Vicky_Kaushal_at_Sam_Bahadur_promotions.jpg", popularity: 91, skill: 95, fee: 300000000, tier: "A-Lister" },
-      { id: "kiara", name: "Kiara Advani", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcoSVNokKzFVq_tUVlWVZy5gh118WbxUvrg-y5Zn852g&s", popularity: 91, skill: 88, fee: 180000000, tier: "A-Lister" },
-      { id: "kriti", name: "Kriti Sanon", photo: "https://upload.wikimedia.org/wikipedia/commons/4/43/Kriti_Sanon_at_Adipurush_pre_release_event_%282%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", popularity: 90, skill: 90, fee: 160000000, tier: "A-Lister" },
-      { id: "amitabh", name: "Amitabh Bachchan", photo: "https://upload.wikimedia.org/wikipedia/commons/9/9e/Amitabh_Bachchan_December_2013.png?utm_source=simple.wikipedia.org&utm_campaign=index&utm_content=original", popularity: 99, skill: 99, fee: 250000000, tier: "Legend" },
-      { id: "pankaj", name: "Pankaj Tripathi", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT6k0QLzE7D5u4Hw_uo76J7gyV3DJsq8ta8SsIyh0d_r0QcNL-8IodDYk&s=10", popularity: 92, skill: 98, fee: 70000000, tier: "Legend" },
-      { id: "nawaz", name: "Nawazuddin Siddiqui", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVUhh-W9nJanmlRY72u8zuf2QYW8n22cSTwTESbHuQCw&s=10", popularity: 90, skill: 97, fee: 60000000, tier: "Legend" },
-      { id: "manoj", name: "Manoj Bajpayee", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFQworSCQHqjAOyTiwji4SnR4HEydE4cYUBcqECydMWw&s", popularity: 91, skill: 99, fee: 65000000, tier: "Legend" },
-      { id: "tabu", name: "Tabu", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7Shvdq6I0XJ7wMMsA3uOLVi8StYnh1GMIzHurXu2V7a_wyrcyhVz43Z0&s=10", popularity: 93, skill: 98, fee: 90000000, tier: "Legend" },
-      { id: "paresh", name: "Paresh Rawal", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnFjIGRIQZEPtjNB8KT87eChVAaGxtbOTQZ-zSlP4oZA&s=10", popularity: 89, skill: 96, fee: 40000000, tier: "Legend" },
-      { id: "rajkummar", name: "Rajkummar Rao", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdgYC9siUucySoCZLZXL21owXyxaz5C-ailLyg0fdyJZP_ihEFnRH6B5ZT&s=10/330px-Rajkummar_Rao_at_Stree_2_trailer_launch.jpg", popularity: 91, skill: 96, fee: 120000000, tier: "A-Lister" },
-      { id: "vijay_varma", name: "Vijay Varma", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwa0HNmbr10y10Rl2riMoBgXWiNhAWWUBChuM1DrjBPQ&s=10", popularity: 87, skill: 94, fee: 35000000, tier: "A-Lister" }
+      { id: "srk", name: "Shah Rukh Khan", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro.jpg/330px-Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro.jpg", popularity: 99, skill: 95, fee: 1000000000, defaultPct: 18, tier: "Megastar" },
+      { id: "salman", name: "Salman Khan", photo: "https://m.media-amazon.com/images/M/MV5BMjMwNTIxODg0OF5BMl5BanBnXkFtZTgwODg2NzM0OTE@._V1_FMjpg_UX1000_.jpg/330px-Salman_Khan_at_CCF_event.jpg", popularity: 98, skill: 86, fee: 900000000, defaultPct: 16, tier: "Megastar" },
+      { id: "aamir", name: "Aamir Khan", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRsS0YGpL1seqR4XvLGUquQo8yrxoEZyWfG8OTQFMtZQ&s=10/330px-Aamir_Khan_at_an_event_for_Secret_Superstar.jpg", popularity: 97, skill: 98, fee: 850000000, defaultPct: 20, tier: "Megastar" },
+      { id: "prabhas", name: "Prabhas", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrL1oe7YIUKhOkKubTP6RLz24TJ4MyDNk0LCzJOUzn7g&s=10/330px-Prabhas_at_an_interview_for_Radhe_Shyam.png", popularity: 98, skill: 86, fee: 950000000, defaultPct: 16, tier: "Megastar" },
+      { id: "allu_arjun", name: "Allu Arjun", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-Oq5wSndubh0ZdD2pVGcCIoQw1H136yP4_0jWV2lBDg&s=10/330px-Allu_Arjun_at_the_69th_National_Film_Awards.jpg", popularity: 97, skill: 92, fee: 900000000, defaultPct: 15, tier: "Megastar" },
+      { id: "ranbir", name: "Ranbir Kapoor", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJU_V9EyCmm9Q2q8N-utoY813axx4vgis5mk4ePaRbzQ&s=10/330px-Ranbir_Kapoor_promoting_Brahmastra.jpg", popularity: 96, skill: 96, fee: 700000000, defaultPct: 12, tier: "Superstar" },
+      { id: "ranveer", name: "Ranveer Singh", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_1ocaLu7ZXY25EpR6s3YyE1YvUxSotWHj0ZLoQxYU1laF3U8zq_1eJdcT&s=10/330px-Ranveer_Singh_promoting_Rocky_Aur_Rani_Kii_Prem_Kahaani.jpg", popularity: 94, skill: 94, fee: 550000000, defaultPct: 10, tier: "Superstar" },
+      { id: "hrithik", name: "Hrithik Roshan", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSShduYx9j8yMoov3hk7ikOZ8fEhfk-ab_4Aq5s52bF8t9oiT439yEOZDSE&s=10", popularity: 95, skill: 92, fee: 650000000, defaultPct: 12, tier: "Superstar" },
+      { id: "deepika", name: "Deepika Padukone", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Deepika_Padukone_Cannes_2018_%28cropped%29.jpg/330px-Deepika_Padukone_Cannes_2018_%28cropped%29.jpg", popularity: 97, skill: 93, fee: 300000000, defaultPct: 8, tier: "Superstar" },
+      { id: "alia", name: "Alia Bhatt", photo: "https://upload.wikimedia.org/wikipedia/commons/e/e8/Alia_Bhatt_attends_at_the_2026_Cannes_Film_Festival_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", popularity: 96, skill: 95, fee: 280000000, defaultPct: 8, tier: "Superstar" },
+      { id: "akshay", name: "Akshay Kumar", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Akshay_Kumar.jpg/330px-Akshay_Kumar.jpg", popularity: 93, skill: 84, fee: 550000000, defaultPct: 10, tier: "Superstar" },
+      { id: "ajay", name: "Ajay Devgn", photo: "https://m.media-amazon.com/images/M/MV5BMTY0MDY2MDMwOV5BMl5BanBnXkFtZTgwNDE4MDM0OTE@._V1_.jpg/330px-Ajay_Devgn_at_an_interview_for_Tanhaji.jpg", popularity: 93, skill: 91, fee: 500000000, defaultPct: 10, tier: "Superstar" },
+      { id: "kartik", name: "Kartik Aaryan", photo: "https://upload.wikimedia.org/wikipedia/commons/6/66/Kartik_Aaryan_at_the_Red_Sea_International_Film_Festival_2025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original/330px-Kartik_Aaryan_promoting_Bhool_Bhulaiyaa_2.jpg", popularity: 90, skill: 85, fee: 350000000, defaultPct: 6, tier: "A-Lister" },
+      { id: "vicky", name: "Vicky Kaushal", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-WsCmi7cQ7S2AuAKHD7UL1j69-rHixrJcAyemsQCCmA&s=10/330px-Vicky_Kaushal_at_Sam_Bahadur_promotions.jpg", popularity: 91, skill: 95, fee: 300000000, defaultPct: 6, tier: "A-Lister" },
+      { id: "kiara", name: "Kiara Advani", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcoSVNokKzFVq_tUVlWVZy5gh118WbxUvrg-y5Zn852g&s", popularity: 91, skill: 88, fee: 180000000, defaultPct: 4, tier: "A-Lister" },
+      { id: "kriti", name: "Kriti Sanon", photo: "https://upload.wikimedia.org/wikipedia/commons/4/43/Kriti_Sanon_at_Adipurush_pre_release_event_%282%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", popularity: 90, skill: 90, fee: 160000000, defaultPct: 4, tier: "A-Lister" },
+      { id: "amitabh", name: "Amitabh Bachchan", photo: "https://upload.wikimedia.org/wikipedia/commons/9/9e/Amitabh_Bachchan_December_2013.png?utm_source=simple.wikipedia.org&utm_campaign=index&utm_content=original", popularity: 99, skill: 99, fee: 250000000, defaultPct: 8, tier: "Legend" },
+      { id: "pankaj", name: "Pankaj Tripathi", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT6k0QLzE7D5u4Hw_uo76J7gyV3DJsq8ta8SsIyh0d_r0QcNL-8IodDYk&s=10", popularity: 92, skill: 98, fee: 70000000, defaultPct: 3, tier: "Legend" },
+      { id: "nawaz", name: "Nawazuddin Siddiqui", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVUhh-W9nJanmlRY72u8zuf2QYW8n22cSTwTESbHuQCw&s=10", popularity: 90, skill: 97, fee: 60000000, defaultPct: 3, tier: "Legend" },
+      { id: "manoj", name: "Manoj Bajpayee", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFQworSCQHqjAOyTiwji4SnR4HEydE4cYUBcqECydMWw&s", popularity: 91, skill: 99, fee: 65000000, defaultPct: 3, tier: "Legend" },
+      { id: "tabu", name: "Tabu", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7Shvdq6I0XJ7wMMsA3uOLVi8StYnh1GMIzHurXu2V7a_wyrcyhVz43Z0&s=10", popularity: 93, skill: 98, fee: 90000000, defaultPct: 4, tier: "Legend" },
+      { id: "paresh", name: "Paresh Rawal", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnFjIGRIQZEPtjNB8KT87eChVAaGxtbOTQZ-zSlP4oZA&s=10", popularity: 89, skill: 96, fee: 40000000, defaultPct: 2, tier: "Legend" },
+      { id: "rajkummar", name: "Rajkummar Rao", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdgYC9siUucySoCZLZXL21owXyxaz5C-ailLyg0fdyJZP_ihEFnRH6B5ZT&s=10/330px-Rajkummar_Rao_at_Stree_2_trailer_launch.jpg", popularity: 91, skill: 96, fee: 120000000, defaultPct: 4, tier: "A-Lister" },
+      { id: "vijay_varma", name: "Vijay Varma", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwa0HNmbr10y10Rl2riMoBgXWiNhAWWUBChuM1DrjBPQ&s=10", popularity: 87, skill: 94, fee: 35000000, defaultPct: 2, tier: "A-Lister" }
     ];
 
     let REAL_SINGERS = [
-      { id: "sng_arijit", name: "Arijit Singh", photo: "https://static.toiimg.com/thumb/92037952.jpg?photoid=92037952&width=600&resizemode=4", skill: 99, fee: 2500000 },
-      { id: "sng_shreya", name: "Shreya Ghoshal", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSR7xMj8nV-hM_V4oJ3ZS067fxeDYlQ03v9Yz1u-iinuQ&s/330px-Shreya_Ghoshal_at_the_69th_National_Film_Awards.jpg", skill: 99, fee: 2200000 },
-      { id: "sng_sonu", name: "Sonu Nigam", photo: "https://cdn.bollywoodmdb.com/fit-in/celebrities/images-1/600x600/sonu-nigam-698.jpg", skill: 97, fee: 1800000 },
-      { id: "sng-faheem", name: "Faheem Abdullah", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9qeqkGELHOAndWooKXc_KFXTCn1Y7kNdHoRBs-s4AJg&s=10", skill: 99, fee: 1500000 },
-      { id: "sng_diljit", name: "Diljit Dosanjh", photo: "https://www.mordeo.org/files/uploads/2018/04/Singer-Diljit-Dosanjh-HD-Mobile-Wallpaper-950x1689.jpg", skill: 95, fee: 3000000 },
-      { id: "sng_sunidhi", name: "Sunidhi Chauhan", photo: "https://blog.bharatlyrics.com/wp-content/uploads/2023/12/sunidhi-chauhan-instagram-profile-683x1024.jpg", skill: 96, fee: 1600000 },
-      { id: "sng_badshah", name: "Badshah", photo: "https://m.media-amazon.com/images/M/MV5BNjdlM2Q1ZDgtYjUzOC00ZmIyLWE2YTEtYWJlZDQ5NTM4ODE1XkEyXkFqcGc@._V1_.jpg", skill: 88, fee: 2000000 }
+      { id: "sng_arijit", name: "Arijit Singh", photo: "https://static.toiimg.com/thumb/92037952.jpg?photoid=92037952&width=600&resizemode=4", skill: 99, fee: 2500000, defaultPct: 1 },
+      { id: "sng_shreya", name: "Shreya Ghoshal", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSR7xMj8nV-hM_V4oJ3ZS067fxeDYlQ03v9Yz1u-iinuQ&s/330px-Shreya_Ghoshal_at_the_69th_National_Film_Awards.jpg", skill: 99, fee: 2200000, defaultPct: 1 },
+      { id: "sng_sonu", name: "Sonu Nigam", photo: "https://cdn.bollywoodmdb.com/fit-in/celebrities/images-1/600x600/sonu-nigam-698.jpg", skill: 97, fee: 1800000, defaultPct: 0 },
+      { id: "sng-faheem", name: "Faheem Abdullah", photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9qeqkGELHOAndWooKXc_KFXTCn1Y7kNdHoRBs-s4AJg&s=10", skill: 99, fee: 1500000, defaultPct: 0 },
+      { id: "sng_diljit", name: "Diljit Dosanjh", photo: "https://www.mordeo.org/files/uploads/2018/04/Singer-Diljit-Dosanjh-HD-Mobile-Wallpaper-950x1689.jpg", skill: 95, fee: 3000000, defaultPct: 2 },
+      { id: "sng_sunidhi", name: "Sunidhi Chauhan", photo: "https://blog.bharatlyrics.com/wp-content/uploads/2023/12/sunidhi-chauhan-instagram-profile-683x1024.jpg", skill: 96, fee: 1600000, defaultPct: 0 },
+      { id: "sng_badshah", name: "Badshah", photo: "https://m.media-amazon.com/images/M/MV5BNjdlM2Q1ZDgtYjUzOC00ZmIyLWE2YTEtYWJlZDQ5NTM4ODE1XkEyXkFqcGc@._V1_.jpg", skill: 88, fee: 2000000, defaultPct: 1 }
     ];
 
     const SHOOTING_LOCATIONS = [
@@ -1840,6 +1911,18 @@
     let ACTIVE_FRAN_BUYER = "";
     let FRAN_NEGOTIATION_ATTEMPTS = 0;
 
+    // Talent Negotiation Modal State
+    let NEG_CONTEXT = {
+      category: "actor", // 'actor', 'director', 'composer', 'singer'
+      id: null,
+      marketFee: 0,
+      marketPct: 0,
+      agreedFee: 0,
+      agreedPct: 0,
+      dealMode: "both",
+      attempts: 0
+    };
+
     function getCleanDefaultDraft() {
       return {
         title: "",
@@ -1854,10 +1937,10 @@
         lyricsTier: "standard",
         posterUrl: POSTER_PRESETS[0],
         customPosterUploaded: false,
-        cast: [],
-        directorId: null,
-        composerId: null,
-        singers: [],
+        cast: [],          // [{ id, role, dealFee, dealPct }]
+        directorDeal: null,// { id, dealFee, dealPct }
+        composerDeal: null,// { id, dealFee, dealPct }
+        singerDeals: [],   // [{ id, dealFee, dealPct }]
         songCount: 2,
         musicRightsId: "tseries",
         ottRightsId: "netflix",
@@ -2036,6 +2119,9 @@
       document.addEventListener("click", playHaptic);
     }
 
+    /* =========================================================================
+       LAUNCH NEW TALENT + MODERATE POST-HIT RATE GROWTH
+       ========================================================================= */
     function openLaunchTalentModal(defaultRole) {
       LAUNCH_TALENT_ROLE = defaultRole || "actor";
       LAUNCH_TALENT_PHOTO_DATA = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
@@ -2051,7 +2137,6 @@
       document.getElementById("modal-launch-talent").classList.add("active");
     }
 
-    /* LIVE RUPEE FORMAT PREVIEW FOR DEBUT FEE INPUT (e.g. 25 -> ₹25 Lakhs, 150 -> ₹1.50 Cr) */
     function updateLaunchTalentFeePreview() {
       const val = parseFloat(document.getElementById("launch-talent-fee-lakhs").value);
       const prevEl = document.getElementById("launch-talent-fee-preview");
@@ -2113,12 +2198,14 @@
           popularity: 0,
           skill: 0,
           fee: feeInRupees,
+          defaultPct: 0,
           tier: "Debutant",
           isCustom: true
         };
         GAME_STATE.customTalent.actors.unshift(newActor);
         ALL_ACTORS.unshift(newActor);
-        CURRENT_DRAFT.cast.push({ id: newActor.id, role: CURRENT_DRAFT.cast.length === 0 ? "Lead" : "Supporting" });
+        const role = CURRENT_DRAFT.cast.length === 0 ? "Lead" : "Supporting";
+        CURRENT_DRAFT.cast.push({ id: newActor.id, role, dealFee: feeInRupees, dealPct: 0 });
       } else if (LAUNCH_TALENT_ROLE === "director") {
         const newDir = {
           id,
@@ -2126,12 +2213,13 @@
           photo: LAUNCH_TALENT_PHOTO_DATA,
           skill: 0,
           fee: feeInRupees,
+          defaultPct: 0,
           style: "Debut Filmmaker",
           isCustom: true
         };
         GAME_STATE.customTalent.directors.unshift(newDir);
         REAL_DIRECTORS.unshift(newDir);
-        CURRENT_DRAFT.directorId = newDir.id;
+        CURRENT_DRAFT.directorDeal = { id: newDir.id, dealFee: feeInRupees, dealPct: 0 };
       } else if (LAUNCH_TALENT_ROLE === "composer") {
         const newComp = {
           id,
@@ -2139,11 +2227,12 @@
           photo: LAUNCH_TALENT_PHOTO_DATA,
           skill: 0,
           fee: feeInRupees,
+          defaultPct: 0,
           isCustom: true
         };
         GAME_STATE.customTalent.composers.unshift(newComp);
         REAL_COMPOSERS.unshift(newComp);
-        CURRENT_DRAFT.composerId = newComp.id;
+        CURRENT_DRAFT.composerDeal = { id: newComp.id, dealFee: feeInRupees, dealPct: 0 };
       } else if (LAUNCH_TALENT_ROLE === "singer") {
         const newSinger = {
           id,
@@ -2151,12 +2240,13 @@
           photo: LAUNCH_TALENT_PHOTO_DATA,
           skill: 0,
           fee: feeInRupees,
+          defaultPct: 0,
           isCustom: true
         };
         GAME_STATE.customTalent.singers.unshift(newSinger);
         REAL_SINGERS.unshift(newSinger);
         if (CURRENT_DRAFT.songCount > 0) {
-          CURRENT_DRAFT.singers.push(newSinger.id);
+          CURRENT_DRAFT.singerDeals.push({ id: newSinger.id, dealFee: feeInRupees, dealPct: 0 });
         }
       }
 
@@ -2168,6 +2258,7 @@
       triggerConfetti();
     }
 
+    /* MEASURED & REALISTIC TALENT PROGRESSION (NO RUNAWAY SKYROCKETING FEES) */
     function evolveTalentAfterFilmVerdict(film, verdictLabel) {
       const hitTiers = ["Semi Hit", "Hit", "Super Hit", "Super Duper Hit", "Blockbuster", "All-Time Blockbuster"];
       const isHit = hitTiers.includes(verdictLabel);
@@ -2175,9 +2266,9 @@
 
       if (!isHit) return;
 
-      const statGain = isBlockbuster ? 18 : 10;
-      const feeGrowthMult = isBlockbuster ? 2.4 : 1.65;
-      const flatBonus = isBlockbuster ? 15000000 : 5000000;
+      const statGain = isBlockbuster ? 12 : 7;
+      const feeGrowthMult = isBlockbuster ? 1.35 : 1.18;
+      const flatBonus = isBlockbuster ? 4500000 : 1500000; // ₹45L or ₹15L moderate step up
 
       let evolvedNames = [];
 
@@ -2186,41 +2277,46 @@
         if (actor && actor.isCustom) {
           actor.popularity = Math.min(99, (actor.popularity || 0) + statGain);
           actor.skill = Math.min(99, (actor.skill || 0) + statGain);
-          actor.fee = Math.round((actor.fee * feeGrowthMult) + flatBonus);
-          if (actor.popularity >= 85) actor.tier = "Superstar";
-          else if (actor.popularity >= 60) actor.tier = "Rising Star";
-          else actor.tier = "Promising Face";
+          actor.fee = Math.min(850000000, Math.round((actor.fee * feeGrowthMult) + flatBonus));
+          if (actor.popularity >= 85) { actor.tier = "Superstar"; actor.defaultPct = Math.min(15, (actor.defaultPct || 0) + 3); }
+          else if (actor.popularity >= 60) { actor.tier = "Rising Star"; actor.defaultPct = Math.min(8, (actor.defaultPct || 0) + 2); }
+          else if (actor.popularity >= 30) { actor.tier = "Promising Face"; actor.defaultPct = Math.min(4, (actor.defaultPct || 0) + 1); }
           evolvedNames.push(actor.name);
         }
       });
 
-      const dir = REAL_DIRECTORS.find(d => d.id === film.directorId);
+      const dirId = film.directorDeal ? film.directorDeal.id : film.directorId;
+      const dir = REAL_DIRECTORS.find(d => d.id === dirId);
       if (dir && dir.isCustom) {
         dir.skill = Math.min(99, (dir.skill || 0) + statGain);
-        dir.fee = Math.round((dir.fee * feeGrowthMult) + flatBonus);
-        dir.style = dir.skill >= 75 ? "Acclaimed Hitmaker" : "Emerging Visionary";
+        dir.fee = Math.min(400000000, Math.round((dir.fee * feeGrowthMult) + flatBonus));
+        if (dir.skill >= 75) { dir.style = "Acclaimed Hitmaker"; dir.defaultPct = Math.min(12, (dir.defaultPct || 0) + 2); }
+        else if (dir.skill >= 40) { dir.style = "Emerging Visionary"; dir.defaultPct = Math.min(6, (dir.defaultPct || 0) + 1); }
         evolvedNames.push(dir.name);
       }
 
-      const comp = REAL_COMPOSERS.find(c => c.id === film.composerId);
+      const compId = film.composerDeal ? film.composerDeal.id : film.composerId;
+      const comp = REAL_COMPOSERS.find(c => c.id === compId);
       if (comp && comp.isCustom) {
         comp.skill = Math.min(99, (comp.skill || 0) + statGain);
-        comp.fee = Math.round((comp.fee * feeGrowthMult) + 2500000);
+        comp.fee = Math.min(40000000, Math.round((comp.fee * feeGrowthMult) + 1000000));
+        if (comp.skill >= 65) comp.defaultPct = Math.min(3, (comp.defaultPct || 0) + 1);
         evolvedNames.push(comp.name);
       }
 
-      (film.singers || []).forEach(sId => {
-        const sng = REAL_SINGERS.find(s => s.id === sId);
+      (film.singerDeals || []).forEach(sd => {
+        const sng = REAL_SINGERS.find(s => s.id === sd.id);
         if (sng && sng.isCustom) {
           sng.skill = Math.min(99, (sng.skill || 0) + statGain);
-          sng.fee = Math.round((sng.fee * feeGrowthMult) + 500000);
+          sng.fee = Math.min(3000000, Math.round((sng.fee * 1.20) + 200000));
+          if (sng.skill >= 70) sng.defaultPct = Math.min(1, (sng.defaultPct || 0) + 1);
           evolvedNames.push(sng.name);
         }
       });
 
       if (evolvedNames.length > 0) {
         const uniqueNames = [...new Set(evolvedNames)].join(", ");
-        addTradeNews(`[Stardom Rise] Following "${film.title}" (${verdictLabel}), ${uniqueNames} saw a massive surge in popularity and market fee!`);
+        addTradeNews(`[Stardom Rise] Following "${film.title}" (${verdictLabel}), ${uniqueNames} gained popularity & market value!`);
       }
     }
 
@@ -2273,7 +2369,7 @@
       GAME_STATE.cash = CARRIED_OVER_CAPITAL !== null ? CARRIED_OVER_CAPITAL : SELECTED_ONBOARD_CAPITAL;
       CARRIED_OVER_CAPITAL = null;
 
-      localStorage.setItem("bollywood_tycoon_v112k_init", "true");
+      localStorage.setItem("bollywood_tycoon_v112m_init", "true");
       saveState();
       document.getElementById("modal-onboarding").classList.remove("active");
       document.getElementById("studio-name-display").value = chosenName;
@@ -2293,7 +2389,6 @@
       renderPaginatedNews();
     }
 
-    /* MOVIE RUNTIME DURATION SELECTION */
     function setMovieDuration(durVal, el) {
       CURRENT_DRAFT.duration = parseFloat(durVal);
       document.querySelectorAll("#duration-pills .curved-choice-btn").forEach(b => b.classList.remove("active"));
@@ -2617,8 +2712,8 @@
       closeSellCompanyModal();
       triggerConfetti();
 
-      localStorage.removeItem("bollywood_tycoon_v112k");
-      localStorage.removeItem("bollywood_tycoon_v112k_init");
+      localStorage.removeItem("bollywood_tycoon_v112m");
+      localStorage.removeItem("bollywood_tycoon_v112m_init");
 
       GAME_STATE = {
         studioName: "Novus Film Productions",
@@ -2648,6 +2743,9 @@
       }, 1000);
     }
 
+    /* =========================================================================
+       SELL FRANCHISE IP RIGHTS (PRESERVES PAST FILMOGRAPHY, STATS & 4K RE-RELEASE)
+       ========================================================================= */
     function getFranchiseValuation(fran) {
       const baseValue = 80000000;
       const filmBonus = (fran.films || 0) * 65000000;
@@ -2675,7 +2773,7 @@
       document.getElementById("sell-fran-valuation").innerText = formatINR(val);
       document.getElementById("sell-fran-buyer").innerText = ACTIVE_FRAN_BUYER;
       document.getElementById("sell-fran-offer").innerText = formatINR(ACTIVE_FRAN_OFFER);
-      document.getElementById("sell-fran-status").innerText = `${ACTIVE_FRAN_BUYER} wants to acquire all rights to "${fran.name}".`;
+      document.getElementById("sell-fran-status").innerText = `${ACTIVE_FRAN_BUYER} wants to acquire sequel IP rights to "${fran.name}". Your past movies & 4K rights remain yours!`;
       document.getElementById("sell-fran-custom-cr").value = "";
       document.getElementById("modal-sell-franchise").classList.add("active");
     }
@@ -2732,6 +2830,7 @@
       }, 1400);
     }
 
+    /* PRESERVES PAST FILMOGRAPHY, GROSS STATS & 4K RE-RELEASE PRIVILEGES UPON SALE */
     function acceptFranchiseSale() {
       const idx = GAME_STATE.franchises.findIndex(f => f.id === ACTIVE_SELL_FRAN_ID);
       if (idx === -1) return;
@@ -2740,6 +2839,8 @@
       const saleAmount = ACTIVE_FRAN_OFFER;
 
       GAME_STATE.cash += saleAmount;
+
+      // Record in Pan-India Leaderboard under buyer while keeping player's releasedMovies & 4K rights intact!
       BENCHMARK_FRANCHISES.push({
         name: soldFran.name,
         studio: ACTIVE_FRAN_BUYER,
@@ -2748,6 +2849,7 @@
         rating: soldFran.rating || 80
       });
 
+      // Remove only future sequel rights from active studio franchises
       GAME_STATE.franchises.splice(idx, 1);
 
       if (CURRENT_DRAFT.franchiseId === soldFran.id) {
@@ -2755,12 +2857,12 @@
         setFranchiseModel('standalone', document.querySelector("#franchise-model-pills .curved-choice-btn[data-model='standalone']"));
       }
 
-      addTradeNews(`[${GAME_STATE.studioName}] Sold "${soldFran.name}" IP rights to ${ACTIVE_FRAN_BUYER} for ${formatINR(saleAmount)}!`);
+      addTradeNews(`[${GAME_STATE.studioName}] Sold "${soldFran.name}" sequel IP to ${ACTIVE_FRAN_BUYER} for ${formatINR(saleAmount)} (Retained past filmography & 4K rights)!`);
       saveState();
       closeSellFranchiseModal();
       renderAll();
       triggerConfetti();
-      showToast(`Sold "${soldFran.name}" for +${formatINR(saleAmount)}!`, "success");
+      showToast(`Sold "${soldFran.name}" IP for +${formatINR(saleAmount)}! Past movies & 4K rights retained.`, "success");
     }
 
     function handlePosterUpload(e) {
@@ -2890,8 +2992,14 @@
       return 1.0 + ((f.rating / 100) * maxBoost);
     }
 
-    function getDynamicActorFee(actor) {
-      return Math.round(actor.fee * getFranchiseTalentMultiplier(0.45));
+    function getDynamicActorFee(actor, role) {
+      const base = Math.round(actor.fee * getFranchiseTalentMultiplier(0.45));
+      return role === 'Supporting' ? Math.round(base * 0.45) : base;
+    }
+
+    function getDynamicActorPct(actor, role) {
+      const basePct = actor.defaultPct || 0;
+      return role === 'Supporting' ? Math.floor(basePct * 0.5) : basePct;
     }
 
     function getDynamicDirectorFee(dir) {
@@ -2906,19 +3014,229 @@
       return Math.round(sng.fee * getFranchiseTalentMultiplier(0.30));
     }
 
-    /* ALL TALENT LISTS SORTED BY HIGHEST FEE FIRST */
+    /* =========================================================================
+       TALENT SELECTION & NEGOTIATION ENGINE (FIXED / % / BOTH + COUNTER-OFFERS)
+       ========================================================================= */
+    function openNegotiateTalentModal(category, id, event) {
+      if (event) event.stopPropagation();
+      let talentObj = null;
+      let marketFee = 0;
+      let marketPct = 0;
+      let agreedFee = 0;
+      let agreedPct = 0;
+      let metaStr = "";
+
+      if (category === "actor") {
+        talentObj = ALL_ACTORS.find(a => a.id === id);
+        const cEntry = CURRENT_DRAFT.cast.find(c => c.id === id);
+        if (!talentObj || !cEntry) return;
+        marketFee = getDynamicActorFee(talentObj, cEntry.role);
+        marketPct = getDynamicActorPct(talentObj, cEntry.role);
+        agreedFee = cEntry.dealFee !== undefined ? cEntry.dealFee : marketFee;
+        agreedPct = cEntry.dealPct !== undefined ? cEntry.dealPct : marketPct;
+        metaStr = `Popularity: ${talentObj.popularity} | Craft: ${talentObj.skill} | Role: ${cEntry.role}`;
+      } else if (category === "director") {
+        talentObj = REAL_DIRECTORS.find(d => d.id === id);
+        if (!talentObj || !CURRENT_DRAFT.directorDeal) return;
+        marketFee = getDynamicDirectorFee(talentObj);
+        marketPct = talentObj.defaultPct || 0;
+        agreedFee = CURRENT_DRAFT.directorDeal.dealFee;
+        agreedPct = CURRENT_DRAFT.directorDeal.dealPct;
+        metaStr = `Craft Skill: ${talentObj.skill} | Style: ${talentObj.style}`;
+      } else if (category === "composer") {
+        talentObj = REAL_COMPOSERS.find(c => c.id === id);
+        if (!talentObj || !CURRENT_DRAFT.composerDeal) return;
+        marketFee = getDynamicComposerFee(talentObj);
+        marketPct = talentObj.defaultPct || 0;
+        agreedFee = CURRENT_DRAFT.composerDeal.dealFee;
+        agreedPct = CURRENT_DRAFT.composerDeal.dealPct;
+        metaStr = `Melody Skill: ${talentObj.skill}`;
+      } else if (category === "singer") {
+        talentObj = REAL_SINGERS.find(s => s.id === id);
+        const sEntry = CURRENT_DRAFT.singerDeals.find(s => s.id === id);
+        if (!talentObj || !sEntry) return;
+        marketFee = getDynamicSingerFee(talentObj);
+        marketPct = talentObj.defaultPct || 0;
+        agreedFee = sEntry.dealFee;
+        agreedPct = sEntry.dealPct;
+        metaStr = `Vocals Skill: ${talentObj.skill} (Per Track)`;
+      }
+
+      NEG_CONTEXT = {
+        category,
+        id,
+        marketFee,
+        marketPct,
+        agreedFee,
+        agreedPct,
+        dealMode: (agreedFee > 0 && agreedPct > 0) ? "both" : (agreedFee === 0 && agreedPct > 0 ? "pct" : "fixed"),
+        attempts: 0
+      };
+
+      document.getElementById("neg-talent-photo").src = talentObj.photo;
+      document.getElementById("neg-talent-name").innerText = talentObj.name;
+      document.getElementById("neg-talent-meta").innerText = metaStr;
+      document.getElementById("neg-market-demand").innerText = `${formatINR(marketFee)} + ${marketPct}% Profit Share`;
+
+      document.getElementById("neg-offer-fee-lakhs").value = Math.round(agreedFee / 100000);
+      document.getElementById("neg-offer-pct").value = agreedPct;
+      updateNegotiationOfferPreview();
+      updateNegotiationTermsDisplay();
+
+      document.querySelectorAll("#neg-deal-mode-pills .curved-choice-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.dmode === NEG_CONTEXT.dealMode);
+      });
+      applyNegotiationModeInputs();
+
+      document.getElementById("neg-status-msg").innerText = "Adjust upfront fee, profit share %, or deal structure and pitch your offer.";
+      document.getElementById("modal-negotiate-talent").classList.add("active");
+    }
+
+    function closeNegotiateModal() {
+      document.getElementById("modal-negotiate-talent").classList.remove("active");
+    }
+
+    function setNegotiationDealMode(mode, el) {
+      NEG_CONTEXT.dealMode = mode;
+      document.querySelectorAll("#neg-deal-mode-pills .curved-choice-btn").forEach(b => b.classList.remove("active"));
+      if (el) el.classList.add("active");
+      applyNegotiationModeInputs();
+    }
+
+    function applyNegotiationModeInputs() {
+      const feeWrap = document.getElementById("neg-fee-input-wrap");
+      const pctWrap = document.getElementById("neg-pct-input-wrap");
+      const feeInput = document.getElementById("neg-offer-fee-lakhs");
+      const pctInput = document.getElementById("neg-offer-pct");
+
+      if (NEG_CONTEXT.dealMode === "fixed") {
+        feeWrap.style.display = "block";
+        pctWrap.style.display = "none";
+        pctInput.value = 0;
+        if (parseFloat(feeInput.value) === 0 && NEG_CONTEXT.marketFee > 0) {
+          feeInput.value = Math.round((NEG_CONTEXT.marketFee * 1.15) / 100000);
+          updateNegotiationOfferPreview();
+        }
+      } else if (NEG_CONTEXT.dealMode === "pct") {
+        feeWrap.style.display = "none";
+        pctWrap.style.display = "block";
+        feeInput.value = 0;
+        updateNegotiationOfferPreview();
+        if (parseFloat(pctInput.value) === 0) {
+          pctInput.value = Math.min(45, Math.max(5, NEG_CONTEXT.marketPct + 8));
+        }
+      } else {
+        feeWrap.style.display = "block";
+        pctWrap.style.display = "block";
+      }
+    }
+
+    function updateNegotiationOfferPreview() {
+      const lakhs = parseFloat(document.getElementById("neg-offer-fee-lakhs").value);
+      const prev = document.getElementById("neg-offer-fee-preview");
+      if (!prev) return;
+      if (isNaN(lakhs) || lakhs < 0) {
+        prev.innerText = "= ₹0";
+        return;
+      }
+      prev.innerText = `= ${formatINR(Math.round(lakhs * 100000))}`;
+    }
+
+    function updateNegotiationTermsDisplay() {
+      document.getElementById("neg-current-terms").innerText = `${formatINR(NEG_CONTEXT.agreedFee)} Upfront + ${NEG_CONTEXT.agreedPct}% Profit Share`;
+    }
+
+    function pitchTalentCounterOffer() {
+      const statusEl = document.getElementById("neg-status-msg");
+      const offeredLakhs = NEG_CONTEXT.dealMode === "pct" ? 0 : Math.max(0, parseFloat(document.getElementById("neg-offer-fee-lakhs").value) || 0);
+      const offeredPct = NEG_CONTEXT.dealMode === "fixed" ? 0 : Math.min(50, Math.max(0, parseFloat(document.getElementById("neg-offer-pct").value) || 0));
+      const offeredFee = Math.round(offeredLakhs * 100000);
+
+      // Calculate total perceived value of player's offer (each 1% profit share ~ ₹2.2 Cr expected value scaled by movie hype)
+      const { totalHype } = computeDraftHypeAndReach();
+      const hypeLeverage = 1.0 + (totalHype / 180); // Higher movie hype makes stars accept lower upfront fees!
+      const pctUnitValue = 22000000 * hypeLeverage;
+
+      const standardTotalValue = NEG_CONTEXT.marketFee + (NEG_CONTEXT.marketPct * 22000000);
+      const offeredTotalValue = (offeredFee + (offeredPct * pctUnitValue)) * hypeLeverage;
+
+      NEG_CONTEXT.attempts++;
+
+      if (standardTotalValue === 0 || offeredTotalValue >= standardTotalValue * 0.86) {
+        NEG_CONTEXT.agreedFee = offeredFee;
+        NEG_CONTEXT.agreedPct = offeredPct;
+        updateNegotiationTermsDisplay();
+        statusEl.innerHTML = `<span style="color:var(--success);"><i class="fa-solid fa-circle-check"></i> Deal Accepted! Talent agreed to ${formatINR(offeredFee)} + ${offeredPct}% profit share.</span>`;
+      } else {
+        // Talent counters halfway toward their minimum acceptable package
+        const minAcceptable = standardTotalValue * 0.88;
+        if (NEG_CONTEXT.dealMode === "fixed") {
+          const counterFee = Math.round((offeredFee + minAcceptable) / 2);
+          NEG_CONTEXT.agreedFee = counterFee;
+          NEG_CONTEXT.agreedPct = 0;
+          document.getElementById("neg-offer-fee-lakhs").value = Math.round(counterFee / 100000);
+          updateNegotiationOfferPreview();
+        } else if (NEG_CONTEXT.dealMode === "pct") {
+          const neededPct = Math.min(45, Math.max(2, Math.ceil(minAcceptable / pctUnitValue)));
+          const counterPct = Math.round((offeredPct + neededPct) / 2);
+          NEG_CONTEXT.agreedFee = 0;
+          NEG_CONTEXT.agreedPct = counterPct;
+          document.getElementById("neg-offer-pct").value = counterPct;
+        } else {
+          const counterFee = Math.round((offeredFee + (NEG_CONTEXT.marketFee * 0.90)) / 2);
+          const counterPct = Math.min(45, Math.max(offeredPct, Math.round((offeredPct + NEG_CONTEXT.marketPct) / 2)));
+          NEG_CONTEXT.agreedFee = counterFee;
+          NEG_CONTEXT.agreedPct = counterPct;
+          document.getElementById("neg-offer-fee-lakhs").value = Math.round(counterFee / 100000);
+          document.getElementById("neg-offer-pct").value = counterPct;
+          updateNegotiationOfferPreview();
+        }
+        updateNegotiationTermsDisplay();
+        statusEl.innerHTML = `<span style="color:var(--warning);"><i class="fa-solid fa-scale-balanced"></i> Counter-Offer: Talent demands ${formatINR(NEG_CONTEXT.agreedFee)} + ${NEG_CONTEXT.agreedPct}% share.</span>`;
+      }
+    }
+
+    function acceptTalentTerms() {
+      const { category, id, agreedFee, agreedPct } = NEG_CONTEXT;
+      if (category === "actor") {
+        const item = CURRENT_DRAFT.cast.find(c => c.id === id);
+        if (item) { item.dealFee = agreedFee; item.dealPct = agreedPct; }
+      } else if (category === "director" && CURRENT_DRAFT.directorDeal) {
+        CURRENT_DRAFT.directorDeal.dealFee = agreedFee;
+        CURRENT_DRAFT.directorDeal.dealPct = agreedPct;
+      } else if (category === "composer" && CURRENT_DRAFT.composerDeal) {
+        CURRENT_DRAFT.composerDeal.dealFee = agreedFee;
+        CURRENT_DRAFT.composerDeal.dealPct = agreedPct;
+      } else if (category === "singer") {
+        const item = CURRENT_DRAFT.singerDeals.find(s => s.id === id);
+        if (item) { item.dealFee = agreedFee; item.dealPct = agreedPct; }
+      }
+
+      rememberFranchisePreferences();
+      closeNegotiateModal();
+      renderActorTiles();
+      renderDirectorTiles();
+      renderComposerTiles();
+      renderSingerTiles();
+      renderMarketingPromos();
+      updateCostHUD();
+      showToast(`Contract locked: ${formatINR(agreedFee)} + ${agreedPct}% share!`, "success");
+    }
+
+    /* ALL TALENT LISTS SORTED BY HIGHEST FEE FIRST + NEGOTIATE BUTTON ON SELECTED */
     function renderActorTiles() {
       const container = document.getElementById("actors-selection-grid");
       const rosterContainer = document.getElementById("roster-actors-grid");
 
-      const sortedForDraft = [...ALL_ACTORS].sort((a, b) => getDynamicActorFee(b) - getDynamicActorFee(a));
+      const sortedForDraft = [...ALL_ACTORS].sort((a, b) => getDynamicActorFee(b, 'Lead') - getDynamicActorFee(a, 'Lead'));
       const sortedForRoster = [...ALL_ACTORS].sort((a, b) => b.fee - a.fee);
 
       container.innerHTML = sortedForDraft.map(actor => {
         const selectedObj = CURRENT_DRAFT.cast.find(c => c.id === actor.id);
         const isSelected = !!selectedObj;
         const role = selectedObj ? selectedObj.role : 'Lead';
-        const dynamicFee = getDynamicActorFee(actor);
+        const displayFee = isSelected ? selectedObj.dealFee : getDynamicActorFee(actor, 'Lead');
+        const displayPct = isSelected ? selectedObj.dealPct : getDynamicActorPct(actor, 'Lead');
 
         return `
           <div class="tile-card ${isSelected ? 'selected' : ''}" id="actor-card-${actor.id}" onclick="toggleActorCard('${actor.id}', event)">
@@ -2926,12 +3244,16 @@
             <img src="${actor.photo}" alt="${actor.name}" class="tile-img">
             <div class="tile-name">${actor.name}</div>
             <div class="tile-meta">Pop: ${actor.popularity} | Craft: ${actor.skill}</div>
-            <div class="tile-fee">${formatINR(dynamicFee)}</div>
+            <div class="tile-fee">${formatINR(displayFee)}</div>
+            <div class="tile-pct">${displayPct > 0 ? `+ ${displayPct}% Profit Share` : '0% Backend'}</div>
             ${isSelected ? `
               <div class="role-toggle" onclick="event.stopPropagation()">
                 <button class="role-btn ${role === 'Lead' ? 'active' : ''}" onclick="setActorRole('${actor.id}', 'Lead', event)">Lead</button>
                 <button class="role-btn ${role === 'Supporting' ? 'active' : ''}" onclick="setActorRole('${actor.id}', 'Supporting', event)">Supp</button>
               </div>
+              <button class="negotiate-mini-btn" onclick="openNegotiateTalentModal('actor', '${actor.id}', event)">
+                <i class="fa-solid fa-handshake"></i> Negotiate
+              </button>
             ` : ''}
           </div>
         `;
@@ -2945,6 +3267,7 @@
             <div class="tile-name">${a.name}</div>
             <div class="tile-meta">${a.tier} (Pop: ${a.popularity})</div>
             <div class="tile-fee">${formatINR(a.fee)}</div>
+            <div class="tile-pct">${(a.defaultPct || 0) > 0 ? `+ ${a.defaultPct}% Share` : 'Fixed Fee'}</div>
           </div>
         `).join('');
       }
@@ -2956,8 +3279,11 @@
       if (idx > -1) {
         CURRENT_DRAFT.cast.splice(idx, 1);
       } else {
+        const actor = ALL_ACTORS.find(a => a.id === actorId);
         const role = CURRENT_DRAFT.cast.length === 0 ? "Lead" : "Supporting";
-        CURRENT_DRAFT.cast.push({ id: actorId, role });
+        const dealFee = getDynamicActorFee(actor, role);
+        const dealPct = getDynamicActorPct(actor, role);
+        CURRENT_DRAFT.cast.push({ id: actorId, role, dealFee, dealPct });
       }
       renderActorTiles();
       renderLocationsTiles();
@@ -2970,8 +3296,11 @@
     function setActorRole(actorId, newRole, event) {
       if (event) event.stopPropagation();
       const item = CURRENT_DRAFT.cast.find(c => c.id === actorId);
-      if (item) {
+      const actor = ALL_ACTORS.find(a => a.id === actorId);
+      if (item && actor) {
         item.role = newRole;
+        item.dealFee = getDynamicActorFee(actor, newRole);
+        item.dealPct = getDynamicActorPct(actor, newRole);
         renderActorTiles();
         rememberFranchisePreferences();
         renderBrandRights();
@@ -2988,14 +3317,23 @@
       const sortedForRoster = [...REAL_DIRECTORS].sort((a, b) => b.fee - a.fee);
 
       container.innerHTML = sortedForDraft.map(dir => {
-        const dynamicFee = getDynamicDirectorFee(dir);
+        const isSelected = CURRENT_DRAFT.directorDeal && CURRENT_DRAFT.directorDeal.id === dir.id;
+        const displayFee = isSelected ? CURRENT_DRAFT.directorDeal.dealFee : getDynamicDirectorFee(dir);
+        const displayPct = isSelected ? CURRENT_DRAFT.directorDeal.dealPct : (dir.defaultPct || 0);
+
         return `
-          <div class="tile-card ${CURRENT_DRAFT.directorId === dir.id ? 'selected' : ''}" onclick="selectDirector('${dir.id}')">
+          <div class="tile-card ${isSelected ? 'selected' : ''}" onclick="selectDirector('${dir.id}')">
             ${dir.isCustom ? `<span class="debut-badge">NEW</span>` : ''}
             <img src="${dir.photo}" alt="${dir.name}" class="tile-img">
             <div class="tile-name">${dir.name}</div>
             <div class="tile-meta">${dir.style} (Skill: ${dir.skill})</div>
-            <div class="tile-fee">${formatINR(dynamicFee)}</div>
+            <div class="tile-fee">${formatINR(displayFee)}</div>
+            <div class="tile-pct">${displayPct > 0 ? `+ ${displayPct}% Share` : '0% Backend'}</div>
+            ${isSelected ? `
+              <button class="negotiate-mini-btn" onclick="openNegotiateTalentModal('director', '${dir.id}', event)">
+                <i class="fa-solid fa-handshake"></i> Negotiate
+              </button>
+            ` : ''}
           </div>
         `;
       }).join('');
@@ -3008,13 +3346,25 @@
             <div class="tile-name">${d.name}</div>
             <div class="tile-meta">Skill: ${d.skill}</div>
             <div class="tile-fee">${formatINR(d.fee)}</div>
+            <div class="tile-pct">${(d.defaultPct || 0) > 0 ? `+ ${d.defaultPct}% Share` : 'Fixed Fee'}</div>
           </div>
         `).join('');
       }
     }
 
     function selectDirector(id) {
-      CURRENT_DRAFT.directorId = CURRENT_DRAFT.directorId === id ? null : id;
+      if (CURRENT_DRAFT.directorDeal && CURRENT_DRAFT.directorDeal.id === id) {
+        CURRENT_DRAFT.directorDeal = null;
+      } else {
+        const dir = REAL_DIRECTORS.find(d => d.id === id);
+        if (dir) {
+          CURRENT_DRAFT.directorDeal = {
+            id: dir.id,
+            dealFee: getDynamicDirectorFee(dir),
+            dealPct: dir.defaultPct || 0
+          };
+        }
+      }
       renderDirectorTiles();
       rememberFranchisePreferences();
       renderMarketingPromos();
@@ -3029,14 +3379,23 @@
       const sortedForRoster = [...REAL_COMPOSERS].sort((a, b) => b.fee - a.fee);
 
       container.innerHTML = sortedForDraft.map(c => {
-        const dynamicFee = getDynamicComposerFee(c);
+        const isSelected = CURRENT_DRAFT.composerDeal && CURRENT_DRAFT.composerDeal.id === c.id;
+        const displayFee = isSelected ? CURRENT_DRAFT.composerDeal.dealFee : getDynamicComposerFee(c);
+        const displayPct = isSelected ? CURRENT_DRAFT.composerDeal.dealPct : (c.defaultPct || 0);
+
         return `
-          <div class="tile-card ${CURRENT_DRAFT.composerId === c.id ? 'selected' : ''}" onclick="selectComposer('${c.id}')">
+          <div class="tile-card ${isSelected ? 'selected' : ''}" onclick="selectComposer('${c.id}')">
             ${c.isCustom ? `<span class="debut-badge">NEW</span>` : ''}
             <img src="${c.photo}" alt="${c.name}" class="tile-img">
             <div class="tile-name">${c.name}</div>
             <div class="tile-meta">Melody: ${c.skill}</div>
-            <div class="tile-fee">${formatINR(dynamicFee)}</div>
+            <div class="tile-fee">${formatINR(displayFee)}</div>
+            <div class="tile-pct">${displayPct > 0 ? `+ ${displayPct}% Share` : '0% Backend'}</div>
+            ${isSelected ? `
+              <button class="negotiate-mini-btn" onclick="openNegotiateTalentModal('composer', '${c.id}', event)">
+                <i class="fa-solid fa-handshake"></i> Negotiate
+              </button>
+            ` : ''}
           </div>
         `;
       }).join('');
@@ -3049,13 +3408,25 @@
             <div class="tile-name">${c.name}</div>
             <div class="tile-meta">Melody: ${c.skill}</div>
             <div class="tile-fee">${formatINR(c.fee)}</div>
+            <div class="tile-pct">${(c.defaultPct || 0) > 0 ? `+ ${c.defaultPct}% Share` : 'Fixed Fee'}</div>
           </div>
         `).join('');
       }
     }
 
     function selectComposer(id) {
-      CURRENT_DRAFT.composerId = CURRENT_DRAFT.composerId === id ? null : id;
+      if (CURRENT_DRAFT.composerDeal && CURRENT_DRAFT.composerDeal.id === id) {
+        CURRENT_DRAFT.composerDeal = null;
+      } else {
+        const comp = REAL_COMPOSERS.find(c => c.id === id);
+        if (comp) {
+          CURRENT_DRAFT.composerDeal = {
+            id: comp.id,
+            dealFee: getDynamicComposerFee(comp),
+            dealPct: comp.defaultPct || 0
+          };
+        }
+      }
       renderComposerTiles();
       rememberFranchisePreferences();
       renderBrandRights();
@@ -3071,14 +3442,24 @@
       const sortedForRoster = [...REAL_SINGERS].sort((a, b) => b.fee - a.fee);
 
       container.innerHTML = sortedForDraft.map(s => {
-        const dynamicFee = getDynamicSingerFee(s);
+        const selectedObj = CURRENT_DRAFT.singerDeals.find(x => x.id === s.id);
+        const isSelected = !!selectedObj;
+        const displayFee = isSelected ? selectedObj.dealFee : getDynamicSingerFee(s);
+        const displayPct = isSelected ? selectedObj.dealPct : (s.defaultPct || 0);
+
         return `
-          <div class="tile-card ${CURRENT_DRAFT.singers.includes(s.id) ? 'selected' : ''}" onclick="toggleSinger('${s.id}')">
+          <div class="tile-card ${isSelected ? 'selected' : ''}" onclick="toggleSinger('${s.id}')">
             ${s.isCustom ? `<span class="debut-badge">NEW</span>` : ''}
             <img src="${s.photo}" alt="${s.name}" class="tile-img">
             <div class="tile-name">${s.name}</div>
             <div class="tile-meta">Vocals: ${s.skill}</div>
-            <div class="tile-fee">${formatINR(dynamicFee)} / track</div>
+            <div class="tile-fee">${formatINR(displayFee)} / trk</div>
+            <div class="tile-pct">${displayPct > 0 ? `+ ${displayPct}% Share` : '0% Backend'}</div>
+            ${isSelected ? `
+              <button class="negotiate-mini-btn" onclick="openNegotiateTalentModal('singer', '${s.id}', event)">
+                <i class="fa-solid fa-handshake"></i> Negotiate
+              </button>
+            ` : ''}
           </div>
         `;
       }).join('');
@@ -3090,17 +3471,26 @@
             <img src="${s.photo}" class="tile-img">
             <div class="tile-name">${s.name}</div>
             <div class="tile-meta">Vocals: ${s.skill}</div>
-            <div class="tile-fee">${formatINR(s.fee)} / track</div>
+            <div class="tile-fee">${formatINR(s.fee)} / trk</div>
+            <div class="tile-pct">${(s.defaultPct || 0) > 0 ? `+ ${s.defaultPct}% Share` : 'Fixed Fee'}</div>
           </div>
         `).join('');
       }
     }
 
     function toggleSinger(id) {
-      if (CURRENT_DRAFT.singers.includes(id)) {
-        CURRENT_DRAFT.singers = CURRENT_DRAFT.singers.filter(x => x !== id);
+      const idx = CURRENT_DRAFT.singerDeals.findIndex(x => x.id === id);
+      if (idx > -1) {
+        CURRENT_DRAFT.singerDeals.splice(idx, 1);
       } else {
-        CURRENT_DRAFT.singers.push(id);
+        const sng = REAL_SINGERS.find(s => s.id === id);
+        if (sng) {
+          CURRENT_DRAFT.singerDeals.push({
+            id: sng.id,
+            dealFee: getDynamicSingerFee(sng),
+            dealPct: sng.defaultPct || 0
+          });
+        }
       }
       renderSingerTiles();
       rememberFranchisePreferences();
@@ -3178,7 +3568,8 @@
     function calculateMusicAdvance(lbl) {
       const albumSize = CURRENT_DRAFT.songCount;
       if (albumSize === 0) return 0;
-      const comp = REAL_COMPOSERS.find(c => c.id === CURRENT_DRAFT.composerId);
+      const compId = CURRENT_DRAFT.composerDeal ? CURRENT_DRAFT.composerDeal.id : null;
+      const comp = REAL_COMPOSERS.find(c => c.id === compId);
       const composerBonus = comp ? (0.7 + (comp.skill / 150)) : 0.75;
       const lyricsBonus = CURRENT_DRAFT.lyricsTier === 'legend' ? 1.3 : (CURRENT_DRAFT.lyricsTier === 'poetic' ? 1.15 : 1.0);
       const franMult = getFranchiseFameMultiplier();
@@ -3247,9 +3638,6 @@
       return Math.min(100, starPower);
     }
 
-    /* =========================================================================
-       BASE PRODUCTION BUDGET & BUDGET-SCALED MARKETING PRICES (HYPE % UNCHANGED)
-       ========================================================================= */
     function getDurationSpec(dur) {
       const d = dur || 2.0;
       if (d <= 1.0) return { cost: 0, hype: 0 };
@@ -3261,10 +3649,9 @@
       return { cost: 750000000, hype: 20 };
     }
 
+    /* BASE PRODUCTION COST USING NEGOTIATED UPFRONT TALENT FEES */
     function calculateBaseProductionCost() {
       let cost = 45000000;
-
-      // Movie Duration cost
       cost += getDurationSpec(CURRENT_DRAFT.duration).cost;
 
       if (CURRENT_DRAFT.scriptQuality === "masterpiece") cost += 50000000;
@@ -3289,42 +3676,43 @@
       });
 
       CURRENT_DRAFT.cast.forEach(c => {
-        const a = ALL_ACTORS.find(x => x.id === c.id);
-        if (a) {
-          const dynamicFee = getDynamicActorFee(a);
-          cost += c.role === 'Lead' ? dynamicFee : Math.round(dynamicFee * 0.45);
-        }
+        cost += (c.dealFee || 0);
       });
 
-      if (CURRENT_DRAFT.directorId) {
-        const d = REAL_DIRECTORS.find(x => x.id === CURRENT_DRAFT.directorId);
-        if (d) cost += getDynamicDirectorFee(d);
+      if (CURRENT_DRAFT.directorDeal) {
+        cost += (CURRENT_DRAFT.directorDeal.dealFee || 0);
       }
 
-      if (CURRENT_DRAFT.composerId) {
-        const comp = REAL_COMPOSERS.find(x => x.id === CURRENT_DRAFT.composerId);
-        if (comp) cost += getDynamicComposerFee(comp);
+      if (CURRENT_DRAFT.composerDeal) {
+        cost += (CURRENT_DRAFT.composerDeal.dealFee || 0);
       }
 
       if (CURRENT_DRAFT.songCount > 0) {
         if (CURRENT_DRAFT.lyricsTier === 'legend') cost += 18000000;
         else if (CURRENT_DRAFT.lyricsTier === 'poetic') cost += 6000000;
         else cost += 1500000;
-      }
 
-      if (CURRENT_DRAFT.songCount > 0 && CURRENT_DRAFT.singers.length > 0) {
-        CURRENT_DRAFT.singers.forEach(sId => {
-          const sng = REAL_SINGERS.find(x => x.id === sId);
-          if (sng) cost += (getDynamicSingerFee(sng) * CURRENT_DRAFT.songCount);
+        CURRENT_DRAFT.singerDeals.forEach(sd => {
+          cost += ((sd.dealFee || 0) * CURRENT_DRAFT.songCount);
         });
       }
 
       return cost;
     }
 
+    function calculateTotalProfitSharePct() {
+      let totalPct = 0;
+      CURRENT_DRAFT.cast.forEach(c => { totalPct += (c.dealPct || 0); });
+      if (CURRENT_DRAFT.directorDeal) totalPct += (CURRENT_DRAFT.directorDeal.dealPct || 0);
+      if (CURRENT_DRAFT.composerDeal) totalPct += (CURRENT_DRAFT.composerDeal.dealPct || 0);
+      if (CURRENT_DRAFT.songCount > 0) {
+        CURRENT_DRAFT.singerDeals.forEach(sd => { totalPct += (sd.dealPct || 0); });
+      }
+      return Math.min(75, totalPct);
+    }
+
     function getBudgetScaledMarketingPrice(baseFee, prodBudget) {
       const budget = prodBudget !== undefined ? prodBudget : calculateBaseProductionCost();
-      // Scales smoothly as movie budget rises (1.0x at ₹20 Cr, up to 3.5x+ for ₹300+ Cr mega-productions)
       const scaleMult = 1 + (Math.max(0, budget - 150000000) / 1200000000);
       return Math.round(baseFee * scaleMult);
     }
@@ -3368,6 +3756,7 @@
       updateMarketingMeters();
     }
 
+    /* RUNTIME HYPE + MARKETING HYPE PRESERVED ACCURATELY THROUGH LAUNCH */
     function computeDraftHypeAndReach() {
       let marketingHype = 0;
       let totalSpend = 0;
@@ -3385,7 +3774,7 @@
 
       marketingHype = Math.round(marketingHype * 10) / 10;
 
-      // Duration attracts 5-20% more hype
+      // Runtime duration hype (+3% to +20%) always carries through into totalHype!
       const durationHype = getDurationSpec(CURRENT_DRAFT.duration).hype;
       if (durationHype > 0) {
         reachPopulation += (durationHype * 1500000);
@@ -3412,16 +3801,16 @@
         }
       }
 
-      let exclusiveBonus = (CURRENT_DRAFT.releaseFormat === "only_theatres" && (marketingHype > 0 || castHype > 0)) ? 3 : 0;
+      let exclusiveBonus = (CURRENT_DRAFT.releaseFormat === "only_theatres" && (marketingHype > 0 || castHype > 0 || durationHype > 0)) ? 3 : 0;
 
-      const totalHype = Math.min(100, Math.round((marketingHype + durationHype + castHype + franchiseHype + exclusiveBonus) * 10) / 10);
+      const totalHype = Math.round((marketingHype + durationHype + castHype + franchiseHype + exclusiveBonus) * 10) / 10;
       reachPopulation = Math.min(1050000000, reachPopulation);
 
-      return { marketingHype, totalHype, totalSpend, reachPopulation };
+      return { marketingHype, durationHype, totalHype, totalSpend, reachPopulation };
     }
 
     function updateMarketingMeters() {
-      const { marketingHype, totalHype, totalSpend, reachPopulation } = computeDraftHypeAndReach();
+      const { marketingHype, durationHype, totalHype, totalSpend, reachPopulation } = computeDraftHypeAndReach();
 
       let reachFormatted = "0 People";
       if (reachPopulation >= 10000000) {
@@ -3436,7 +3825,7 @@
       const hEl = document.getElementById("m-stat-hype");
       const cEl = document.getElementById("m-stat-cost");
       if (rEl) rEl.innerText = reachFormatted;
-      if (hEl) hEl.innerHTML = `<i class="fa-solid fa-fire"></i> ${marketingHype.toFixed(1)} / 100 (Total: ${totalHype})`;
+      if (hEl) hEl.innerHTML = `<i class="fa-solid fa-fire"></i> ${marketingHype.toFixed(1)}/100 <span style="font-size:0.72rem; color:var(--success);">(Launch: ${totalHype})</span>`;
       if (cEl) cEl.innerText = formatINR(totalSpend);
     }
 
@@ -3546,9 +3935,11 @@
       const totalCost = calculateProductionCosts();
       const totalInflow = calculateGuaranteedInflow();
       const netOutlay = totalCost - totalInflow;
+      const totalSharePct = calculateTotalProfitSharePct();
+
       document.getElementById("hud-total-cost").innerText = formatINR(totalCost);
       document.getElementById("hud-total-inflow").innerText = "+" + formatINR(totalInflow);
-      document.getElementById("hud-net-outlay").innerText = (netOutlay > 0 ? "-" : "+") + formatINR(Math.abs(netOutlay));
+      document.getElementById("hud-net-outlay").innerHTML = `${(netOutlay > 0 ? "-" : "+") + formatINR(Math.abs(netOutlay))} <span style="font-size:0.68rem; color:var(--warning);">(${totalSharePct}% Talent Share)</span>`;
     }
 
     function computeScreensFromHype(hypeVal) {
@@ -3560,14 +3951,13 @@
     function greenlightFilm() {
       if (!CURRENT_DRAFT.title.trim()) { showToast("Enter a project title!", "error"); goToStep(1); return; }
       if (CURRENT_DRAFT.cast.length === 0) { showToast("Cast at least one actor!", "error"); goToStep(2); return; }
-      if (!CURRENT_DRAFT.directorId) { showToast("Select a director!", "error"); goToStep(3); return; }
+      if (!CURRENT_DRAFT.directorDeal) { showToast("Select a director!", "error"); goToStep(3); return; }
       if (CURRENT_DRAFT.locations.length === 0) { showToast("Select at least one shooting location!", "error"); goToStep(4); return; }
 
       const totalCost = calculateProductionCosts();
       const totalInflow = calculateGuaranteedInflow();
       const netCashRequired = totalCost - totalInflow;
 
-      /* SHORT FORMAT NOTIFICATION SHOWING EXACT DEFICIT AMOUNT NEEDED */
       if (netCashRequired > 0 && GAME_STATE.cash < netCashRequired) {
         const shortfall = netCashRequired - GAME_STATE.cash;
         showToast(`Insufficient funds! Need ${formatINR(shortfall)} more.`, "error");
@@ -3577,6 +3967,7 @@
       GAME_STATE.cash -= netCashRequired;
       const releaseWeek = GAME_STATE.week + CURRENT_DRAFT.releaseWeekOffset;
       const { totalHype } = computeDraftHypeAndReach();
+      const talentProfitSharePct = calculateTotalProfitSharePct();
 
       let startingScreens = 0;
       if (CURRENT_DRAFT.releaseFormat !== "ott_satellite") {
@@ -3597,9 +3988,12 @@
         lyricsTier: CURRENT_DRAFT.lyricsTier,
         posterUrl: CURRENT_DRAFT.posterUrl,
         cast: JSON.parse(JSON.stringify(CURRENT_DRAFT.cast)),
-        directorId: CURRENT_DRAFT.directorId,
-        composerId: CURRENT_DRAFT.composerId,
-        singers: [...CURRENT_DRAFT.singers],
+        directorDeal: JSON.parse(JSON.stringify(CURRENT_DRAFT.directorDeal)),
+        directorId: CURRENT_DRAFT.directorDeal.id,
+        composerDeal: CURRENT_DRAFT.composerDeal ? JSON.parse(JSON.stringify(CURRENT_DRAFT.composerDeal)) : null,
+        composerId: CURRENT_DRAFT.composerDeal ? CURRENT_DRAFT.composerDeal.id : null,
+        singerDeals: JSON.parse(JSON.stringify(CURRENT_DRAFT.singerDeals)),
+        talentProfitSharePct: talentProfitSharePct,
         songCount: CURRENT_DRAFT.songCount,
         cost: totalCost,
         inflow: totalInflow,
@@ -3614,7 +4008,7 @@
 
       GAME_STATE.activeProductions.push(newFilm);
       rememberFranchisePreferences(true);
-      addTradeNews(`[${GAME_STATE.studioName}] Officially greenlit "${newFilm.title}" (${newFilm.genre}) for Week ${releaseWeek} on a budget of ${formatINR(totalCost)}!`);
+      addTradeNews(`[${GAME_STATE.studioName}] Officially greenlit "${newFilm.title}" (${newFilm.genre}, ${newFilm.duration}h) for Week ${releaseWeek} on a budget of ${formatINR(totalCost)}!`);
       saveState();
 
       const screenMsg = startingScreens > 0 ? `Screens: ${startingScreens.toLocaleString()} | Hype: ${totalHype}/100` : `Direct OTT & Satellite Premiere`;
@@ -3628,10 +4022,12 @@
     }
 
     function computeQualityScore() {
-      const dir = REAL_DIRECTORS.find(d => d.id === CURRENT_DRAFT.directorId);
+      const dirId = CURRENT_DRAFT.directorDeal ? CURRENT_DRAFT.directorDeal.id : null;
+      const dir = REAL_DIRECTORS.find(d => d.id === dirId);
       const dirScore = dir ? dir.skill : 50;
       const castPower = getCastStarPower();
-      const comp = REAL_COMPOSERS.find(c => c.id === CURRENT_DRAFT.composerId);
+      const compId = CURRENT_DRAFT.composerDeal ? CURRENT_DRAFT.composerDeal.id : null;
+      const comp = REAL_COMPOSERS.find(c => c.id === compId);
       const musicScore = comp ? comp.skill : 50;
       const lyricsBonus = CURRENT_DRAFT.lyricsTier === 'legend' ? 5 : (CURRENT_DRAFT.lyricsTier === 'poetic' ? 2 : 0);
       
@@ -3785,7 +4181,8 @@
           const bump = Math.round(run.weeklyHistory[run.weeklyHistory.length - 1] * 0.18);
           run.weeklyHistory[run.weeklyHistory.length - 1] += bump;
           run.totalGross += bump;
-          const share = Math.round(bump * 0.45);
+          const studioNetPct = 0.45 * (1 - ((run.talentProfitSharePct || 0) / 100));
+          const share = Math.round(bump * studioNetPct);
           run.producerEarnings += share;
           GAME_STATE.cash += share;
           showToast(`"${run.title}" saw theatre rush spillover! (+${formatINR(bump)})`, "info");
@@ -3808,8 +4205,10 @@
     }
 
     function startTheatricalRun(film) {
+      const studioNetPct = 0.45 * (1 - ((film.talentProfitSharePct || 0) / 100));
+
       if (film.releaseFormat === "ott_satellite") {
-        const digitalRoyalties = Math.round(film.inflow * 0.15);
+        const digitalRoyalties = Math.round(film.inflow * 0.15 * (1 - ((film.talentProfitSharePct || 0) / 100)));
         const streamEntry = {
           ...film,
           currentWeekOfRun: 1,
@@ -3850,7 +4249,7 @@
       const hypeFactor = hypeVal <= 0 ? 0.04 : (0.10 + ((Math.min(100, hypeVal) / 100) * 1.95)) * blastBonus;
       
       const opening = Math.max(250000, Math.round((starPower * 2600000) * screenMultiplier * season.mult * clashMult * (film.quality / 85) * hypeFactor));
-      const share = Math.round(opening * 0.45);
+      const share = Math.round(opening * studioNetPct);
 
       const theatreEntry = {
         ...film,
@@ -3876,12 +4275,12 @@
       triggerConfetti();
     }
 
-    /* ALL JUBILEES + 5 YEAR LEGACY (210 WKS), 10 YEAR LEGACY (480 WKS) & CONTINUING EVERY 5 YEARS */
     function processTheatreCollections() {
       GAME_STATE.theatreRuns.forEach(run => {
         if (!run.active) return;
         run.currentWeekOfRun++;
         const lastColl = run.weeklyHistory[run.weeklyHistory.length - 1];
+        const studioNetPct = 0.45 * (1 - ((run.talentProfitSharePct || 0) / 100));
 
         if (run.releaseFormat === "ott_satellite") {
           run.activeHype = Math.max(0, run.activeHype - 12);
@@ -3936,7 +4335,7 @@
         run.weeklyHistory.push(thisGross);
         run.totalGross += thisGross;
 
-        const share = Math.round(thisGross * 0.45);
+        const share = Math.round(thisGross * studioNetPct);
         run.producerEarnings += share;
         GAME_STATE.cash += share;
 
@@ -3988,7 +4387,6 @@
       });
     }
 
-    /* IMMEDIATE TAKE DOWN FROM CINEMAS BUTTON */
     function takeDownFilmFromCinemas(runId) {
       const run = GAME_STATE.theatreRuns.find(r => r.id === runId);
       if (!run || !run.active) return;
@@ -4001,7 +4399,6 @@
       showToast(`"${run.title}" taken down from cinemas & archived.`, "info");
     }
 
-    /* PRE-RELEASE MARKETING BOOST (PRICES SCALED TO MOVIE BUDGET) */
     function openPreReleasePublicityModal(prodId) {
       ACTIVE_PREREL_PROD_ID = prodId;
       const prod = GAME_STATE.activeProductions.find(p => p.id === prodId);
@@ -4171,7 +4568,6 @@
       renderFranchiseView();
     }
 
-    /* LIVE RUNS INCLUDE BOTH "BOOST HYPE" AND "TAKE DOWN" BUTTONS */
     function renderTheatricalRuns() {
       const container = document.getElementById("theatrical-runs-container");
       const upContainer = document.getElementById("theatrical-upcoming-container");
@@ -4190,7 +4586,7 @@
                     <span style="font-family:var(--font-display); font-size:0.88rem; color:var(--gold-bright);">${prod.title}</span>
                     ${isBlast ? `<span class="blast-badge"><i class="fa-solid fa-fire"></i> CINEMA BLAST!</span>` : ''}
                   </div>
-                  <div style="font-size:0.72rem; color:var(--text-muted);">${prod.genre} • Releasing in ${prod.weeksRemaining} Wks (Week ${prod.releaseWeek})</div>
+                  <div style="font-size:0.72rem; color:var(--text-muted);">${prod.genre} (${prod.duration || 2}h) • Releasing in ${prod.weeksRemaining} Wks (Week ${prod.releaseWeek})</div>
                   <div style="font-size:0.72rem; color:var(--warning); font-weight:700;">
                     Pre-Release Hype: ${prod.hype || 0}/100 | ${prod.releaseFormat === 'ott_satellite' ? 'Direct Digital Stream' : `Target Screens: ${(prod.screens || 0).toLocaleString()}`}
                   </div>
@@ -4222,7 +4618,7 @@
                       ${run.jubilee ? `<span class="jubilee-badge"><i class="fa-solid fa-crown"></i> ${run.jubilee}</span>` : ''}
                     </div>
                     <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">
-                      ${run.genre} • ${run.releaseFormat === 'ott_satellite' ? 'Streaming Series' : `Wk ${run.currentWeekOfRun} in Cinemas`}
+                      ${run.genre} (${run.duration || 2}h) • ${run.releaseFormat === 'ott_satellite' ? 'Streaming Series' : `Wk ${run.currentWeekOfRun} in Cinemas`}
                     </div>
                     <div style="font-size:0.72rem; color:var(--warning); font-weight:700; margin-top:2px;">
                       ${run.releaseFormat === 'ott_satellite' ? 'Direct Digital Streaming' : `Active Screens: ${(run.activeScreens || 0).toLocaleString()} | Hype: ${run.activeHype || 0}/100 ${run.boostTurnsRemaining > 0 ? `<span style="color:var(--success);">(Surge Active: ${run.boostTurnsRemaining}w)</span>` : ''}`}
@@ -4296,7 +4692,7 @@
               </div>
               <div style="font-size:0.7rem; color:var(--text-muted); font-style:italic; margin-top:1px;">"${v.desc}"</div>
               <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">
-                ${movie.genre} • Budget: <strong style="color:var(--danger);">${formatINR(movie.cost)}</strong> | Gross: <strong style="color:var(--gold-bright);">${formatINR(movie.totalGross)}</strong>
+                ${movie.genre} (${movie.duration || 2}h) • Budget: <strong style="color:var(--danger);">${formatINR(movie.cost)}</strong> | Gross: <strong style="color:var(--gold-bright);">${formatINR(movie.totalGross)}</strong>
               </div>
               <div style="font-size:0.74rem; color:var(--success); font-weight:700;">Net Profit: ${formatINR(movie.producerEarnings + movie.inflow - movie.cost)}</div>
               ${movie.awardsWon && movie.awardsWon.length > 0 ? `<div style="font-size:0.68rem; color:var(--gold-bright); margin-top:2px;"><i class="fa-solid fa-award"></i> ${movie.awardsWon.join(', ')}</div>` : ''}
@@ -4312,10 +4708,11 @@
     function openMovieDossier(movieId, isRunning) {
       const film = (isRunning ? GAME_STATE.theatreRuns : GAME_STATE.releasedMovies).find(m => m.id === movieId);
       if (!film) return;
-      const dir = REAL_DIRECTORS.find(d => d.id === film.directorId);
+      const dirId = film.directorDeal ? film.directorDeal.id : film.directorId;
+      const dir = REAL_DIRECTORS.find(d => d.id === dirId);
       const castNames = film.cast.map(c => {
         const actor = ALL_ACTORS.find(a => a.id === c.id);
-        return `${actor ? actor.name : 'Star'} (${c.role})`;
+        return `${actor ? actor.name : 'Star'} (${c.role}${c.dealPct ? ` • ${c.dealPct}%` : ''})`;
       }).join(', ');
       
       const v = film.verdict ? { label: film.verdict, css: film.verdictCss, desc: film.verdictDesc } : computeBoxOfficeVerdict(film);
@@ -4345,10 +4742,11 @@
           <img src="${film.posterUrl}" style="width:75px; height:105px; border-radius:6px; object-fit:cover; border:1.5px solid var(--gold-bright);">
           <div style="flex:1; font-size:0.78rem;">
             <div>Format: <strong style="color:var(--gold-bright);">${film.releaseFormat === 'only_theatres' ? 'Only Theatres (Exclusive)' : (film.releaseFormat === 'ott_satellite' ? 'Direct OTT & Satellite' : 'Theatres & OTT')}</strong></div>
-            <div style="margin-top:2px;">Runtime: <strong>${film.duration ? film.duration.toFixed(2) + ' hrs' : '2.00 hrs'}</strong></div>
+            <div style="margin-top:2px;">Runtime: <strong>${film.duration ? film.duration + ' hrs' : '2 hrs'}</strong></div>
             <div style="margin-top:2px;">Director: <strong style="color:var(--text-main);">${dir ? dir.name : 'Director'}</strong></div>
             <div style="margin-top:2px;">Cast: <span style="color:var(--text-muted);">${castNames}</span></div>
             <div style="margin-top:2px;">Locations: <span style="color:var(--text-muted);">${locsText || 'Indoor Set'}</span></div>
+            <div style="margin-top:2px;">Talent Profit Share: <strong style="color:var(--warning);">${film.talentProfitSharePct || 0}%</strong></div>
             <div style="margin-top:2px;">Quality Rating: <strong style="color:var(--gold-bright);">${film.quality}/100</strong></div>
             ${film.awardsWon && film.awardsWon.length > 0 ? `<div style="color:var(--gold-bright); margin-top:3px;"><i class="fa-solid fa-award"></i> ${film.awardsWon.join(', ')}</div>` : ''}
           </div>
@@ -4371,9 +4769,6 @@
 
     function closeMovieDossier() { document.getElementById("modal-dossier").classList.remove("active"); }
 
-    /* =========================================================================
-       4K RE-RELEASE SCHEDULER WITH FULL COMPETITION, HOLIDAYS & PERCENTAGES
-       ========================================================================= */
     function openReReleaseScheduler(movieId) {
       ACTIVE_RERELEASE_FILM_ID = movieId;
       const film = GAME_STATE.releasedMovies.find(m => m.id === movieId);
@@ -4524,9 +4919,9 @@
 
       if (pkg.locations && pkg.locations.length > 0) CURRENT_DRAFT.locations = JSON.parse(JSON.stringify(pkg.locations));
       if (pkg.cast && pkg.cast.length > 0) CURRENT_DRAFT.cast = JSON.parse(JSON.stringify(pkg.cast));
-      if (pkg.directorId) CURRENT_DRAFT.directorId = pkg.directorId;
-      if (pkg.composerId) CURRENT_DRAFT.composerId = pkg.composerId;
-      if (pkg.singers && pkg.singers.length > 0) CURRENT_DRAFT.singers = [...pkg.singers];
+      if (pkg.directorDeal) CURRENT_DRAFT.directorDeal = JSON.parse(JSON.stringify(pkg.directorDeal));
+      if (pkg.composerDeal) CURRENT_DRAFT.composerDeal = JSON.parse(JSON.stringify(pkg.composerDeal));
+      if (pkg.singerDeals && pkg.singerDeals.length > 0) CURRENT_DRAFT.singerDeals = JSON.parse(JSON.stringify(pkg.singerDeals));
       if (pkg.musicRightsId) CURRENT_DRAFT.musicRightsId = pkg.musicRightsId;
       if (pkg.ottRightsId) CURRENT_DRAFT.ottRightsId = pkg.ottRightsId;
       if (pkg.satelliteRightsId) CURRENT_DRAFT.satelliteRightsId = pkg.satelliteRightsId;
@@ -4562,9 +4957,9 @@
           songCount: CURRENT_DRAFT.songCount,
           locations: JSON.parse(JSON.stringify(CURRENT_DRAFT.locations)),
           cast: JSON.parse(JSON.stringify(CURRENT_DRAFT.cast)),
-          directorId: CURRENT_DRAFT.directorId,
-          composerId: CURRENT_DRAFT.composerId,
-          singers: [...CURRENT_DRAFT.singers],
+          directorDeal: CURRENT_DRAFT.directorDeal ? JSON.parse(JSON.stringify(CURRENT_DRAFT.directorDeal)) : null,
+          composerDeal: CURRENT_DRAFT.composerDeal ? JSON.parse(JSON.stringify(CURRENT_DRAFT.composerDeal)) : null,
+          singerDeals: JSON.parse(JSON.stringify(CURRENT_DRAFT.singerDeals)),
           musicRightsId: CURRENT_DRAFT.musicRightsId,
           ottRightsId: CURRENT_DRAFT.ottRightsId,
           satelliteRightsId: CURRENT_DRAFT.satelliteRightsId,
@@ -4746,9 +5141,6 @@
       container.innerHTML = html;
     }
 
-    /* =========================================================================
-       100% STUDIO VALUATION CREDIT FACILITY + FREE CUSTOM BORROW & REPAY
-       ========================================================================= */
     function takeStudioLoan(amt) {
       const maxLimit = getStudioValuation();
       if (GAME_STATE.debt + amt > maxLimit) {
@@ -4939,12 +5331,12 @@
     }
 
     function saveState() {
-      try { localStorage.setItem("bollywood_tycoon_v112k", JSON.stringify(GAME_STATE)); } catch (e) {}
+      try { localStorage.setItem("bollywood_tycoon_v112m", JSON.stringify(GAME_STATE)); } catch (e) {}
     }
 
     function loadSaveState() {
       try {
-        const raw = localStorage.getItem("bollywood_tycoon_v112k");
+        const raw = localStorage.getItem("bollywood_tycoon_v112m");
         if (raw) GAME_STATE = { ...GAME_STATE, ...JSON.parse(raw) };
       } catch (e) {}
     }
