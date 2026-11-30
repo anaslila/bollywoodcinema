@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Bollywood Cinema v1.12(m) — Studio Tycoon</title>
+  <title>Bollywood Cinema v1.12(n) — Studio Tycoon</title>
   
   <link rel="icon" type="image/jpeg" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <link rel="apple-touch-icon" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
@@ -11,9 +11,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0d0d0f">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
   <style>
@@ -126,12 +123,14 @@
       border-radius: 4px;
       outline: none;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       width: 100%;
-      max-width: 280px;
+      max-width: 260px;
     }
     .studio-name-input:focus { border-color: var(--gold-primary); background: var(--bg-surface); }
 
-    .header-stats { display: flex; align-items: center; gap: 6px; }
+    .header-stats { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .stat-badge {
       display: flex;
       align-items: center;
@@ -149,7 +148,7 @@
     .badge-cash .badge-val { color: var(--success); font-weight: 800; }
     .badge-cash .badge-val.negative { color: var(--danger); }
 
-    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .btn-advance-desktop {
       background: var(--gold-gradient);
       color: #0b0b0e;
@@ -177,43 +176,44 @@
       background: var(--bg-header);
       backdrop-filter: blur(16px);
       border-top: 1px solid var(--border-color);
-      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
     }
-    .mobile-footer-cash { display: flex; flex-direction: column; min-width: 72px; }
-    .mobile-footer-cash-lbl { font-size: 0.58rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
-    .mobile-footer-cash-val { font-size: 0.9rem; font-weight: 800; color: var(--success); white-space: nowrap; }
+    .mobile-footer-cash { display: flex; flex-direction: column; min-width: 78px; max-width: 112px; overflow: hidden; }
+    .mobile-footer-cash-lbl { font-size: 0.56rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+    .mobile-footer-cash-val { font-size: 0.84rem; font-weight: 800; color: var(--success); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mobile-footer-cash-val.negative { color: var(--danger); }
 
     .btn-advance-mobile {
       background: var(--gold-gradient);
       color: #0b0b0e;
       border: 1.5px solid #fff3b0;
-      padding: 9px 18px;
-      border-radius: 24px;
+      padding: 8px 15px;
+      border-radius: 22px;
       font-weight: 900;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-family: var(--font-display);
       letter-spacing: 0.4px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       box-shadow: 0 4px 16px rgba(212, 175, 55, 0.45);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .mobile-footer-right-stats { display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
+    .mobile-footer-right-stats { display: flex; align-items: center; gap: 4px; justify-content: flex-end; flex-shrink: 0; }
     .mobile-mini-badge {
       background: var(--bg-surface);
       border: 1px solid var(--border-color-subtle);
-      padding: 4px 7px;
+      padding: 4px 6px;
       border-radius: 10px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--text-main);
       display: flex;
@@ -221,16 +221,16 @@
       gap: 3px;
       white-space: nowrap;
     }
-    .mobile-mini-badge i { color: var(--gold-bright); font-size: 0.7rem; }
+    .mobile-mini-badge i { color: var(--gold-bright); font-size: 0.68rem; }
 
     @media (max-width: 768px) {
       .btn-advance-desktop { display: none !important; }
       .header-stats { display: none !important; }
       .mobile-bottom-footer { display: flex; }
       .studio-name-input { max-width: 240px; font-size: 0.92rem; }
-      main.app-viewport { padding-bottom: 155px !important; }
-      .floating-wizard-controls { bottom: 112px !important; }
-      .cost-inflow-hud { bottom: 58px !important; border-radius: 8px; padding: 8px 10px; }
+      main.app-viewport { padding-bottom: 165px !important; }
+      .floating-wizard-controls { bottom: 118px !important; }
+      .cost-inflow-hud { bottom: 56px !important; border-radius: 8px; padding: 7px 10px; }
     }
 
     .btn-theme-toggle {
@@ -297,25 +297,41 @@
     .metric-box { background: var(--bg-surface); border: 1px solid var(--border-color-subtle); border-radius: 8px; padding: 10px 12px; position: relative; overflow: hidden; }
     .metric-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold-primary); }
     .metric-lbl { font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
-    .metric-num { font-size: 1.15rem; font-weight: 800; color: var(--text-main); }
+    .metric-num { font-size: 1.12rem; font-weight: 800; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* ROCK-SOLID CHOICE BUTTONS — ZERO WIGGLE OR LAYOUT SHIFT */
+    /* STRICTLY LOCKED CHOICE PILLS — ZERO JIGGLE OR VERTICAL SHIFT */
+    .pills-flex-wrap {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
     .curved-choice-btn {
       background: var(--bg-surface);
       border: 1.5px solid var(--border-color-subtle);
       color: var(--text-muted);
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 20px;
       font-family: var(--font-body);
       font-weight: 600;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
+      line-height: 1.25;
+      min-height: 32px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
       user-select: none;
+      vertical-align: middle;
       transform: none !important;
+      margin: 0 !important;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .curved-choice-btn i {
+      font-size: 0.74rem;
+      line-height: 1;
+      flex-shrink: 0;
     }
     .curved-choice-btn:hover {
       border-color: var(--gold-primary);
@@ -324,9 +340,9 @@
     .curved-choice-btn.active {
       background: var(--gold-gradient) !important;
       color: #0b0b0e !important;
-      border-color: var(--gold-bright) !important;
-      font-weight: 800 !important;
-      box-shadow: 0 2px 10px rgba(245, 197, 24, 0.35) !important;
+      border: 1.5px solid var(--gold-bright) !important;
+      font-weight: 700 !important;
+      box-shadow: 0 2px 8px rgba(245, 197, 24, 0.3) !important;
     }
 
     .verdict-pill { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
@@ -488,6 +504,7 @@
     .m-stat-title { font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); }
     .m-stat-val { font-size: 1.05rem; font-weight: 800; color: var(--gold-bright); }
 
+    /* CLEAN 4-COLUMN COMPACT HUD — NEVER OVERFLOWS OR GLITCHES */
     .cost-inflow-hud {
       position: sticky;
       bottom: 8px;
@@ -496,21 +513,21 @@
       backdrop-filter: blur(14px);
       border: 1px solid var(--gold-primary);
       border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-top: 8px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
     }
-    .hud-stat-col { display: flex; flex-direction: column; }
-    .hud-label { font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); }
-    .hud-val { font-size: 0.95rem; font-weight: 800; }
+    .hud-stat-col { display: flex; flex-direction: column; min-width: 0; }
+    .hud-label { font-size: 0.6rem; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hud-val { font-size: 0.86rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hud-val.cost { color: var(--danger); }
     .hud-val.inflow { color: var(--success); }
     .hud-val.net { color: var(--gold-bright); }
+    .hud-val.share { color: var(--warning); }
 
     .user-uploaded-poster-container {
       margin-bottom: 12px;
@@ -713,7 +730,7 @@
     </div>
 
     <div class="header-stats">
-      <div class="stat-badge badge-cash"><i class="fa-solid fa-coins"></i><span class="badge-val" id="stat-cash">₹50 Cr</span></div>
+      <div class="stat-badge badge-cash"><i class="fa-solid fa-coins"></i><span class="badge-val" id="stat-cash">₹20 Cr</span></div>
       <div class="stat-badge"><i class="fa-solid fa-calendar-week"></i><span>W<strong class="badge-val" id="stat-week">1</strong></span></div>
       <div class="stat-badge"><i class="fa-solid fa-trophy"></i><span class="badge-val" id="stat-rep">75</span></div>
     </div>
@@ -732,7 +749,7 @@
   <div class="mobile-bottom-footer">
     <div class="mobile-footer-cash">
       <span class="mobile-footer-cash-lbl">Treasury</span>
-      <span class="mobile-footer-cash-val" id="mobile-stat-cash">₹50 Cr</span>
+      <span class="mobile-footer-cash-val" id="mobile-stat-cash">₹20 Cr</span>
     </div>
     <button class="btn-advance-mobile" id="btn-advance-week-mobile">
       <i class="fa-solid fa-forward-step"></i> ADVANCE
@@ -763,7 +780,7 @@
     <!-- 1. DASHBOARD TAB -->
     <section id="tab-dashboard" class="tab-view active">
       <div class="metrics-grid">
-        <div class="metric-box"><div class="metric-lbl">Studio Net Worth</div><div class="metric-num" id="dash-net-worth">₹50.00 Cr</div></div>
+        <div class="metric-box"><div class="metric-lbl">Studio Net Worth</div><div class="metric-num" id="dash-net-worth">₹20.00 Cr</div></div>
         <div class="metric-box"><div class="metric-lbl">Total Theatrical Gross</div><div class="metric-num" id="dash-box-office">₹0</div></div>
         <div class="metric-box"><div class="metric-lbl">Released Films</div><div class="metric-num" id="dash-released-count">0</div></div>
         <div class="metric-box"><div class="metric-lbl">Awards Won</div><div class="metric-num" id="dash-awards-count" style="color:var(--gold-bright);"><i class="fa-solid fa-award"></i> 0</div></div>
@@ -817,7 +834,7 @@
           </div>
 
           <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Production Universe Model:</label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;" id="franchise-model-pills">
+          <div class="pills-flex-wrap" style="margin-bottom:12px;" id="franchise-model-pills">
             <button class="curved-choice-btn active" data-model="standalone" onclick="setFranchiseModel('standalone', this)">Standalone Film</button>
             <button class="curved-choice-btn" data-model="franchise" onclick="setFranchiseModel('franchise', this)">Part of Franchise</button>
           </div>
@@ -844,77 +861,57 @@
             <button class="btn-outline" id="btn-random-title"><i class="fa-solid fa-dice"></i> Random Title</button>
           </div>
 
-          <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Movie Runtime Duration (Higher Duration = Higher Cost & +5% to +20% Hype):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;" id="duration-pills">
-            <button class="curved-choice-btn" data-dur="1.0" onclick="setMovieDuration('1.0', this)"><i class="fa-regular fa-clock"></i> 1 hr (Base)</button>
-            <button class="curved-choice-btn" data-dur="1.5" onclick="setMovieDuration('1.5', this)"><i class="fa-regular fa-clock"></i> 1.30 hrs (+₹3Cr, +3% Hype)</button>
-            <button class="curved-choice-btn active" data-dur="2.0" onclick="setMovieDuration('2.0', this)"><i class="fa-regular fa-clock"></i> 2 hrs (+₹8Cr, +5% Hype)</button>
-            <button class="curved-choice-btn" data-dur="2.5" onclick="setMovieDuration('2.5', this)"><i class="fa-regular fa-clock"></i> 2.30 hrs (+₹18Cr, +9% Hype)</button>
-            <button class="curved-choice-btn" data-dur="3.0" onclick="setMovieDuration('3.0', this)"><i class="fa-regular fa-clock"></i> 3 hrs (+₹32Cr, +13% Hype)</button>
-            <button class="curved-choice-btn" data-dur="3.5" onclick="setMovieDuration('3.5', this)"><i class="fa-regular fa-clock"></i> 3.30 hrs (+₹50Cr, +17% Hype)</button>
-            <button class="curved-choice-btn" data-dur="4.0" onclick="setMovieDuration('4.0', this)"><i class="fa-regular fa-clock"></i> 4 hrs Epic (+₹75Cr, +20% Hype)</button>
+          <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Movie Runtime:</label>
+          <div class="pills-flex-wrap" style="margin-bottom:14px;" id="duration-pills">
+            <button class="curved-choice-btn" data-dur="1.0" onclick="setMovieDuration('1.0', this)">1 hr</button>
+            <button class="curved-choice-btn" data-dur="1.5" onclick="setMovieDuration('1.5', this)">1.5 hrs (+₹3Cr, +3%)</button>
+            <button class="curved-choice-btn active" data-dur="2.0" onclick="setMovieDuration('2.0', this)">2 hrs (+₹8Cr, +5%)</button>
+            <button class="curved-choice-btn" data-dur="2.5" onclick="setMovieDuration('2.5', this)">2.5 hrs (+₹18Cr, +9%)</button>
+            <button class="curved-choice-btn" data-dur="3.0" onclick="setMovieDuration('3.0', this)">3 hrs (+₹32Cr, +13%)</button>
+            <button class="curved-choice-btn" data-dur="3.5" onclick="setMovieDuration('3.5', this)">3.5 hrs (+₹50Cr, +17%)</button>
+            <button class="curved-choice-btn" data-dur="4.0" onclick="setMovieDuration('4.0', this)">4 hrs (+₹75Cr, +20%)</button>
           </div>
 
           <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Script Quality Tier:</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;" id="script-quality-pills">
-            <button class="curved-choice-btn" data-sq="masala" onclick="setScriptQuality('masala', this)">Standard Masala Draft (₹25L, Score 55)</button>
-            <button class="curved-choice-btn active" data-sq="tight" onclick="setScriptQuality('tight', this)">Polished Screenplay (₹1.5Cr, Score 75)</button>
-            <button class="curved-choice-btn" data-sq="masterpiece" onclick="setScriptQuality('masterpiece', this)">Award-Winning Masterpiece (₹5Cr, Score 95)</button>
+          <div class="pills-flex-wrap" style="margin-bottom:14px;" id="script-quality-pills">
+            <button class="curved-choice-btn" data-sq="masala" onclick="setScriptQuality('masala', this)">Masala Draft (₹25L, 55)</button>
+            <button class="curved-choice-btn active" data-sq="tight" onclick="setScriptQuality('tight', this)">Polished Script (₹1.5Cr, 75)</button>
+            <button class="curved-choice-btn" data-sq="masterpiece" onclick="setScriptQuality('masterpiece', this)">Masterpiece (₹5Cr, 95)</button>
           </div>
 
           <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Set Construction Scale:</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;" id="set-scale-pills">
-            <button class="curved-choice-btn active" data-set="minimal" onclick="setSetScale('minimal', this)">
-              <i class="fa-solid fa-house"></i> Minimal Sets (₹50L)
-            </button>
-            <button class="curved-choice-btn" data-set="real" onclick="setSetScale('real', this)">
-              <i class="fa-solid fa-building"></i> Real Sets (₹2Cr)
-            </button>
-            <button class="curved-choice-btn" data-set="filmcity" onclick="setSetScale('filmcity', this)">
-              <i class="fa-solid fa-video"></i> Film City (₹6Cr)
-            </button>
-            <button class="curved-choice-btn" data-set="grandcity" onclick="setSetScale('grandcity', this)">
-              <i class="fa-solid fa-city"></i> Grand City Sets (₹18Cr)
-            </button>
-            <button class="curved-choice-btn" data-set="vfxgrand" onclick="setSetScale('vfxgrand', this)">
-              <i class="fa-solid fa-crown"></i> VFX + Grand Set (₹35Cr)
-            </button>
+          <div class="pills-flex-wrap" style="margin-bottom:14px;" id="set-scale-pills">
+            <button class="curved-choice-btn active" data-set="minimal" onclick="setSetScale('minimal', this)">Minimal Sets (₹50L)</button>
+            <button class="curved-choice-btn" data-set="real" onclick="setSetScale('real', this)">Real Sets (₹2Cr)</button>
+            <button class="curved-choice-btn" data-set="filmcity" onclick="setSetScale('filmcity', this)">Film City (₹6Cr)</button>
+            <button class="curved-choice-btn" data-set="grandcity" onclick="setSetScale('grandcity', this)">Grand City (₹18Cr)</button>
+            <button class="curved-choice-btn" data-set="vfxgrand" onclick="setSetScale('vfxgrand', this)">VFX + Grand Set (₹35Cr)</button>
           </div>
 
           <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">VFX & CGI Partner Studio:</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;" id="vfx-quality-pills">
-            <button class="curved-choice-btn active" data-vfx="none" onclick="setVfxQuality('none', this)">
-              No Heavy VFX (₹20L)
-            </button>
-            <button class="curved-choice-btn" data-vfx="primefocus" onclick="setVfxQuality('primefocus', this)">
-              <i class="fa-solid fa-wand-sparkles"></i> Prime Focus (₹6Cr)
-            </button>
-            <button class="curved-choice-btn" data-vfx="nyvfx" onclick="setVfxQuality('nyvfx', this)">
-              <i class="fa-solid fa-bolt"></i> NY VFXwaala (₹15Cr)
-            </button>
-            <button class="curved-choice-btn" data-vfx="redchillies" onclick="setVfxQuality('redchillies', this)">
-              <i class="fa-solid fa-fire"></i> Red Chillies VFX (₹35Cr)
-            </button>
-            <button class="curved-choice-btn" data-vfx="dneg" onclick="setVfxQuality('dneg', this)">
-              <i class="fa-solid fa-globe"></i> DNEG / Weta FX (₹65Cr)
-            </button>
+          <div class="pills-flex-wrap" style="margin-bottom:14px;" id="vfx-quality-pills">
+            <button class="curved-choice-btn active" data-vfx="none" onclick="setVfxQuality('none', this)">No Heavy VFX (₹20L)</button>
+            <button class="curved-choice-btn" data-vfx="primefocus" onclick="setVfxQuality('primefocus', this)">Prime Focus (₹6Cr)</button>
+            <button class="curved-choice-btn" data-vfx="nyvfx" onclick="setVfxQuality('nyvfx', this)">NY VFXwaala (₹15Cr)</button>
+            <button class="curved-choice-btn" data-vfx="redchillies" onclick="setVfxQuality('redchillies', this)">Red Chillies VFX (₹35Cr)</button>
+            <button class="curved-choice-btn" data-vfx="dneg" onclick="setVfxQuality('dneg', this)">DNEG / Weta FX (₹65Cr)</button>
           </div>
 
           <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Release Format (How to Release):</label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;" id="release-format-pills">
-            <button class="curved-choice-btn active" data-format="theatres_ott" onclick="setReleaseFormat('theatres_ott', this)">
-              <i class="fa-solid fa-film"></i> Theatres & OTT (Default)
-            </button>
+          <div class="pills-flex-wrap" style="margin-bottom:14px;" id="release-format-pills">
             <button class="curved-choice-btn" data-format="only_theatres" onclick="setReleaseFormat('only_theatres', this)">
-              <i class="fa-solid fa-ticket"></i> Only Theatres (Exclusive)
+              <i class="fa-solid fa-ticket"></i> Only Theatres (+8% Hype)
+            </button>
+            <button class="curved-choice-btn active" data-format="theatres_ott" onclick="setReleaseFormat('theatres_ott', this)">
+              <i class="fa-solid fa-film"></i> Theatres & OTT (+3% Hype)
             </button>
             <button class="curved-choice-btn" data-format="ott_satellite" onclick="setReleaseFormat('ott_satellite', this)">
-              <i class="fa-solid fa-tv"></i> OTT & Satellite Direct
+              <i class="fa-solid fa-tv"></i> OTT & Satellite (0% Hype)
             </button>
           </div>
 
           <label style="font-size:0.78rem; font-weight:700;">Select Genre (10 Categories):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; margin-bottom:14px;" id="genre-pills">
+          <div class="pills-flex-wrap" style="margin-top:4px; margin-bottom:14px;" id="genre-pills">
             <button class="curved-choice-btn active" data-genre="Action">Action</button>
             <button class="curved-choice-btn" data-genre="Patriotic">Patriotic (Holiday Boost)</button>
             <button class="curved-choice-btn" data-genre="Romance">Romance</button>
@@ -987,13 +984,13 @@
           <div class="tiles-grid" id="locations-selection-grid" style="grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));"></div>
         </div>
 
-        <!-- STEP 5: MUSIC, ALBUM & LYRICS QUALITY -->
+        <!-- STEP 5: MUSIC, ALBUM & LYRICS QUALITY (ROCK-SOLID BUTTONS) -->
         <div class="pipeline-step-pane" id="wizard-step-5">
           <div class="step-header-box" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
               <span class="step-badge">Step 5 of 8</span>
               <h3 class="step-heading">Music Direction, Lyrics & Playback</h3>
-              <p class="step-subtext">Select music composer, lyrics pedigree, tracks, and playback voices (with contract negotiation).</p>
+              <p class="step-subtext">Select music composer, lyrics pedigree, tracks, and playback voices.</p>
             </div>
             <button class="btn-outline" style="font-size:0.74rem; padding:5px 10px;" onclick="openLaunchTalentModal('composer')">
               <i class="fa-solid fa-music"></i> Launch Composer
@@ -1005,22 +1002,16 @@
 
           <div style="margin-top:14px; margin-bottom:10px;">
             <label style="font-size:0.78rem; font-weight:700; display:block; margin-bottom:6px;">Poetry & Lyrics Quality Tier:</label>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;" id="lyrics-quality-pills">
-              <button class="curved-choice-btn active" data-tier="standard" onclick="setLyricsQuality('standard', this)">
-                <i class="fa-solid fa-pen"></i> Standard Commercial (₹15L)
-              </button>
-              <button class="curved-choice-btn" data-tier="poetic" onclick="setLyricsQuality('poetic', this)">
-                <i class="fa-solid fa-feather-pointed"></i> Poetic Urdu / Sufi (₹60L)
-              </button>
-              <button class="curved-choice-btn" data-tier="legend" onclick="setLyricsQuality('legend', this)">
-                <i class="fa-solid fa-award"></i> Legendary Lyricist (₹1.8Cr)
-              </button>
+            <div class="pills-flex-wrap" id="lyrics-quality-pills">
+              <button class="curved-choice-btn active" data-tier="standard" onclick="setLyricsQuality('standard', this)">Standard Commercial (₹15L)</button>
+              <button class="curved-choice-btn" data-tier="poetic" onclick="setLyricsQuality('poetic', this)">Poetic Urdu / Sufi (₹60L)</button>
+              <button class="curved-choice-btn" data-tier="legend" onclick="setLyricsQuality('legend', this)">Legendary Lyricist (₹1.8Cr)</button>
             </div>
           </div>
 
           <div style="margin-top:12px; margin-bottom:10px;">
             <label style="font-size:0.78rem; font-weight:700;">Number of Original Songs:</label>
-            <div style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;" id="song-count-pills">
+            <div class="pills-flex-wrap" style="margin-top:4px;" id="song-count-pills">
               <button class="curved-choice-btn" data-count="0">0 (Songless)</button>
               <button class="curved-choice-btn" data-count="1">1 Track</button>
               <button class="curved-choice-btn active" data-count="2">2 Tracks</button>
@@ -1040,44 +1031,70 @@
           </div>
         </div>
 
-        <!-- STEP 6: PRE-RELEASE RIGHTS DEALS -->
+        <!-- STEP 6: PRE-RELEASE RIGHTS DEALS WITH LIVE BIDDING AUCTIONS -->
         <div class="pipeline-step-pane" id="wizard-step-6">
           <div class="step-header-box">
             <span class="step-badge">Step 6 of 8</span>
-            <h3 class="step-heading">Pre-Release Rights (Guaranteed Inflow)</h3>
-            <p class="step-subtext">Successful franchises trigger bidding wars; flop franchises face market value drops!</p>
+            <h3 class="step-heading">Pre-Release Rights & Live Bidding Auctions</h3>
+            <p class="step-subtext">Pick a partner directly or launch a 2-second Live Auction to auto-lock the highest bidder!</p>
           </div>
 
           <div id="music-rights-section">
-            <label style="font-size:0.78rem; font-weight:700;">Music Rights Partner:</label>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <label style="font-size:0.78rem; font-weight:700;">Music Rights Partner:</label>
+              <button class="btn-gold" style="font-size:0.7rem; padding:4px 10px;" id="btn-auction-music" onclick="runRightsAuction('music')">
+                <i class="fa-solid fa-gavel"></i> Run Live Auction (2s)
+              </button>
+            </div>
             <div class="brand-tiles-grid" id="music-rights-grid"></div>
           </div>
 
           <div id="ott-rights-section">
-            <label style="font-size:0.78rem; font-weight:700; margin-top:12px; display:block;">Worldwide Digital Streaming Rights (OTT):</label>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-top:14px;">
+              <label style="font-size:0.78rem; font-weight:700;">Worldwide Digital Streaming Rights (OTT):</label>
+              <button class="btn-gold" style="font-size:0.7rem; padding:4px 10px;" id="btn-auction-ott" onclick="runRightsAuction('ott')">
+                <i class="fa-solid fa-gavel"></i> Run Live Auction (2s)
+              </button>
+            </div>
             <div class="brand-tiles-grid" id="ott-rights-grid"></div>
           </div>
 
-          <label style="font-size:0.78rem; font-weight:700; margin-top:12px; display:block;">Satellite TV Broadcast Rights:</label>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-top:14px;">
+            <label style="font-size:0.78rem; font-weight:700;">Satellite TV Broadcast Rights:</label>
+            <button class="btn-gold" style="font-size:0.7rem; padding:4px 10px;" id="btn-auction-sat" onclick="runRightsAuction('satellite')">
+              <i class="fa-solid fa-gavel"></i> Run Live Auction (2s)
+            </button>
+          </div>
           <div class="brand-tiles-grid" id="satellite-rights-grid"></div>
         </div>
 
-        <!-- STEP 7: TARGETED MARKETING -->
+        <!-- STEP 7: REGIONAL TARGETED MARKETING -->
         <div class="pipeline-step-pane" id="wizard-step-7">
           <div class="step-header-box" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
               <span class="step-badge">Step 7 of 8</span>
-              <h3 class="step-heading">Targeted Marketing Campaigns</h3>
-              <p class="step-subtext">Campaign prices scale dynamically with your movie's production budget while keeping the exact hype ratio!</p>
+              <h3 class="step-heading">Global & Regional Marketing Campaigns</h3>
+              <p class="step-subtext">Choose target territory for media campaigns (Burj Khalifa Projection is locked exclusively to Gulf!).</p>
             </div>
             <button class="btn-outline" style="font-size:0.72rem; padding:4px 10px;" onclick="selectAllMarketingCampaigns()">
               <i class="fa-solid fa-check-double"></i> Select All (100 Hype)
             </button>
           </div>
 
+          <label style="font-size:0.74rem; font-weight:700; display:block; margin-bottom:4px;">Select Target Marketing Region:</label>
+          <div class="pills-flex-wrap" style="margin-bottom:10px;" id="marketing-region-pills">
+            <button class="curved-choice-btn active" data-region="India" onclick="setMarketingRegion('India', this)">India / South Asia (1.0x)</button>
+            <button class="curved-choice-btn" data-region="Gulf" onclick="setMarketingRegion('Gulf', this)">Middle East / Gulf (1.35x)</button>
+            <button class="curved-choice-btn" data-region="North America" onclick="setMarketingRegion('North America', this)">North America (1.6x)</button>
+            <button class="curved-choice-btn" data-region="Europe" onclick="setMarketingRegion('Europe', this)">Europe / UK (1.5x)</button>
+            <button class="curved-choice-btn" data-region="Asia-Pacific" onclick="setMarketingRegion('Asia-Pacific', this)">Asia-Pacific (1.3x)</button>
+            <button class="curved-choice-btn" data-region="Africa" onclick="setMarketingRegion('Africa', this)">Africa (1.1x)</button>
+            <button class="curved-choice-btn" data-region="Latin America" onclick="setMarketingRegion('Latin America', this)">Latin America (1.15x)</button>
+          </div>
+
           <div class="marketing-stats-banner">
             <div>
-              <div class="m-stat-title">Audience Reach (India)</div>
+              <div class="m-stat-title">Global Audience Reach</div>
               <div class="m-stat-val" id="m-stat-reach">0 People</div>
             </div>
             <div>
@@ -1124,19 +1141,23 @@
           </button>
         </div>
 
-        <!-- Dual Live Costing & Earnings HUD -->
+        <!-- Clean 4-Column Dual Live Costing & Earnings HUD -->
         <div class="cost-inflow-hud">
           <div class="hud-stat-col">
-            <span class="hud-label">Budget & Promos</span>
+            <span class="hud-label">Budget</span>
             <span class="hud-val cost" id="hud-total-cost">₹0</span>
           </div>
           <div class="hud-stat-col">
-            <span class="hud-label">Rights Recoveries</span>
+            <span class="hud-label">Rights</span>
             <span class="hud-val inflow" id="hud-total-inflow">₹0</span>
           </div>
           <div class="hud-stat-col">
             <span class="hud-label">Net Outlay</span>
             <span class="hud-val net" id="hud-net-outlay">₹0</span>
+          </div>
+          <div class="hud-stat-col">
+            <span class="hud-label">Talent %</span>
+            <span class="hud-val share" id="hud-talent-share">0%</span>
           </div>
         </div>
 
@@ -1229,17 +1250,17 @@
       </div>
     </section>
 
-    <!-- 7. STARS & TALENT POOL TAB -->
+    <!-- 7. STARS & TALENT POOL TAB (TAP ANY TALENT TO EDIT, CHANGE PHOTO, OR DELETE) -->
     <section id="tab-stars" class="tab-view">
       <div class="card">
         <div class="card-title">
-          <span><i class="fa-solid fa-star"></i> Bollywood Talent Pool & Debutants (Sorted by Fee)</span>
+          <span><i class="fa-solid fa-star"></i> Bollywood Talent Pool (Tap Any Card to Edit / Change Photo / Delete)</span>
           <button class="btn-gold" style="font-size:0.74rem; padding:5px 12px;" onclick="openLaunchTalentModal('actor')">
             <i class="fa-solid fa-user-plus"></i> Launch New Talent
           </button>
         </div>
         <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:10px;">
-          Launched newcomers start at 0 popularity & stats with your custom fee. As their films achieve Hit or Blockbuster verdicts, their stardom, fee, and market profit % grow steadily!
+          Newcomers start at ₹3 Lakhs (editable). Tap any actor, director, composer, or singer below to edit their name, fee, profit share, photo, or remove them from the pool.
         </p>
 
         <h4 style="font-size:0.85rem; color:var(--gold-bright); margin-top:8px; margin-bottom:4px;">Actors & Actresses</h4>
@@ -1269,18 +1290,18 @@
       <div class="card">
         <div class="card-title"><i class="fa-solid fa-building-columns"></i> Studio Treasury & Credit Facility (100% of Studio Valuation)</div>
         <div class="metrics-grid">
-          <div class="metric-box"><div class="metric-lbl">Available Cash</div><div class="metric-num" id="fin-cash">₹50 Cr</div></div>
+          <div class="metric-box"><div class="metric-lbl">Available Cash</div><div class="metric-num" id="fin-cash">₹20 Cr</div></div>
           <div class="metric-box"><div class="metric-lbl">Outstanding Debt</div><div class="metric-num" id="fin-debt">₹0</div></div>
-          <div class="metric-box"><div class="metric-lbl">Max Credit Limit (100%)</div><div class="metric-num" id="fin-max-loan" style="color:var(--gold-bright);">₹50 Cr</div></div>
+          <div class="metric-box"><div class="metric-lbl">Max Credit Limit (100%)</div><div class="metric-num" id="fin-max-loan" style="color:var(--gold-bright);">₹20 Cr</div></div>
           <div class="metric-box"><div class="metric-lbl">Weekly Interest</div><div class="metric-num" id="fin-interest">₹0 /wk</div></div>
         </div>
 
         <div style="margin-top:12px;">
           <label style="font-size:0.78rem; font-weight:700; color:var(--gold-bright);">Quick Borrow Studio Loan (1.5% weekly interest):</label>
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+            <button class="btn-gold" onclick="takeStudioLoan(50000000)"><i class="fa-solid fa-hand-holding-dollar"></i> Borrow ₹5 Cr</button>
             <button class="btn-gold" onclick="takeStudioLoan(100000000)"><i class="fa-solid fa-hand-holding-dollar"></i> Borrow ₹10 Cr</button>
             <button class="btn-gold" onclick="takeStudioLoan(500000000)"><i class="fa-solid fa-hand-holding-dollar"></i> Borrow ₹50 Cr</button>
-            <button class="btn-gold" onclick="takeStudioLoan(1000000000)"><i class="fa-solid fa-hand-holding-dollar"></i> Borrow ₹100 Cr</button>
             <button class="btn-gold" onclick="takeMaxStudioLoan()"><i class="fa-solid fa-sack-dollar"></i> Borrow Max Available</button>
           </div>
         </div>
@@ -1288,7 +1309,7 @@
         <div style="margin-top:14px;">
           <label style="font-size:0.78rem; font-weight:700; color:var(--text-main); display:block; margin-bottom:4px;">Custom Loan Amount (in ₹ Crores):</label>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="number" id="custom-loan-cr" class="input-field" placeholder="Enter amount in Crores (e.g. 75)" style="flex:1; margin-bottom:0;" min="1">
+            <input type="number" id="custom-loan-cr" class="input-field" placeholder="Enter amount in Crores (e.g. 15)" style="flex:1; margin-bottom:0;" min="1">
             <button class="btn-gold" onclick="takeCustomStudioLoan()"><i class="fa-solid fa-plus"></i> Borrow Custom</button>
           </div>
         </div>
@@ -1296,11 +1317,11 @@
         <div style="margin-top:16px; padding-top:12px; border-top:1px dashed var(--border-color-subtle);">
           <label style="font-size:0.78rem; font-weight:700; color:var(--text-main); display:block; margin-bottom:4px;">Custom Debt Repayment (in ₹ Crores):</label>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <input type="number" id="custom-repay-cr" class="input-field" placeholder="Enter repayment in Crores (e.g. 25)" style="flex:1; margin-bottom:0;" min="1">
+            <input type="number" id="custom-repay-cr" class="input-field" placeholder="Enter repayment in Crores (e.g. 10)" style="flex:1; margin-bottom:0;" min="1">
             <button class="btn-outline" onclick="repayCustomStudioLoan()"><i class="fa-solid fa-money-bill-transfer"></i> Repay Custom</button>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-outline" onclick="repayPartialLoan(500000000)"><i class="fa-solid fa-money-bill-transfer"></i> Repay ₹50 Cr</button>
+            <button class="btn-outline" onclick="repayPartialLoan(100000000)"><i class="fa-solid fa-money-bill-transfer"></i> Repay ₹10 Cr</button>
             <button class="btn-outline" onclick="repayStudioLoan()"><i class="fa-solid fa-check-double"></i> Repay All Debt</button>
           </div>
         </div>
@@ -1309,7 +1330,42 @@
 
   </main>
 
-  <!-- MODAL: TALENT CONTRACT NEGOTIATION STUDIO -->
+  <!-- MODAL: EDIT / DELETE TALENT & CHANGE PHOTO -->
+  <div class="modal-overlay" id="modal-edit-talent">
+    <div class="modal-window">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-family:var(--font-display); color:var(--gold-bright); font-size:1.1rem;"><i class="fa-solid fa-user-pen"></i> Edit Talent Profile</h3>
+        <button class="btn-outline" style="padding:2px 8px;" onclick="closeEditTalentModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+        <img id="edit-talent-preview" src="" style="width:62px; height:62px; border-radius:50%; object-fit:cover; border:1.5px solid var(--gold-bright); background:#222;">
+        <div>
+          <input type="file" id="edit-talent-photo-input" accept="image/*" style="display:none;" onchange="handleEditTalentPhotoUpload(event)">
+          <button class="btn-outline" style="font-size:0.74rem;" onclick="document.getElementById('edit-talent-photo-input').click()">
+            <i class="fa-solid fa-camera"></i> Change Photo
+          </button>
+        </div>
+      </div>
+
+      <label style="font-size:0.76rem; font-weight:700; display:block; margin-bottom:4px;">Talent Name:</label>
+      <input type="text" id="edit-talent-name" class="input-field">
+
+      <label style="font-size:0.76rem; font-weight:700; display:block; margin-bottom:4px;">Market Fee (in ₹ Lakhs):</label>
+      <input type="number" id="edit-talent-fee-lakhs" class="input-field" style="margin-bottom:4px;" min="0" oninput="updateEditTalentFeePreview()">
+      <div id="edit-talent-fee-preview" style="font-size:0.74rem; font-weight:700; color:var(--success); margin-bottom:10px;">= ₹3.00 Lakh</div>
+
+      <label style="font-size:0.76rem; font-weight:700; display:block; margin-bottom:4px;">Default Profit Share (%):</label>
+      <input type="number" id="edit-talent-pct" class="input-field" min="0" max="50">
+
+      <div style="display:flex; justify-content:space-between; gap:8px; margin-top:8px;">
+        <button class="btn-danger" onclick="deleteSelectedTalent()"><i class="fa-solid fa-trash"></i> Delete Talent</button>
+        <button class="btn-gold" onclick="saveEditedTalent()"><i class="fa-solid fa-check"></i> Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TALENT CONTRACT NEGOTIATION STUDIO (STARTS AT 3 LAKHS) -->
   <div class="modal-overlay" id="modal-negotiate-talent">
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1328,21 +1384,21 @@
 
       <div style="background:rgba(212,175,55,0.08); border:1px dashed var(--gold-primary); border-radius:8px; padding:8px 10px; margin-bottom:12px; font-size:0.78rem;">
         <div>Current Agreed / Counter Terms:</div>
-        <div style="font-weight:800; font-size:0.9rem; color:var(--success); margin-top:2px;" id="neg-current-terms">₹50.00 Cr Upfront + 15% Net Profit Share</div>
+        <div style="font-weight:800; font-size:0.9rem; color:var(--success); margin-top:2px;" id="neg-current-terms">₹3.00 Lakh Upfront + 0% Profit Share</div>
         <div id="neg-status-msg" style="font-size:0.74rem; color:var(--warning); margin-top:4px; font-weight:600;"></div>
       </div>
 
       <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:6px;">Contract Deal Structure:</label>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;" id="neg-deal-mode-pills">
+      <div class="pills-flex-wrap" style="margin-bottom:12px;" id="neg-deal-mode-pills">
         <button class="curved-choice-btn active" data-dmode="both" onclick="setNegotiationDealMode('both', this)">Both (Fee + Profit %)</button>
         <button class="curved-choice-btn" data-dmode="fixed" onclick="setNegotiationDealMode('fixed', this)">Fixed Fee Only (0% Share)</button>
         <button class="curved-choice-btn" data-dmode="pct" onclick="setNegotiationDealMode('pct', this)">Profit % Only (₹0 Upfront)</button>
       </div>
 
       <div id="neg-fee-input-wrap">
-        <label style="font-size:0.74rem; font-weight:700; display:block; margin-bottom:3px;">Your Upfront Fee Offer (in ₹ Lakhs):</label>
-        <input type="number" id="neg-offer-fee-lakhs" class="input-field" style="margin-bottom:3px;" min="0" oninput="updateNegotiationOfferPreview()">
-        <div id="neg-offer-fee-preview" style="font-size:0.72rem; font-weight:700; color:var(--gold-bright); margin-bottom:10px;">= ₹0</div>
+        <label style="font-size:0.74rem; font-weight:700; display:block; margin-bottom:3px;">Your Upfront Fee Offer (in ₹ Lakhs — starts at 3 Lakhs):</label>
+        <input type="number" id="neg-offer-fee-lakhs" class="input-field" style="margin-bottom:3px;" value="3" min="0" oninput="updateNegotiationOfferPreview()">
+        <div id="neg-offer-fee-preview" style="font-size:0.72rem; font-weight:700; color:var(--gold-bright); margin-bottom:10px;">= ₹3.00 Lakh</div>
       </div>
 
       <div id="neg-pct-input-wrap">
@@ -1375,7 +1431,7 @@
     </div>
   </div>
 
-  <!-- MODAL: LAUNCH NEW TALENT -->
+  <!-- MODAL: LAUNCH NEW TALENT (STARTS AT 3 LAKHS) -->
   <div class="modal-overlay" id="modal-launch-talent">
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1383,11 +1439,11 @@
         <button class="btn-outline" style="padding:2px 8px;" onclick="closeLaunchTalentModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <p style="font-size:0.74rem; color:var(--text-muted); margin-bottom:12px;">
-        Debut a newcomer with 0 popularity & 0 craft stats. Set their initial debut fee—as their films score Hits & Blockbusters, their stats, fee, and profit share rise steadily!
+        Debut a newcomer with 0 popularity & 0 craft stats starting at ₹3 Lakhs (editable). As their films score Hits & Blockbusters, their stats and fee rise steadily!
       </p>
 
       <label style="font-size:0.76rem; font-weight:700; display:block; margin-bottom:4px;">Talent Role Category:</label>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;" id="launch-talent-role-pills">
+      <div class="pills-flex-wrap" style="margin-bottom:12px;" id="launch-talent-role-pills">
         <button class="curved-choice-btn active" data-trole="actor" onclick="setLaunchTalentRole('actor', this)">Actor / Actress</button>
         <button class="curved-choice-btn" data-trole="director" onclick="setLaunchTalentRole('director', this)">Director</button>
         <button class="curved-choice-btn" data-trole="composer" onclick="setLaunchTalentRole('composer', this)">Music Composer</button>
@@ -1398,8 +1454,8 @@
       <input type="text" id="launch-talent-name" class="input-field" placeholder="Enter Debutant Name...">
 
       <label style="font-size:0.76rem; font-weight:700; display:block; margin-bottom:4px;">Debut Fee (in ₹ Lakhs):</label>
-      <input type="number" id="launch-talent-fee-lakhs" class="input-field" style="margin-bottom:4px;" placeholder="e.g. 25 for ₹25 Lakhs, 150 for ₹1.50 Cr" value="25" min="0" oninput="updateLaunchTalentFeePreview()">
-      <div id="launch-talent-fee-preview" style="font-size:0.76rem; font-weight:800; color:var(--success); margin-bottom:12px;">= ₹25.00 Lakh</div>
+      <input type="number" id="launch-talent-fee-lakhs" class="input-field" style="margin-bottom:4px;" placeholder="e.g. 3 for ₹3 Lakhs, 150 for ₹1.50 Cr" value="3" min="0" oninput="updateLaunchTalentFeePreview()">
+      <div id="launch-talent-fee-preview" style="font-size:0.76rem; font-weight:800; color:var(--success); margin-bottom:12px;">= ₹3.00 Lakh</div>
 
       <label style="font-size:0.76rem; font-weight:700; display:block; margin-bottom:6px;">Upload Profile Photo:</label>
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
@@ -1420,7 +1476,7 @@
     </div>
   </div>
 
-  <!-- MODAL: ONBOARDING -->
+  <!-- MODAL: ONBOARDING (FIXED ₹20 CR STARTING CAPITAL — NO CAPITAL SELECTION PROMPT) -->
   <div class="modal-overlay" id="modal-onboarding">
     <div class="modal-window">
       <div style="text-align:center; margin-bottom:14px;">
@@ -1435,20 +1491,9 @@
       <label style="font-size:0.78rem; font-weight:700; color:var(--text-main); margin-bottom:4px; display:block;">Studio Head / Producer Name:</label>
       <input type="text" id="onboard-head-name" class="input-field" placeholder="Enter Studio Head Name" value="Studio Founder">
 
-      <div id="onboard-capital-presets-section">
-        <label style="font-size:0.78rem; font-weight:700; color:var(--text-main); margin-bottom:6px; display:block;">Starting Capital:</label>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;" id="onboard-capital-options">
-          <button class="curved-choice-btn" data-amount="100000000">₹10 Crores</button>
-          <button class="curved-choice-btn active" data-amount="500000000">₹50 Crores</button>
-          <button class="curved-choice-btn" data-amount="1000000000">₹100 Crores</button>
-          <button class="curved-choice-btn" data-amount="5000000000">₹500 Crores</button>
-          <button class="curved-choice-btn" data-amount="10000000000">₹1,000 Crores</button>
-        </div>
-      </div>
-
-      <div id="onboard-carryover-banner" style="display:none; background:rgba(34, 197, 94, 0.12); border:1px solid var(--success); border-radius:8px; padding:10px; margin-bottom:16px; text-align:center;">
-        <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase;">Net Buyout Proceeds (After Debt Settlement)</div>
-        <div style="font-size:1.15rem; font-weight:900; color:var(--success); margin-top:2px;" id="onboard-carryover-amount">₹0</div>
+      <div style="background:rgba(34, 197, 94, 0.12); border:1px solid var(--success); border-radius:8px; padding:10px; margin-bottom:16px; text-align:center;">
+        <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase;" id="onboard-capital-label">Starting Studio Treasury</div>
+        <div style="font-size:1.15rem; font-weight:900; color:var(--success); margin-top:2px;" id="onboard-carryover-amount">₹20.00 Cr</div>
       </div>
 
       <button class="btn-gold" style="width:100%; justify-content:center; padding:10px;" onclick="confirmStudioOnboarding()">
@@ -1457,28 +1502,34 @@
     </div>
   </div>
 
-  <!-- MODAL: SELL COMPANY & BUYOUT NEGOTIATION -->
+  <!-- MODAL: SELL COMPANY & LIVE BUYOUT AUCTION -->
   <div class="modal-overlay" id="modal-sell-company">
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="font-family:var(--font-display); color:var(--gold-bright); font-size:1.1rem;"><i class="fa-solid fa-handshake"></i> Studio Acquisition & Buyout</h3>
+        <h3 style="font-family:var(--font-display); color:var(--gold-bright); font-size:1.1rem;"><i class="fa-solid fa-handshake"></i> Studio Acquisition & Live Auction</h3>
         <button class="btn-outline" style="padding:2px 8px;" onclick="closeSellCompanyModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <div style="background:var(--bg-input); border:1px solid var(--border-color-subtle); border-radius:8px; padding:10px; margin-bottom:12px; font-size:0.8rem;">
         <div>Gross Studio Valuation: <strong style="color:var(--gold-bright);" id="sell-studio-valuation">₹0</strong></div>
-        <div style="margin-top:3px;">Prospective Buyer: <strong style="color:var(--text-main);" id="sell-buyer-name">Jio Studios</strong></div>
-        <div style="margin-top:3px;">Gross Buyout Offer: <strong style="color:var(--success);" id="sell-current-offer">₹0</strong></div>
+        <div style="margin-top:3px;">Top Bidder: <strong style="color:var(--text-main);" id="sell-buyer-name">Jio Studios</strong></div>
+        <div style="margin-top:3px;">Highest Buyout Bid: <strong style="color:var(--success);" id="sell-current-offer">₹0</strong></div>
         <div style="margin-top:3px; color:var(--danger);">Less Outstanding Debt: <strong id="sell-debt-deduction">-₹0</strong></div>
         <div style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--border-color-subtle); font-size:0.9rem;">
           Net Cash in Hand (New Studio): <strong style="color:var(--gold-bright);" id="sell-net-handover">₹0</strong>
         </div>
       </div>
 
+      <div style="margin-bottom:10px;">
+        <button class="btn-gold" style="width:100%; justify-content:center; padding:8px;" id="btn-auction-studio" onclick="runStudioSaleAuction()">
+          <i class="fa-solid fa-gavel"></i> Trigger Rival Studio Auction (2s)
+        </button>
+      </div>
+
       <div id="sell-negotiation-status" style="font-size:0.78rem; color:var(--warning); margin-bottom:10px; font-weight:600;"></div>
 
-      <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:6px;">Negotiate Counter-Offer:</label>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+      <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:6px;">Or Pitch Counter-Offer:</label>
+      <div class="pills-flex-wrap" style="margin-bottom:10px;">
         <button class="curved-choice-btn" onclick="negotiateBuyoutPercentage(5)">+5% Higher</button>
         <button class="curved-choice-btn" onclick="negotiateBuyoutPercentage(10)">+10% Higher</button>
         <button class="curved-choice-btn" onclick="negotiateBuyoutPercentage(20)">+20% Higher</button>
@@ -1492,13 +1543,13 @@
       <div style="display:flex; justify-content:space-between; gap:8px;">
         <button class="btn-danger" onclick="closeSellCompanyModal()">Walk Away</button>
         <button class="btn-gold" id="btn-accept-buyout" onclick="acceptCompanyBuyout()">
-          <i class="fa-solid fa-check"></i> Accept Offer & Sell Studio
+          <i class="fa-solid fa-check"></i> Accept Bid & Sell Studio
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: SELL FRANCHISE IP RIGHTS -->
+  <!-- MODAL: SELL FRANCHISE IP RIGHTS WITH LIVE AUCTION -->
   <div class="modal-overlay" id="modal-sell-franchise">
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1509,14 +1560,20 @@
       <div style="background:var(--bg-input); border:1px solid var(--border-color-subtle); border-radius:8px; padding:10px; margin-bottom:12px; font-size:0.8rem;">
         <div>Franchise IP: <strong style="color:var(--gold-bright);" id="sell-fran-name">Universe</strong></div>
         <div style="margin-top:3px;">Estimated IP Valuation: <strong style="color:var(--text-main);" id="sell-fran-valuation">₹0</strong></div>
-        <div style="margin-top:3px;">Interested Studio Buyer: <strong style="color:var(--text-main);" id="sell-fran-buyer">YRF</strong></div>
-        <div style="margin-top:5px; font-size:0.95rem;">Active IP Offer: <strong style="color:var(--success);" id="sell-fran-offer">₹0</strong></div>
+        <div style="margin-top:3px;">Highest Studio Bidder: <strong style="color:var(--text-main);" id="sell-fran-buyer">YRF</strong></div>
+        <div style="margin-top:5px; font-size:0.95rem;">Active IP Bid: <strong style="color:var(--success);" id="sell-fran-offer">₹0</strong></div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <button class="btn-gold" style="width:100%; justify-content:center; padding:8px;" id="btn-auction-franchise" onclick="runFranchiseSaleAuction()">
+          <i class="fa-solid fa-gavel"></i> Run Live Franchise Auction (2s)
+        </button>
       </div>
 
       <div id="sell-fran-status" style="font-size:0.78rem; color:var(--warning); margin-bottom:10px; font-weight:600;"></div>
 
-      <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:6px;">Negotiate Franchise Price:</label>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+      <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:6px;">Or Pitch Counter-Offer:</label>
+      <div class="pills-flex-wrap" style="margin-bottom:10px;">
         <button class="curved-choice-btn" onclick="negotiateFranchisePercentage(5)">+5% Higher</button>
         <button class="curved-choice-btn" onclick="negotiateFranchisePercentage(10)">+10% Higher</button>
         <button class="curved-choice-btn" onclick="negotiateFranchisePercentage(20)">+20% Higher</button>
@@ -1596,18 +1653,42 @@
   <!-- END OF PART 1 — APPEND PART 2 IMMEDIATELY BELOW THIS LINE -->
 <script>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.12(m) — COMPLETE TYCOON ENGINE (PART 2)
+       BOLLYWOOD CINEMA v1.12(n) — COMPLETE TYCOON ENGINE (PART 2 OF 3)
        ========================================================================= */
 
     let CARRIED_OVER_CAPITAL = null;
     let LAUNCH_TALENT_ROLE = "actor";
     let LAUNCH_TALENT_PHOTO_DATA = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
 
+    let EDIT_TALENT_CTX = {
+      category: "actor",
+      id: null,
+      photoData: ""
+    };
+
+    let AUCTION_OVERRIDES = {
+      music: {},
+      ott: {},
+      satellite: {}
+    };
+
+    let CURRENT_MARKETING_REGION = "India";
+
+    const REGION_MULTIPLIERS = {
+      "India": { costMult: 1.0, reachMult: 1.0 },
+      "Gulf": { costMult: 1.35, reachMult: 0.45 },
+      "North America": { costMult: 1.60, reachMult: 0.65 },
+      "Europe": { costMult: 1.50, reachMult: 0.55 },
+      "Asia-Pacific": { costMult: 1.30, reachMult: 0.70 },
+      "Africa": { costMult: 1.10, reachMult: 0.40 },
+      "Latin America": { costMult: 1.15, reachMult: 0.45 }
+    };
+
     function dismissSplash() {
       const splash = document.getElementById("splash-screen");
       if (splash && !splash.classList.contains("hidden")) {
         splash.classList.add("hidden");
-        if (!localStorage.getItem("bollywood_tycoon_v112m_init")) {
+        if (!localStorage.getItem("bollywood_tycoon_v112n_init")) {
           openOnboardingModal(null);
         }
       }
@@ -1742,6 +1823,7 @@
       { id: "colorstvb", name: "Colors Cineplex", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeqXrC15ArSmDq9-1zD2IyHgJHTULk5rsoYNOoi_LeK9grAEBq1Dtgmk0&s=10", baseAdvance: 65000000, mult: 1.0 }
     ];
 
+    /* 26 MARKETING CAMPAIGNS (BURJ KHALIFA LOCKED TO GULF; OTHERS ADAPT TO CHOSEN REGION) */
     const TARGETED_MARKETING = [
       { id: "m_news", name: "Newspaper Spread", fee: 28000000, hype: 2.5, reach: 18000000, cat: "Traditional" },
       { id: "m_mag", name: "Magazine Cover", fee: 14000000, hype: 1.5, reach: 6000000, cat: "Traditional" },
@@ -1770,7 +1852,7 @@
       { id: "m_dig_teaser", name: "Digital Teaser Drop", fee: 35000000, hype: 3.5, reach: 45000000, cat: "Grand" },
       { id: "m_5star_teaser", name: "5-Star Press Teaser", fee: 77000000, hype: 5.0, reach: 65000000, cat: "Grand" },
       { id: "m_dig_trailer", name: "Digital Trailer Launch", fee: 105000000, hype: 6.5, reach: 120000000, cat: "Grand" },
-      { id: "m_burj_khalifa", name: "Burj Khalifa Projection", fee: 280000000, hype: 9.0, reach: 210000000, cat: "Grand" },
+      { id: "m_burj_khalifa", name: "Burj Khalifa Projection", fee: 280000000, hype: 9.0, reach: 210000000, cat: "Grand", fixedRegion: "Gulf" },
       { id: "m_grand_song", name: "Grand Dance Video", fee: 122500000, hype: 5.0, reach: 85000000, cat: "Grand" },
       { id: "m_10city_tour", name: "10 Cities Campus Tour", fee: 140000000, hype: 6.0, reach: 55000000, cat: "Grand" }
     ];
@@ -1870,10 +1952,11 @@
       51: { title: "Christmas All-Star Masala", studio: "Jio Studios", clash: -30 }
     };
 
+    /* DEFAULT CAPITAL FIXED AT ₹20 CRORES (200,000,000) */
     let GAME_STATE = {
       studioName: "Novus Film Productions",
       studioHead: "Studio Founder",
-      cash: 500000000,
+      cash: 200000000,
       week: 1,
       reputation: 75,
       debt: 0,
@@ -1891,7 +1974,6 @@
       }
     };
 
-    let SELECTED_ONBOARD_CAPITAL = 500000000;
     let CURRENT_WIZARD_STEP = 1;
     let CURRENT_MARKETING_FILTER = "all";
     let ACTIVE_RERELEASE_FILM_ID = null;
@@ -1911,9 +1993,8 @@
     let ACTIVE_FRAN_BUYER = "";
     let FRAN_NEGOTIATION_ATTEMPTS = 0;
 
-    // Talent Negotiation Modal State
     let NEG_CONTEXT = {
-      category: "actor", // 'actor', 'director', 'composer', 'singer'
+      category: "actor",
       id: null,
       marketFee: 0,
       marketPct: 0,
@@ -1937,10 +2018,10 @@
         lyricsTier: "standard",
         posterUrl: POSTER_PRESETS[0],
         customPosterUploaded: false,
-        cast: [],          // [{ id, role, dealFee, dealPct }]
-        directorDeal: null,// { id, dealFee, dealPct }
-        composerDeal: null,// { id, dealFee, dealPct }
-        singerDeals: [],   // [{ id, dealFee, dealPct }]
+        cast: [],
+        directorDeal: null,
+        composerDeal: null,
+        singerDeals: [],
         songCount: 2,
         musicRightsId: "tseries",
         ottRightsId: "netflix",
@@ -1986,6 +2067,8 @@
 
     function resetDraftToFreshStandalone(silent) {
       CURRENT_DRAFT = getCleanDefaultDraft();
+      AUCTION_OVERRIDES = { music: {}, ott: {}, satellite: {} };
+
       const titleInput = document.getElementById("movie-title");
       if (titleInput) titleInput.value = "";
 
@@ -2107,26 +2190,18 @@
         });
       });
 
-      document.querySelectorAll("#onboard-capital-options .curved-choice-btn").forEach(p => {
-        p.addEventListener("click", () => {
-          document.querySelectorAll("#onboard-capital-options .curved-choice-btn").forEach(x => x.classList.remove("active"));
-          p.classList.add("active");
-          SELECTED_ONBOARD_CAPITAL = parseInt(p.dataset.amount);
-        });
-      });
-
       document.getElementById("btn-confirm-rerelease").addEventListener("click", confirmReReleaseExecution);
       document.addEventListener("click", playHaptic);
     }
 
     /* =========================================================================
-       LAUNCH NEW TALENT + MODERATE POST-HIT RATE GROWTH
+       LAUNCH, EDIT & DELETE TALENT (STARTS AT ₹3 LAKHS EDITABLE)
        ========================================================================= */
     function openLaunchTalentModal(defaultRole) {
       LAUNCH_TALENT_ROLE = defaultRole || "actor";
       LAUNCH_TALENT_PHOTO_DATA = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
       document.getElementById("launch-talent-name").value = "";
-      document.getElementById("launch-talent-fee-lakhs").value = "25";
+      document.getElementById("launch-talent-fee-lakhs").value = "3";
       document.getElementById("launch-talent-preview").src = LAUNCH_TALENT_PHOTO_DATA;
       updateLaunchTalentFeePreview();
 
@@ -2258,7 +2333,119 @@
       triggerConfetti();
     }
 
-    /* MEASURED & REALISTIC TALENT PROGRESSION (NO RUNAWAY SKYROCKETING FEES) */
+    function openEditTalentModal(category, id) {
+      let list = ALL_ACTORS;
+      if (category === "director") list = REAL_DIRECTORS;
+      else if (category === "composer") list = REAL_COMPOSERS;
+      else if (category === "singer") list = REAL_SINGERS;
+
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+
+      EDIT_TALENT_CTX = {
+        category,
+        id,
+        photoData: item.photo
+      };
+
+      document.getElementById("edit-talent-preview").src = item.photo;
+      document.getElementById("edit-talent-name").value = item.name;
+      document.getElementById("edit-talent-fee-lakhs").value = Math.round(item.fee / 100000);
+      document.getElementById("edit-talent-pct").value = item.defaultPct || 0;
+      updateEditTalentFeePreview();
+
+      document.getElementById("modal-edit-talent").classList.add("active");
+    }
+
+    function closeEditTalentModal() {
+      document.getElementById("modal-edit-talent").classList.remove("active");
+    }
+
+    function handleEditTalentPhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        EDIT_TALENT_CTX.photoData = event.target.result;
+        document.getElementById("edit-talent-preview").src = EDIT_TALENT_CTX.photoData;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateEditTalentFeePreview() {
+      const val = parseFloat(document.getElementById("edit-talent-fee-lakhs").value);
+      const prev = document.getElementById("edit-talent-fee-preview");
+      if (!prev) return;
+      if (isNaN(val) || val < 0) {
+        prev.innerText = "= ₹0";
+        return;
+      }
+      prev.innerText = `= ${formatINR(Math.round(val * 100000))}`;
+    }
+
+    function saveEditedTalent() {
+      const { category, id, photoData } = EDIT_TALENT_CTX;
+      const newName = document.getElementById("edit-talent-name").value.trim();
+      const feeLakhs = parseFloat(document.getElementById("edit-talent-fee-lakhs").value);
+      const pct = Math.min(50, Math.max(0, parseInt(document.getElementById("edit-talent-pct").value) || 0));
+
+      if (!newName) { showToast("Name cannot be empty!", "error"); return; }
+      if (isNaN(feeLakhs) || feeLakhs < 0) { showToast("Enter valid fee!", "error"); return; }
+
+      const newFee = Math.round(feeLakhs * 100000);
+      let list = ALL_ACTORS;
+      let customArr = GAME_STATE.customTalent.actors;
+      if (category === "director") { list = REAL_DIRECTORS; customArr = GAME_STATE.customTalent.directors; }
+      else if (category === "composer") { list = REAL_COMPOSERS; customArr = GAME_STATE.customTalent.composers; }
+      else if (category === "singer") { list = REAL_SINGERS; customArr = GAME_STATE.customTalent.singers; }
+
+      const item = list.find(x => x.id === id);
+      if (item) {
+        item.name = newName;
+        item.photo = photoData;
+        item.fee = newFee;
+        item.defaultPct = pct;
+      }
+      const cItem = (customArr || []).find(x => x.id === id);
+      if (cItem) {
+        cItem.name = newName;
+        cItem.photo = photoData;
+        cItem.fee = newFee;
+        cItem.defaultPct = pct;
+      }
+
+      saveState();
+      closeEditTalentModal();
+      renderAll();
+      showToast(`Updated ${newName}!`, "success");
+    }
+
+    function deleteSelectedTalent() {
+      const { category, id } = EDIT_TALENT_CTX;
+      if (category === "actor") {
+        ALL_ACTORS = ALL_ACTORS.filter(x => x.id !== id);
+        GAME_STATE.customTalent.actors = (GAME_STATE.customTalent.actors || []).filter(x => x.id !== id);
+        CURRENT_DRAFT.cast = CURRENT_DRAFT.cast.filter(x => x.id !== id);
+      } else if (category === "director") {
+        REAL_DIRECTORS = REAL_DIRECTORS.filter(x => x.id !== id);
+        GAME_STATE.customTalent.directors = (GAME_STATE.customTalent.directors || []).filter(x => x.id !== id);
+        if (CURRENT_DRAFT.directorDeal && CURRENT_DRAFT.directorDeal.id === id) CURRENT_DRAFT.directorDeal = null;
+      } else if (category === "composer") {
+        REAL_COMPOSERS = REAL_COMPOSERS.filter(x => x.id !== id);
+        GAME_STATE.customTalent.composers = (GAME_STATE.customTalent.composers || []).filter(x => x.id !== id);
+        if (CURRENT_DRAFT.composerDeal && CURRENT_DRAFT.composerDeal.id === id) CURRENT_DRAFT.composerDeal = null;
+      } else if (category === "singer") {
+        REAL_SINGERS = REAL_SINGERS.filter(x => x.id !== id);
+        GAME_STATE.customTalent.singers = (GAME_STATE.customTalent.singers || []).filter(x => x.id !== id);
+        CURRENT_DRAFT.singerDeals = CURRENT_DRAFT.singerDeals.filter(x => x.id !== id);
+      }
+
+      saveState();
+      closeEditTalentModal();
+      renderAll();
+      showToast("Talent removed from pool.", "info");
+    }
+
     function evolveTalentAfterFilmVerdict(film, verdictLabel) {
       const hitTiers = ["Semi Hit", "Hit", "Super Hit", "Super Duper Hit", "Blockbuster", "All-Time Blockbuster"];
       const isHit = hitTiers.includes(verdictLabel);
@@ -2268,7 +2455,7 @@
 
       const statGain = isBlockbuster ? 12 : 7;
       const feeGrowthMult = isBlockbuster ? 1.35 : 1.18;
-      const flatBonus = isBlockbuster ? 4500000 : 1500000; // ₹45L or ₹15L moderate step up
+      const flatBonus = isBlockbuster ? 4500000 : 1500000;
 
       let evolvedNames = [];
 
@@ -2344,19 +2531,18 @@
       document.getElementById("btn-theme-toggle").innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
     }
 
+    /* ONBOARDING: DEFAULT ₹20 CR STARTING CAPITAL (OR CARRYOVER VALUATION - DEBT) */
     function openOnboardingModal(carryoverAmount) {
       CARRIED_OVER_CAPITAL = carryoverAmount;
-      const presetsSec = document.getElementById("onboard-capital-presets-section");
-      const carryoverBanner = document.getElementById("onboard-carryover-banner");
-      const carryoverVal = document.getElementById("onboard-carryover-amount");
+      const labelEl = document.getElementById("onboard-capital-label");
+      const valEl = document.getElementById("onboard-carryover-amount");
 
       if (carryoverAmount !== null) {
-        presetsSec.style.display = "none";
-        carryoverBanner.style.display = "block";
-        carryoverVal.innerText = formatINR(carryoverAmount);
+        labelEl.innerText = "Net Studio Sale Proceeds (After Debt Settlement)";
+        valEl.innerText = formatINR(carryoverAmount);
       } else {
-        presetsSec.style.display = "block";
-        carryoverBanner.style.display = "none";
+        labelEl.innerText = "Starting Studio Treasury";
+        valEl.innerText = "₹20.00 Cr";
       }
       document.getElementById("modal-onboarding").classList.add("active");
     }
@@ -2366,10 +2552,10 @@
       const chosenHead = document.getElementById("onboard-head-name").value.trim() || "Studio Founder";
       GAME_STATE.studioName = chosenName;
       GAME_STATE.studioHead = chosenHead;
-      GAME_STATE.cash = CARRIED_OVER_CAPITAL !== null ? CARRIED_OVER_CAPITAL : SELECTED_ONBOARD_CAPITAL;
+      GAME_STATE.cash = CARRIED_OVER_CAPITAL !== null ? CARRIED_OVER_CAPITAL : 200000000;
       CARRIED_OVER_CAPITAL = null;
 
-      localStorage.setItem("bollywood_tycoon_v112m_init", "true");
+      localStorage.setItem("bollywood_tycoon_v112n_init", "true");
       saveState();
       document.getElementById("modal-onboarding").classList.remove("active");
       document.getElementById("studio-name-display").value = chosenName;
@@ -2379,6 +2565,9 @@
       showToast(`Founded ${chosenName} led by ${chosenHead}!`, "success");
       triggerConfetti();
     }
+/* =========================================================================
+       BOLLYWOOD CINEMA v1.12(n) — COMPLETE TYCOON ENGINE (PART 3 OF 3)
+       ========================================================================= */
 
     function addTradeNews(msg) {
       if (!GAME_STATE.newsArchive) GAME_STATE.newsArchive = [];
@@ -2626,6 +2815,137 @@
       `).join('');
     }
 
+    function runRightsAuction(type) {
+      let btnId = "btn-auction-music";
+      let list = MUSIC_LABELS;
+      let calcFn = calculateMusicAdvance;
+      let setterFn = (id) => { CURRENT_DRAFT.musicRightsId = id; };
+
+      if (type === "ott") {
+        btnId = "btn-auction-ott";
+        list = OTT_PLATFORMS;
+        calcFn = calculateOttAdvance;
+        setterFn = (id) => { CURRENT_DRAFT.ottRightsId = id; };
+      } else if (type === "satellite") {
+        btnId = "btn-auction-sat";
+        list = SATELLITE_CHANNELS;
+        calcFn = calculateSatelliteAdvance;
+        setterFn = (id) => { CURRENT_DRAFT.satelliteRightsId = id; };
+      }
+
+      const btn = document.getElementById(btnId);
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-gavel fa-bounce"></i> Bidding Live...`;
+      }
+      showToast(`Live ${type.toUpperCase()} rights auction started...`, "info");
+
+      let ticks = 0;
+      const interval = setInterval(() => {
+        ticks++;
+        list.forEach(item => {
+          const base = calcFn(item, true);
+          const surge = 1.05 + (Math.random() * 0.28);
+          AUCTION_OVERRIDES[type][item.id] = Math.round(base * surge);
+        });
+        renderBrandRights();
+
+        if (ticks >= 4) {
+          clearInterval(interval);
+          let bestItem = list[0];
+          let bestVal = -1;
+          list.forEach(item => {
+            const val = AUCTION_OVERRIDES[type][item.id] || calcFn(item);
+            if (val > bestVal) {
+              bestVal = val;
+              bestItem = item;
+            }
+          });
+
+          setterFn(bestItem.id);
+          rememberFranchisePreferences();
+          renderBrandRights();
+          updateCostHUD();
+
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fa-solid fa-gavel"></i> Run Live Auction (2s)`;
+          }
+          showToast(`Auction Won! ${bestItem.name} bid ${formatINR(bestVal)}!`, "success");
+        }
+      }, 500);
+    }
+
+    function runStudioSaleAuction() {
+      const btn = document.getElementById("btn-auction-studio");
+      const statusEl = document.getElementById("sell-negotiation-status");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-gavel fa-bounce"></i> Rival Studios Bidding...`;
+      }
+
+      const val = getStudioValuation();
+      let ticks = 0;
+      const interval = setInterval(() => {
+        ticks++;
+        const rival = COMPETITOR_STUDIOS[Math.floor(Math.random() * COMPETITOR_STUDIOS.length)];
+        const bidMult = 0.95 + (ticks * 0.08) + (Math.random() * 0.12);
+        const bidAmt = Math.round(val * bidMult);
+        if (bidAmt > ACTIVE_BUYOUT_OFFER || ticks === 1) {
+          ACTIVE_BUYOUT_OFFER = bidAmt;
+          ACTIVE_BUYOUT_BUYER = rival.name;
+          document.getElementById("sell-buyer-name").innerText = ACTIVE_BUYOUT_BUYER;
+          updateSellStudioNetDisplay();
+          statusEl.innerHTML = `<i class="fa-solid fa-fire"></i> ${rival.name} just raised the bid to ${formatINR(bidAmt)}!`;
+        }
+
+        if (ticks >= 4) {
+          clearInterval(interval);
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fa-solid fa-gavel"></i> Trigger Rival Studio Auction (2s)`;
+          }
+          statusEl.innerHTML = `<span style="color:var(--success);"><i class="fa-solid fa-trophy"></i> Auction Closed! ${ACTIVE_BUYOUT_BUYER} won with ${formatINR(ACTIVE_BUYOUT_OFFER)}.</span>`;
+        }
+      }, 500);
+    }
+
+    function runFranchiseSaleAuction() {
+      const fran = GAME_STATE.franchises.find(f => f.id === ACTIVE_SELL_FRAN_ID);
+      if (!fran) return;
+      const btn = document.getElementById("btn-auction-franchise");
+      const statusEl = document.getElementById("sell-fran-status");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-gavel fa-bounce"></i> Studios Bidding on IP...`;
+      }
+
+      const val = getFranchiseValuation(fran);
+      let ticks = 0;
+      const interval = setInterval(() => {
+        ticks++;
+        const rival = COMPETITOR_STUDIOS[Math.floor(Math.random() * COMPETITOR_STUDIOS.length)];
+        const bidMult = 0.95 + (ticks * 0.09) + (Math.random() * 0.14);
+        const bidAmt = Math.round(val * bidMult);
+        if (bidAmt > ACTIVE_FRAN_OFFER || ticks === 1) {
+          ACTIVE_FRAN_OFFER = bidAmt;
+          ACTIVE_FRAN_BUYER = rival.name;
+          document.getElementById("sell-fran-buyer").innerText = ACTIVE_FRAN_BUYER;
+          document.getElementById("sell-fran-offer").innerText = formatINR(ACTIVE_FRAN_OFFER);
+          statusEl.innerHTML = `<i class="fa-solid fa-fire"></i> ${rival.name} bid ${formatINR(bidAmt)} for "${fran.name}"!`;
+        }
+
+        if (ticks >= 4) {
+          clearInterval(interval);
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fa-solid fa-gavel"></i> Run Live Franchise Auction (2s)`;
+          }
+          statusEl.innerHTML = `<span style="color:var(--success);"><i class="fa-solid fa-trophy"></i> Auction Won by ${ACTIVE_FRAN_BUYER} at ${formatINR(ACTIVE_FRAN_OFFER)}!</span>`;
+        }
+      }, 500);
+    }
+
     function updateSellStudioNetDisplay() {
       const debt = GAME_STATE.debt || 0;
       const netHandover = Math.max(0, ACTIVE_BUYOUT_OFFER - debt);
@@ -2712,8 +3032,8 @@
       closeSellCompanyModal();
       triggerConfetti();
 
-      localStorage.removeItem("bollywood_tycoon_v112m");
-      localStorage.removeItem("bollywood_tycoon_v112m_init");
+      localStorage.removeItem("bollywood_tycoon_v112n");
+      localStorage.removeItem("bollywood_tycoon_v112n_init");
 
       GAME_STATE = {
         studioName: "Novus Film Productions",
@@ -2743,9 +3063,6 @@
       }, 1000);
     }
 
-    /* =========================================================================
-       SELL FRANCHISE IP RIGHTS (PRESERVES PAST FILMOGRAPHY, STATS & 4K RE-RELEASE)
-       ========================================================================= */
     function getFranchiseValuation(fran) {
       const baseValue = 80000000;
       const filmBonus = (fran.films || 0) * 65000000;
@@ -2830,7 +3147,6 @@
       }, 1400);
     }
 
-    /* PRESERVES PAST FILMOGRAPHY, GROSS STATS & 4K RE-RELEASE PRIVILEGES UPON SALE */
     function acceptFranchiseSale() {
       const idx = GAME_STATE.franchises.findIndex(f => f.id === ACTIVE_SELL_FRAN_ID);
       if (idx === -1) return;
@@ -2840,7 +3156,6 @@
 
       GAME_STATE.cash += saleAmount;
 
-      // Record in Pan-India Leaderboard under buyer while keeping player's releasedMovies & 4K rights intact!
       BENCHMARK_FRANCHISES.push({
         name: soldFran.name,
         studio: ACTIVE_FRAN_BUYER,
@@ -2849,7 +3164,6 @@
         rating: soldFran.rating || 80
       });
 
-      // Remove only future sequel rights from active studio franchises
       GAME_STATE.franchises.splice(idx, 1);
 
       if (CURRENT_DRAFT.franchiseId === soldFran.id) {
@@ -3014,9 +3328,6 @@
       return Math.round(sng.fee * getFranchiseTalentMultiplier(0.30));
     }
 
-    /* =========================================================================
-       TALENT SELECTION & NEGOTIATION ENGINE (FIXED / % / BOTH + COUNTER-OFFERS)
-       ========================================================================= */
     function openNegotiateTalentModal(category, id, event) {
       if (event) event.stopPropagation();
       let talentObj = null;
@@ -3078,7 +3389,7 @@
       document.getElementById("neg-talent-meta").innerText = metaStr;
       document.getElementById("neg-market-demand").innerText = `${formatINR(marketFee)} + ${marketPct}% Profit Share`;
 
-      document.getElementById("neg-offer-fee-lakhs").value = Math.round(agreedFee / 100000);
+      document.getElementById("neg-offer-fee-lakhs").value = "3";
       document.getElementById("neg-offer-pct").value = agreedPct;
       updateNegotiationOfferPreview();
       updateNegotiationTermsDisplay();
@@ -3088,7 +3399,7 @@
       });
       applyNegotiationModeInputs();
 
-      document.getElementById("neg-status-msg").innerText = "Adjust upfront fee, profit share %, or deal structure and pitch your offer.";
+      document.getElementById("neg-status-msg").innerText = "Initial offer box starts at ₹3 Lakhs (editable). Pitch your deal!";
       document.getElementById("modal-negotiate-talent").classList.add("active");
     }
 
@@ -3113,21 +3424,21 @@
         feeWrap.style.display = "block";
         pctWrap.style.display = "none";
         pctInput.value = 0;
-        if (parseFloat(feeInput.value) === 0 && NEG_CONTEXT.marketFee > 0) {
-          feeInput.value = Math.round((NEG_CONTEXT.marketFee * 1.15) / 100000);
-          updateNegotiationOfferPreview();
-        }
+        if (parseFloat(feeInput.value) === 0) feeInput.value = "3";
+        updateNegotiationOfferPreview();
       } else if (NEG_CONTEXT.dealMode === "pct") {
         feeWrap.style.display = "none";
         pctWrap.style.display = "block";
         feeInput.value = 0;
         updateNegotiationOfferPreview();
         if (parseFloat(pctInput.value) === 0) {
-          pctInput.value = Math.min(45, Math.max(5, NEG_CONTEXT.marketPct + 8));
+          pctInput.value = Math.min(45, Math.max(5, NEG_CONTEXT.marketPct + 6));
         }
       } else {
         feeWrap.style.display = "block";
         pctWrap.style.display = "block";
+        if (parseFloat(feeInput.value) === 0) feeInput.value = "3";
+        updateNegotiationOfferPreview();
       }
     }
 
@@ -3152,9 +3463,8 @@
       const offeredPct = NEG_CONTEXT.dealMode === "fixed" ? 0 : Math.min(50, Math.max(0, parseFloat(document.getElementById("neg-offer-pct").value) || 0));
       const offeredFee = Math.round(offeredLakhs * 100000);
 
-      // Calculate total perceived value of player's offer (each 1% profit share ~ ₹2.2 Cr expected value scaled by movie hype)
       const { totalHype } = computeDraftHypeAndReach();
-      const hypeLeverage = 1.0 + (totalHype / 180); // Higher movie hype makes stars accept lower upfront fees!
+      const hypeLeverage = 1.0 + (totalHype / 180);
       const pctUnitValue = 22000000 * hypeLeverage;
 
       const standardTotalValue = NEG_CONTEXT.marketFee + (NEG_CONTEXT.marketPct * 22000000);
@@ -3168,7 +3478,6 @@
         updateNegotiationTermsDisplay();
         statusEl.innerHTML = `<span style="color:var(--success);"><i class="fa-solid fa-circle-check"></i> Deal Accepted! Talent agreed to ${formatINR(offeredFee)} + ${offeredPct}% profit share.</span>`;
       } else {
-        // Talent counters halfway toward their minimum acceptable package
         const minAcceptable = standardTotalValue * 0.88;
         if (NEG_CONTEXT.dealMode === "fixed") {
           const counterFee = Math.round((offeredFee + minAcceptable) / 2);
@@ -3223,7 +3532,6 @@
       showToast(`Contract locked: ${formatINR(agreedFee)} + ${agreedPct}% share!`, "success");
     }
 
-    /* ALL TALENT LISTS SORTED BY HIGHEST FEE FIRST + NEGOTIATE BUTTON ON SELECTED */
     function renderActorTiles() {
       const container = document.getElementById("actors-selection-grid");
       const rosterContainer = document.getElementById("roster-actors-grid");
@@ -3261,7 +3569,7 @@
 
       if (rosterContainer) {
         rosterContainer.innerHTML = sortedForRoster.map(a => `
-          <div class="tile-card">
+          <div class="tile-card" onclick="openEditTalentModal('actor', '${a.id}')">
             ${a.isCustom ? `<span class="debut-badge">NEW</span>` : ''}
             <img src="${a.photo}" class="tile-img">
             <div class="tile-name">${a.name}</div>
@@ -3340,7 +3648,7 @@
 
       if (rosterContainer) {
         rosterContainer.innerHTML = sortedForRoster.map(d => `
-          <div class="tile-card">
+          <div class="tile-card" onclick="openEditTalentModal('director', '${d.id}')">
             ${d.isCustom ? `<span class="debut-badge">NEW</span>` : ''}
             <img src="${d.photo}" class="tile-img">
             <div class="tile-name">${d.name}</div>
@@ -3402,7 +3710,7 @@
 
       if (rosterContainer) {
         rosterContainer.innerHTML = sortedForRoster.map(c => `
-          <div class="tile-card">
+          <div class="tile-card" onclick="openEditTalentModal('composer', '${c.id}')">
             ${c.isCustom ? `<span class="debut-badge">NEW</span>` : ''}
             <img src="${c.photo}" class="tile-img">
             <div class="tile-name">${c.name}</div>
@@ -3466,7 +3774,7 @@
 
       if (rosterContainer) {
         rosterContainer.innerHTML = sortedForRoster.map(s => `
-          <div class="tile-card">
+          <div class="tile-card" onclick="openEditTalentModal('singer', '${s.id}')">
             ${s.isCustom ? `<span class="debut-badge">NEW</span>` : ''}
             <img src="${s.photo}" class="tile-img">
             <div class="tile-name">${s.name}</div>
@@ -3507,14 +3815,16 @@
         document.getElementById("music-rights-grid").innerHTML = MUSIC_LABELS.map(lbl => {
           const isRivalOutbid = hasPrevFilms && !isFlopFran && fran.lastMusicRights && fran.lastMusicRights !== lbl.id;
           const isRenewalSurge = hasPrevFilms && !isFlopFran && fran.lastMusicRights === lbl.id;
+          const isAuctionWon = !!AUCTION_OVERRIDES.music[lbl.id];
           return `
             <div class="brand-card ${CURRENT_DRAFT.musicRightsId === lbl.id ? 'selected' : ''}" onclick="selectMusicRights('${lbl.id}')">
               <img src="${lbl.logo}" class="brand-logo-img" alt="${lbl.name}">
               <div class="brand-name">${lbl.name}</div>
               <div class="brand-advance">+${formatINR(calculateMusicAdvance(lbl))}</div>
-              ${isFlopFran ? `<div class="rival-drop-tag">-30% MARKET DROP</div>` : ''}
-              ${isRivalOutbid ? `<div class="rival-bid-tag">+28% RIVAL BID</div>` : ''}
-              ${isRenewalSurge ? `<div class="rival-bid-tag" style="background:rgba(212,175,55,0.2); color:var(--gold-bright);">+15% RENEWAL</div>` : ''}
+              ${isAuctionWon ? `<div class="rival-bid-tag"><i class="fa-solid fa-gavel"></i> AUCTION BID</div>` : ''}
+              ${!isAuctionWon && isFlopFran ? `<div class="rival-drop-tag">-30% MARKET DROP</div>` : ''}
+              ${!isAuctionWon && isRivalOutbid ? `<div class="rival-bid-tag">+28% RIVAL BID</div>` : ''}
+              ${!isAuctionWon && isRenewalSurge ? `<div class="rival-bid-tag" style="background:rgba(212,175,55,0.2); color:var(--gold-bright);">+15% RENEWAL</div>` : ''}
             </div>
           `;
         }).join('');
@@ -3524,14 +3834,16 @@
         document.getElementById("ott-rights-grid").innerHTML = OTT_PLATFORMS.map(p => {
           const isRivalOutbid = hasPrevFilms && !isFlopFran && fran.lastOttRights && fran.lastOttRights !== p.id;
           const isRenewalSurge = hasPrevFilms && !isFlopFran && fran.lastOttRights === p.id;
+          const isAuctionWon = !!AUCTION_OVERRIDES.ott[p.id];
           return `
             <div class="brand-card ${CURRENT_DRAFT.ottRightsId === p.id ? 'selected' : ''}" onclick="selectOttRights('${p.id}')">
               <img src="${p.logo}" class="brand-logo-img" alt="${p.name}">
               <div class="brand-name">${p.name}</div>
               <div class="brand-advance">+${formatINR(calculateOttAdvance(p))}</div>
-              ${isFlopFran ? `<div class="rival-drop-tag">-35% MARKET DROP</div>` : ''}
-              ${isRivalOutbid ? `<div class="rival-bid-tag">+35% RIVAL BID</div>` : ''}
-              ${isRenewalSurge ? `<div class="rival-bid-tag" style="background:rgba(212,175,55,0.2); color:var(--gold-bright);">+20% RENEWAL</div>` : ''}
+              ${isAuctionWon ? `<div class="rival-bid-tag"><i class="fa-solid fa-gavel"></i> AUCTION BID</div>` : ''}
+              ${!isAuctionWon && isFlopFran ? `<div class="rival-drop-tag">-35% MARKET DROP</div>` : ''}
+              ${!isAuctionWon && isRivalOutbid ? `<div class="rival-bid-tag">+35% RIVAL BID</div>` : ''}
+              ${!isAuctionWon && isRenewalSurge ? `<div class="rival-bid-tag" style="background:rgba(212,175,55,0.2); color:var(--gold-bright);">+20% RENEWAL</div>` : ''}
             </div>
           `;
         }).join('');
@@ -3540,14 +3852,16 @@
       document.getElementById("satellite-rights-grid").innerHTML = SATELLITE_CHANNELS.map(ch => {
         const isRivalOutbid = hasPrevFilms && !isFlopFran && fran.lastSatRights && fran.lastSatRights !== ch.id;
         const isRenewalSurge = hasPrevFilms && !isFlopFran && fran.lastSatRights === ch.id;
+        const isAuctionWon = !!AUCTION_OVERRIDES.satellite[ch.id];
         return `
           <div class="brand-card ${CURRENT_DRAFT.satelliteRightsId === ch.id ? 'selected' : ''}" onclick="selectSatelliteRights('${ch.id}')">
             <img src="${ch.logo}" class="brand-logo-img" alt="${ch.name}">
             <div class="brand-name">${ch.name}</div>
             <div class="brand-advance">+${formatINR(calculateSatelliteAdvance(ch))}</div>
-            ${isFlopFran ? `<div class="rival-drop-tag">-28% MARKET DROP</div>` : ''}
-            ${isRivalOutbid ? `<div class="rival-bid-tag">+25% RIVAL BID</div>` : ''}
-            ${isRenewalSurge ? `<div class="rival-bid-tag" style="background:rgba(212,175,55,0.2); color:var(--gold-bright);">+12% RENEWAL</div>` : ''}
+            ${isAuctionWon ? `<div class="rival-bid-tag"><i class="fa-solid fa-gavel"></i> AUCTION BID</div>` : ''}
+            ${!isAuctionWon && isFlopFran ? `<div class="rival-drop-tag">-28% MARKET DROP</div>` : ''}
+            ${!isAuctionWon && isRivalOutbid ? `<div class="rival-bid-tag">+25% RIVAL BID</div>` : ''}
+            ${!isAuctionWon && isRenewalSurge ? `<div class="rival-bid-tag" style="background:rgba(212,175,55,0.2); color:var(--gold-bright);">+12% RENEWAL</div>` : ''}
           </div>
         `;
       }).join('');
@@ -3565,7 +3879,8 @@
       return 1.0 + ((f.rating / 100) * 0.85);
     }
 
-    function calculateMusicAdvance(lbl) {
+    function calculateMusicAdvance(lbl, ignoreOverride) {
+      if (!ignoreOverride && AUCTION_OVERRIDES.music[lbl.id]) return AUCTION_OVERRIDES.music[lbl.id];
       const albumSize = CURRENT_DRAFT.songCount;
       if (albumSize === 0) return 0;
       const compId = CURRENT_DRAFT.composerDeal ? CURRENT_DRAFT.composerDeal.id : null;
@@ -3585,8 +3900,9 @@
       return Math.round(lbl.baseAdvance * (albumSize / 2) * composerBonus * lyricsBonus * franMult * bidBoost);
     }
 
-    function calculateOttAdvance(p) {
+    function calculateOttAdvance(p, ignoreOverride) {
       if (CURRENT_DRAFT.releaseFormat === "only_theatres") return 0;
+      if (!ignoreOverride && AUCTION_OVERRIDES.ott[p.id]) return AUCTION_OVERRIDES.ott[p.id];
       const starPower = Math.max(10, getCastStarPower());
       const franMult = getFranchiseFameMultiplier();
       const directOttMult = CURRENT_DRAFT.releaseFormat === "ott_satellite" ? 1.65 : 1.0;
@@ -3602,7 +3918,8 @@
       return Math.round(p.baseAdvance * (starPower / 75) * p.mult * franMult * directOttMult * bidBoost);
     }
 
-    function calculateSatelliteAdvance(ch) {
+    function calculateSatelliteAdvance(ch, ignoreOverride) {
+      if (!ignoreOverride && AUCTION_OVERRIDES.satellite[ch.id]) return AUCTION_OVERRIDES.satellite[ch.id];
       const starPower = Math.max(10, getCastStarPower());
       const franMult = getFranchiseFameMultiplier();
 
@@ -3649,7 +3966,6 @@
       return { cost: 750000000, hype: 20 };
     }
 
-    /* BASE PRODUCTION COST USING NEGOTIATED UPFRONT TALENT FEES */
     function calculateBaseProductionCost() {
       let cost = 45000000;
       cost += getDurationSpec(CURRENT_DRAFT.duration).cost;
@@ -3711,10 +4027,18 @@
       return Math.min(75, totalPct);
     }
 
-    function getBudgetScaledMarketingPrice(baseFee, prodBudget) {
+    function getBudgetScaledMarketingPrice(baseFee, prodBudget, regionName) {
       const budget = prodBudget !== undefined ? prodBudget : calculateBaseProductionCost();
       const scaleMult = 1 + (Math.max(0, budget - 150000000) / 1200000000);
-      return Math.round(baseFee * scaleMult);
+      const regMult = regionName && REGION_MULTIPLIERS[regionName] ? REGION_MULTIPLIERS[regionName].costMult : 1.0;
+      return Math.round(baseFee * scaleMult * regMult);
+    }
+
+    function setMarketingRegion(reg, el) {
+      CURRENT_MARKETING_REGION = reg;
+      document.querySelectorAll("#marketing-region-pills .curved-choice-btn").forEach(b => b.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderMarketingPromos();
     }
 
     function filterMarketing(category, el) {
@@ -3728,7 +4052,10 @@
       if (CURRENT_DRAFT.promos.length === TARGETED_MARKETING.length) {
         CURRENT_DRAFT.promos = [];
       } else {
-        CURRENT_DRAFT.promos = TARGETED_MARKETING.map(m => m.id);
+        CURRENT_DRAFT.promos = TARGETED_MARKETING.map(m => ({
+          id: m.id,
+          region: m.fixedRegion ? m.fixedRegion : CURRENT_MARKETING_REGION
+        }));
       }
       rememberFranchisePreferences();
       renderMarketingPromos();
@@ -3742,12 +4069,19 @@
       const baseProdCost = calculateBaseProductionCost();
 
       container.innerHTML = list.map(promo => {
-        const scaledPrice = getBudgetScaledMarketingPrice(promo.fee, baseProdCost);
+        const selectedEntry = CURRENT_DRAFT.promos.find(x => x.id === promo.id);
+        const isSelected = !!selectedEntry;
+        const activeRegion = promo.fixedRegion ? promo.fixedRegion : (selectedEntry ? selectedEntry.region : CURRENT_MARKETING_REGION);
+        const scaledPrice = getBudgetScaledMarketingPrice(promo.fee, baseProdCost, activeRegion);
+
         return `
-          <div class="tile-card ${CURRENT_DRAFT.promos.includes(promo.id) ? 'selected' : ''}" onclick="togglePromo('${promo.id}')">
+          <div class="tile-card ${isSelected ? 'selected' : ''}" onclick="togglePromo('${promo.id}')">
             <i class="fa-solid ${getMarketingIcon(promo.cat)}" style="font-size:1.1rem; color:var(--gold-bright); margin-bottom:4px;"></i>
             <div class="tile-name" title="${promo.name}">${promo.name}</div>
             <div class="tile-meta">+${promo.hype.toFixed(1)}% Hype</div>
+            <div style="font-size:0.58rem; color:var(--warning); font-weight:700; margin-bottom:2px;">
+              <i class="fa-solid fa-earth-asia"></i> ${activeRegion}${promo.fixedRegion ? ' (Locked)' : ''}
+            </div>
             <div class="tile-fee">${formatINR(scaledPrice)}</div>
           </div>
         `;
@@ -3756,25 +4090,26 @@
       updateMarketingMeters();
     }
 
-    /* RUNTIME HYPE + MARKETING HYPE PRESERVED ACCURATELY THROUGH LAUNCH */
     function computeDraftHypeAndReach() {
       let marketingHype = 0;
       let totalSpend = 0;
       let reachPopulation = 0;
       const baseProdCost = calculateBaseProductionCost();
 
-      CURRENT_DRAFT.promos.forEach(pId => {
+      CURRENT_DRAFT.promos.forEach(entry => {
+        const pId = typeof entry === "string" ? entry : entry.id;
         const p = TARGETED_MARKETING.find(x => x.id === pId);
         if (p) {
+          const reg = p.fixedRegion ? p.fixedRegion : (entry.region || "India");
+          const regMult = REGION_MULTIPLIERS[reg] || { costMult: 1.0, reachMult: 1.0 };
           marketingHype += p.hype;
-          totalSpend += getBudgetScaledMarketingPrice(p.fee, baseProdCost);
-          reachPopulation += p.reach;
+          totalSpend += getBudgetScaledMarketingPrice(p.fee, baseProdCost, reg);
+          reachPopulation += Math.round(p.reach * regMult.reachMult);
         }
       });
 
       marketingHype = Math.round(marketingHype * 10) / 10;
 
-      // Runtime duration hype (+3% to +20%) always carries through into totalHype!
       const durationHype = getDurationSpec(CURRENT_DRAFT.duration).hype;
       if (durationHype > 0) {
         reachPopulation += (durationHype * 1500000);
@@ -3801,16 +4136,19 @@
         }
       }
 
-      let exclusiveBonus = (CURRENT_DRAFT.releaseFormat === "only_theatres" && (marketingHype > 0 || castHype > 0 || durationHype > 0)) ? 3 : 0;
+      let formatHype = 0;
+      if (CURRENT_DRAFT.releaseFormat === "only_theatres") formatHype = 8;
+      else if (CURRENT_DRAFT.releaseFormat === "theatres_ott") formatHype = 3;
+      else formatHype = 0;
 
-      const totalHype = Math.round((marketingHype + durationHype + castHype + franchiseHype + exclusiveBonus) * 10) / 10;
-      reachPopulation = Math.min(1050000000, reachPopulation);
+      const totalHype = Math.round((marketingHype + durationHype + castHype + franchiseHype + formatHype) * 10) / 10;
+      reachPopulation = Math.min(2500000000, reachPopulation);
 
-      return { marketingHype, durationHype, totalHype, totalSpend, reachPopulation };
+      return { marketingHype, durationHype, formatHype, totalHype, totalSpend, reachPopulation };
     }
 
     function updateMarketingMeters() {
-      const { marketingHype, durationHype, totalHype, totalSpend, reachPopulation } = computeDraftHypeAndReach();
+      const { marketingHype, totalHype, totalSpend, reachPopulation } = computeDraftHypeAndReach();
 
       let reachFormatted = "0 People";
       if (reachPopulation >= 10000000) {
@@ -3838,10 +4176,14 @@
     }
 
     function togglePromo(id) {
-      if (CURRENT_DRAFT.promos.includes(id)) {
-        CURRENT_DRAFT.promos = CURRENT_DRAFT.promos.filter(x => x !== id);
+      const promoObj = TARGETED_MARKETING.find(x => x.id === id);
+      if (!promoObj) return;
+      const idx = CURRENT_DRAFT.promos.findIndex(x => (typeof x === "string" ? x : x.id) === id);
+      if (idx > -1) {
+        CURRENT_DRAFT.promos.splice(idx, 1);
       } else {
-        CURRENT_DRAFT.promos.push(id);
+        const reg = promoObj.fixedRegion ? promoObj.fixedRegion : CURRENT_MARKETING_REGION;
+        CURRENT_DRAFT.promos.push({ id, region: reg });
       }
       rememberFranchisePreferences();
       renderMarketingPromos();
@@ -3906,12 +4248,8 @@
 
     function calculateProductionCosts() {
       const baseProdCost = calculateBaseProductionCost();
-      let marketingCost = 0;
-      CURRENT_DRAFT.promos.forEach(pId => {
-        const p = TARGETED_MARKETING.find(x => x.id === pId);
-        if (p) marketingCost += getBudgetScaledMarketingPrice(p.fee, baseProdCost);
-      });
-      return baseProdCost + marketingCost;
+      const { totalSpend } = computeDraftHypeAndReach();
+      return baseProdCost + totalSpend;
     }
 
     function calculateGuaranteedInflow() {
@@ -3939,7 +4277,9 @@
 
       document.getElementById("hud-total-cost").innerText = formatINR(totalCost);
       document.getElementById("hud-total-inflow").innerText = "+" + formatINR(totalInflow);
-      document.getElementById("hud-net-outlay").innerHTML = `${(netOutlay > 0 ? "-" : "+") + formatINR(Math.abs(netOutlay))} <span style="font-size:0.68rem; color:var(--warning);">(${totalSharePct}% Talent Share)</span>`;
+      document.getElementById("hud-net-outlay").innerText = (netOutlay > 0 ? "-" : "+") + formatINR(Math.abs(netOutlay));
+      const shareEl = document.getElementById("hud-talent-share");
+      if (shareEl) shareEl.innerText = `${totalSharePct}%`;
     }
 
     function computeScreensFromHype(hypeVal) {
@@ -4411,7 +4751,7 @@
 
       const listContainer = document.getElementById("prerelease-publicity-options");
       listContainer.innerHTML = PRE_RELEASE_CAMPAIGNS.map(c => {
-        const scaledPrice = getBudgetScaledMarketingPrice(c.fee, prod.cost);
+        const scaledPrice = getBudgetScaledMarketingPrice(c.fee, prod.cost, "India");
         return `
           <div style="background:var(--bg-input); border:1px solid var(--border-color-subtle); border-radius:8px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
             <div>
@@ -4440,7 +4780,7 @@
       const camp = PRE_RELEASE_CAMPAIGNS.find(c => c.id === campId);
       if (!prod || !camp) return;
 
-      const scaledPrice = getBudgetScaledMarketingPrice(camp.fee, prod.cost);
+      const scaledPrice = getBudgetScaledMarketingPrice(camp.fee, prod.cost, "India");
       if (GAME_STATE.cash < scaledPrice) {
         const shortfall = scaledPrice - GAME_STATE.cash;
         showToast(`Insufficient funds! Need ${formatINR(shortfall)} more.`, "error");
@@ -4470,7 +4810,7 @@
 
       const listContainer = document.getElementById("post-publicity-options");
       listContainer.innerHTML = POST_RELEASE_CAMPAIGNS.map(c => {
-        const scaledPrice = getBudgetScaledMarketingPrice(c.fee, run.cost);
+        const scaledPrice = getBudgetScaledMarketingPrice(c.fee, run.cost, "India");
         return `
           <div style="background:var(--bg-input); border:1px solid var(--border-color-subtle); border-radius:8px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
             <div>
@@ -4497,7 +4837,7 @@
       const camp = POST_RELEASE_CAMPAIGNS.find(c => c.id === campId);
       if (!run || !camp) return;
 
-      const scaledPrice = getBudgetScaledMarketingPrice(camp.fee, run.cost);
+      const scaledPrice = getBudgetScaledMarketingPrice(camp.fee, run.cost, "India");
       if (GAME_STATE.cash < scaledPrice) {
         const shortfall = scaledPrice - GAME_STATE.cash;
         showToast(`Insufficient funds! Need ${formatINR(shortfall)} more.`, "error");
@@ -4925,7 +5265,7 @@
       if (pkg.musicRightsId) CURRENT_DRAFT.musicRightsId = pkg.musicRightsId;
       if (pkg.ottRightsId) CURRENT_DRAFT.ottRightsId = pkg.ottRightsId;
       if (pkg.satelliteRightsId) CURRENT_DRAFT.satelliteRightsId = pkg.satelliteRightsId;
-      if (pkg.promos) CURRENT_DRAFT.promos = [...pkg.promos];
+      if (pkg.promos) CURRENT_DRAFT.promos = JSON.parse(JSON.stringify(pkg.promos));
 
       renderPresetPosters();
       renderActorTiles();
@@ -4963,7 +5303,7 @@
           musicRightsId: CURRENT_DRAFT.musicRightsId,
           ottRightsId: CURRENT_DRAFT.ottRightsId,
           satelliteRightsId: CURRENT_DRAFT.satelliteRightsId,
-          promos: [...CURRENT_DRAFT.promos]
+          promos: JSON.parse(JSON.stringify(CURRENT_DRAFT.promos))
         };
         if (recordRightsPartners) {
           f.lastMusicRights = CURRENT_DRAFT.musicRightsId;
@@ -5286,6 +5626,8 @@
       const num = val || 0;
       const sign = num < 0 ? "-" : "";
       const abs = Math.abs(num);
+      if (abs >= 1000000000000) return sign + "₹" + (abs / 1000000000000).toFixed(2) + " Lakh Cr";
+      if (abs >= 1000000000) return sign + "₹" + Math.round(abs / 10000000).toLocaleString('en-IN') + " Cr";
       if (abs >= 10000000) return sign + "₹" + (abs / 10000000).toFixed(2) + " Cr";
       if (abs >= 100000) return sign + "₹" + (abs / 100000).toFixed(2) + " Lakh";
       return sign + "₹" + abs.toLocaleString('en-IN');
@@ -5331,12 +5673,12 @@
     }
 
     function saveState() {
-      try { localStorage.setItem("bollywood_tycoon_v112m", JSON.stringify(GAME_STATE)); } catch (e) {}
+      try { localStorage.setItem("bollywood_tycoon_v112n", JSON.stringify(GAME_STATE)); } catch (e) {}
     }
 
     function loadSaveState() {
       try {
-        const raw = localStorage.getItem("bollywood_tycoon_v112m");
+        const raw = localStorage.getItem("bollywood_tycoon_v112n");
         if (raw) GAME_STATE = { ...GAME_STATE, ...JSON.parse(raw) };
       } catch (e) {}
     }
