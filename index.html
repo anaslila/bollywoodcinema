@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Bollywood Cinema v1.12(n) — Studio Tycoon</title>
+  <title>Bollywood Cinema v1.12(o) — Studio Tycoon</title>
   
   <link rel="icon" type="image/jpeg" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <link rel="apple-touch-icon" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
@@ -18,11 +18,11 @@
       --bg-base: #0d0d11;
       --bg-surface: #14141c;
       --bg-surface-elevated: #1c1c26;
-      --bg-card: rgba(23, 23, 33, 0.90);
-      --bg-header: rgba(13, 13, 17, 0.95);
-      --bg-hud: rgba(18, 18, 24, 0.96);
+      --bg-card: #171721;
+      --bg-header: rgba(13, 13, 17, 0.98);
+      --bg-hud: rgba(18, 18, 24, 0.98);
       --bg-input: #0a0a0e;
-      --border-color: rgba(212, 175, 55, 0.32);
+      --border-color: rgba(212, 175, 55, 0.34);
       --border-color-subtle: rgba(255, 255, 255, 0.10);
       --gold-primary: #d4af37;
       --gold-bright: #f5c518;
@@ -36,16 +36,16 @@
       --toast-bg: #1c1c26;
       --toast-text: #ffffff;
       --toast-border: rgba(255, 255, 255, 0.12);
-      --font-display: 'OPPO Sans EN Medium', sans-serif;
-      --font-body: 'OPPO Sans EN', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'One UI Sans APP VF', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'One UI Sans APP VF', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     [data-theme="light"] {
       --bg-base: #f2f3f7;
       --bg-surface: #ffffff;
       --bg-surface-elevated: #e6e8f0;
-      --bg-card: rgba(255, 255, 255, 0.97);
-      --bg-header: rgba(255, 255, 255, 0.96);
+      --bg-card: #ffffff;
+      --bg-header: rgba(255, 255, 255, 0.98);
       --bg-hud: rgba(255, 255, 255, 0.98);
       --bg-input: #f8f9fc;
       --border-color: rgba(180, 128, 8, 0.45);
@@ -64,20 +64,47 @@
       --toast-border: rgba(0, 0, 0, 0.15);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
       background-color: var(--bg-base);
       color: var(--text-main);
       font-family: var(--font-body);
+      font-weight: 400;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
     }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    h1, h2, h3, h4, .card-title, .step-heading, .studio-name-input, .btn-advance-mobile {
+      font-family: var(--font-display);
+      font-weight: 800;
+    }
+
+    button, .tile-card, .brand-card, .week-tile, .franchise-tile-card, .theatre-run-card, .tab-btn, .wizard-step-node {
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    button:active, .tile-card:active, .brand-card:active, .week-tile:active, .franchise-tile-card:active {
+      opacity: 0.82;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg-base); }
     ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
 
@@ -89,7 +116,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
     }
     #splash-screen.hidden { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; display: none !important; }
     .splash-content { width: 360px; height: 640px; background: #000; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 50px rgba(212, 175, 55, 0.25); }
@@ -100,7 +127,6 @@
       position: sticky;
       top: 0;
       z-index: 900;
-      backdrop-filter: blur(16px);
       background: var(--bg-header);
       border-bottom: 1px solid var(--border-color);
       padding: 8px 12px;
@@ -108,6 +134,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      will-change: transform;
     }
 
     .brand-section { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
@@ -140,7 +167,7 @@
       padding: 4px 8px;
       border-radius: 14px;
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
       color: var(--text-main);
     }
@@ -157,7 +184,6 @@
       border-radius: 8px;
       font-weight: 800;
       font-size: 0.8rem;
-      cursor: pointer;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -174,13 +200,13 @@
       right: 0;
       z-index: 890;
       background: var(--bg-header);
-      backdrop-filter: blur(16px);
       border-top: 1px solid var(--border-color);
       padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+      will-change: transform;
     }
     .mobile-footer-cash { display: flex; flex-direction: column; min-width: 78px; max-width: 112px; overflow: hidden; }
     .mobile-footer-cash-lbl { font-size: 0.56rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
@@ -193,16 +219,15 @@
       border: 1.5px solid #fff3b0;
       padding: 8px 15px;
       border-radius: 22px;
-      font-weight: 900;
+      font-weight: 800;
       font-size: 0.78rem;
       font-family: var(--font-display);
       letter-spacing: 0.4px;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.45);
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.4);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -227,7 +252,7 @@
       .btn-advance-desktop { display: none !important; }
       .header-stats { display: none !important; }
       .mobile-bottom-footer { display: flex; }
-      .studio-name-input { max-width: 240px; font-size: 0.92rem; }
+      .studio-name-input { max-width: 220px; font-size: 0.9rem; }
       main.app-viewport { padding-bottom: 165px !important; }
       .floating-wizard-controls { bottom: 118px !important; }
       .cost-inflow-hud { bottom: 56px !important; border-radius: 8px; padding: 7px 10px; }
@@ -243,7 +268,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       font-size: 0.85rem;
       flex-shrink: 0;
     }
@@ -257,8 +281,10 @@
       padding: 0 8px;
       display: flex;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       gap: 2px;
+      will-change: transform;
     }
     nav.tab-nav::-webkit-scrollbar { display: none; }
     .tab-btn {
@@ -267,9 +293,8 @@
       color: var(--text-muted);
       font-family: var(--font-body);
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 9px 11px;
-      cursor: pointer;
       display: flex;
       align-items: center;
       gap: 5px;
@@ -283,20 +308,19 @@
       bottom: 0; left: 10%; right: 10%; height: 2.5px;
       background: var(--gold-primary);
       border-radius: 2px 2px 0 0;
-      box-shadow: 0 0 8px var(--gold-primary);
     }
 
     main.app-viewport { flex: 1; padding: 12px; max-width: 1300px; width: 100%; margin: 0 auto 120px auto; }
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
-    .card { background: var(--bg-card); border: 1px solid var(--border-color-subtle); border-radius: 10px; padding: 14px; backdrop-filter: blur(12px); margin-bottom: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
-    .card-title { font-family: var(--font-display); font-size: 1.05rem; color: var(--gold-bright); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-color-subtle); border-radius: 10px; padding: 14px; margin-bottom: 14px; box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+    .card-title { font-family: var(--font-display); font-weight: 800; font-size: 1.04rem; color: var(--gold-bright); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 
     .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .metric-box { background: var(--bg-surface); border: 1px solid var(--border-color-subtle); border-radius: 8px; padding: 10px 12px; position: relative; overflow: hidden; }
     .metric-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold-primary); }
-    .metric-lbl { font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+    .metric-lbl { font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; font-weight: 600; }
     .metric-num { font-size: 1.12rem; font-weight: 800; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* STRICTLY LOCKED CHOICE PILLS — ZERO JIGGLE OR VERTICAL SHIFT */
@@ -317,16 +341,13 @@
       font-size: 0.76rem;
       line-height: 1.25;
       min-height: 32px;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      user-select: none;
       vertical-align: middle;
       transform: none !important;
       margin: 0 !important;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .curved-choice-btn i {
       font-size: 0.74rem;
@@ -341,7 +362,7 @@
       background: var(--gold-gradient) !important;
       color: #0b0b0e !important;
       border: 1.5px solid var(--gold-bright) !important;
-      font-weight: 700 !important;
+      font-weight: 800 !important;
       box-shadow: 0 2px 8px rgba(245, 197, 24, 0.3) !important;
     }
 
@@ -349,7 +370,7 @@
     .verdict-disaster, .verdict-flop { background: rgba(239, 68, 68, 0.18); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.4); }
     .verdict-below-average, .verdict-average { background: rgba(245, 158, 11, 0.18); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.4); }
     .verdict-above-average, .verdict-semi-hit, .verdict-hit { background: rgba(34, 197, 94, 0.18); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.4); }
-    .verdict-super-hit, .verdict-super-duper-hit, .verdict-blockbuster, .verdict-all-time-blockbuster { background: var(--gold-gradient); color: #000; border: 1px solid #fff3b0; box-shadow: 0 0 8px rgba(245, 197, 24, 0.5); }
+    .verdict-super-hit, .verdict-super-duper-hit, .verdict-blockbuster, .verdict-all-time-blockbuster { background: var(--gold-gradient); color: #000; border: 1px solid #fff3b0; }
 
     .jubilee-badge {
       display: inline-flex;
@@ -371,11 +392,10 @@
       padding: 2px 7px;
       border-radius: 10px;
       font-size: 0.62rem;
-      font-weight: 900;
+      font-weight: 800;
       background: var(--gold-gradient);
       color: #000;
       text-transform: uppercase;
-      box-shadow: 0 0 8px rgba(245, 197, 24, 0.6);
     }
 
     .debut-badge {
@@ -385,24 +405,24 @@
       background: var(--gold-gradient);
       color: #000;
       font-size: 0.54rem;
-      font-weight: 900;
+      font-weight: 800;
       padding: 1px 4px;
       border-radius: 3px;
       text-transform: uppercase;
     }
 
-    .wizard-steps-indicator { display: flex; align-items: center; justify-content: space-between; background: var(--bg-surface); border: 1px solid var(--border-color-subtle); border-radius: 8px; padding: 8px 10px; margin-bottom: 14px; overflow-x: auto; gap: 6px; }
-    .wizard-step-node { display: flex; align-items: center; gap: 5px; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; cursor: pointer; opacity: 0.65; }
+    .wizard-steps-indicator { display: flex; align-items: center; justify-content: space-between; background: var(--bg-surface); border: 1px solid var(--border-color-subtle); border-radius: 8px; padding: 8px 10px; margin-bottom: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 6px; }
+    .wizard-step-node { display: flex; align-items: center; gap: 5px; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; opacity: 0.65; }
     .wizard-step-node.active { color: var(--gold-bright); opacity: 1; }
     .wizard-step-node.completed { color: var(--success); opacity: 0.9; }
     .step-circle { width: 20px; height: 20px; border-radius: 50%; background: var(--bg-base); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; }
-    .wizard-step-node.active .step-circle { background: var(--gold-gradient); color: #000; border-color: var(--gold-bright); font-weight: 900; }
+    .wizard-step-node.active .step-circle { background: var(--gold-gradient); color: #000; border-color: var(--gold-bright); font-weight: 800; }
     .wizard-step-node.completed .step-circle { background: var(--success); color: #000; border-color: var(--success); }
 
     .pipeline-step-pane { display: none; padding-bottom: 15px; }
     .pipeline-step-pane.active { display: block; }
     .step-badge { display: inline-block; background: var(--gold-primary); color: #000; font-weight: 800; font-size: 0.68rem; padding: 2px 6px; border-radius: 3px; margin-bottom: 4px; text-transform: uppercase; }
-    .step-heading { font-family: var(--font-display); font-size: 1.1rem; color: var(--gold-bright); }
+    .step-heading { font-family: var(--font-display); font-weight: 800; font-size: 1.08rem; color: var(--gold-bright); }
     .step-subtext { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; margin-bottom: 10px; }
 
     .floating-wizard-controls {
@@ -417,7 +437,7 @@
       justify-content: space-between;
       align-items: center;
       margin-top: 14px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
 
     .tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 8px; margin-top: 8px; }
@@ -428,59 +448,53 @@
       border: 1px solid var(--border-color-subtle);
       border-radius: 8px;
       padding: 6px;
-      cursor: pointer;
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      user-select: none;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
     .tile-card:hover { border-color: var(--gold-primary); }
-    .tile-card.selected { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.14); box-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+    .tile-card.selected { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.14); }
     .tile-img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; margin-bottom: 4px; border: 1.5px solid var(--border-color); background: #202028; }
     .tile-icon-box { width: 42px; height: 42px; border-radius: 50%; background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold-primary); display: flex; align-items: center; justify-content: center; color: var(--gold-bright); font-size: 1.1rem; margin-bottom: 4px; }
     .tile-name { font-size: 0.74rem; font-weight: 700; color: var(--text-main); line-height: 1.1; margin-bottom: 2px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .tile-meta { font-size: 0.64rem; color: var(--text-muted); line-height: 1.15; margin-bottom: 2px; }
-    .tile-fee { font-size: 0.67rem; font-weight: 700; color: var(--gold-bright); margin-top: auto; }
+    .tile-fee { font-size: 0.67rem; font-weight: 800; color: var(--gold-bright); margin-top: auto; }
     .tile-pct { font-size: 0.61rem; font-weight: 700; color: var(--warning); }
 
     .role-toggle { display: flex; width: 100%; background: var(--bg-surface-elevated); border-radius: 4px; margin-top: 4px; overflow: hidden; border: 1px solid var(--border-color-subtle); }
-    .role-btn { flex: 1; padding: 2px 0; font-size: 0.62rem; font-weight: 700; background: transparent; border: none; color: var(--text-muted); cursor: pointer; }
+    .role-btn { flex: 1; padding: 3px 0; font-size: 0.62rem; font-weight: 700; background: transparent; border: none; color: var(--text-muted); }
     .role-btn.active { background: var(--gold-primary); color: #000; }
 
     .negotiate-mini-btn {
       width: 100%;
       margin-top: 4px;
-      padding: 3px 4px;
+      padding: 4px 4px;
       font-size: 0.62rem;
       font-weight: 800;
       border-radius: 4px;
       border: 1px solid var(--gold-primary);
       background: rgba(212, 175, 55, 0.16);
       color: var(--gold-bright);
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 3px;
     }
-    .negotiate-mini-btn:hover { background: var(--gold-primary); color: #000; }
 
     .loc-scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 100%; margin-top: 4px; background: var(--bg-surface-elevated); padding: 2px; border-radius: 4px; }
-    .loc-scope-btn { padding: 2px 0; font-size: 0.58rem; font-weight: 700; background: transparent; border: none; color: var(--text-muted); cursor: pointer; border-radius: 2px; }
+    .loc-scope-btn { padding: 3px 0; font-size: 0.58rem; font-weight: 700; background: transparent; border: none; color: var(--text-muted); border-radius: 2px; }
     .loc-scope-btn.active { background: var(--gold-primary); color: #000; }
 
     .franchise-tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 6px; margin-bottom: 12px; }
-    .franchise-tile-card { background: var(--bg-surface); border: 1px solid var(--border-color-subtle); border-radius: 8px; padding: 8px; cursor: pointer; text-align: left; }
-    .franchise-tile-card:hover { border-color: var(--gold-primary); }
+    .franchise-tile-card { background: var(--bg-surface); border: 1px solid var(--border-color-subtle); border-radius: 8px; padding: 8px; text-align: left; }
     .franchise-tile-card.selected { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.14); }
     .fran-tile-title { font-size: 0.75rem; font-weight: 800; color: var(--gold-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
     .fran-tile-meta { font-size: 0.66rem; color: var(--text-muted); }
 
     .brand-tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 8px; margin-top: 8px; }
-    .brand-card { background: var(--bg-surface); border: 1px solid var(--border-color-subtle); border-radius: 8px; padding: 8px 6px; text-align: center; cursor: pointer; position: relative; }
+    .brand-card { background: var(--bg-surface); border: 1px solid var(--border-color-subtle); border-radius: 8px; padding: 8px 6px; text-align: center; position: relative; }
     .brand-card.selected { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.14); }
     .brand-logo-img { height: 32px; max-width: 100%; object-fit: contain; margin-bottom: 4px; }
     .brand-name { font-size: 0.72rem; font-weight: 700; color: var(--text-main); }
@@ -488,7 +502,7 @@
     .rival-bid-tag { font-size: 0.58rem; background: rgba(34, 197, 94, 0.2); color: var(--success); padding: 1px 4px; border-radius: 3px; font-weight: 800; display: inline-block; margin-top: 2px; }
     .rival-drop-tag { font-size: 0.58rem; background: rgba(239, 68, 68, 0.18); color: var(--danger); padding: 1px 4px; border-radius: 3px; font-weight: 800; display: inline-block; margin-top: 2px; }
 
-    .marketing-filters-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
+    .marketing-filters-bar { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; margin-bottom: 8px; }
     .marketing-stats-banner {
       background: var(--bg-surface);
       border: 1px solid var(--gold-primary);
@@ -501,16 +515,15 @@
       gap: 10px;
       text-align: center;
     }
-    .m-stat-title { font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); }
+    .m-stat-title { font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
     .m-stat-val { font-size: 1.05rem; font-weight: 800; color: var(--gold-bright); }
 
-    /* CLEAN 4-COLUMN COMPACT HUD — NEVER OVERFLOWS OR GLITCHES */
+    /* CLEAN 4-COLUMN COMPACT HUD */
     .cost-inflow-hud {
       position: sticky;
       bottom: 8px;
       z-index: 800;
       background: var(--bg-hud);
-      backdrop-filter: blur(14px);
       border: 1px solid var(--gold-primary);
       border-radius: 10px;
       padding: 8px 12px;
@@ -519,10 +532,10 @@
       align-items: center;
       gap: 6px;
       margin-top: 8px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
     .hud-stat-col { display: flex; flex-direction: column; min-width: 0; }
-    .hud-label { font-size: 0.6rem; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hud-label { font-size: 0.6rem; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
     .hud-val { font-size: 0.86rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hud-val.cost { color: var(--danger); }
     .hud-val.inflow { color: var(--success); }
@@ -542,8 +555,8 @@
     .user-uploaded-poster-container.visible { display: flex; }
     .uploaded-preview-thumb { width: 55px; height: 78px; border-radius: 4px; object-fit: cover; border: 1.5px solid var(--gold-bright); }
 
-    .week-tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; max-height: 280px; overflow-y: auto; padding: 2px; }
-    .week-tile { background: var(--bg-surface); border: 1px solid var(--border-color-subtle); border-radius: 6px; padding: 6px; cursor: pointer; text-align: left; }
+    .week-tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; max-height: 280px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px; }
+    .week-tile { background: var(--bg-surface); border: 1px solid var(--border-color-subtle); border-radius: 6px; padding: 6px; text-align: left; }
     .week-tile.selected { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.16); }
     .week-tile-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
     .week-tile-num { font-size: 0.76rem; font-weight: 800; color: var(--gold-bright); }
@@ -554,8 +567,7 @@
     .week-tile-fest { font-size: 0.65rem; color: var(--text-muted); margin-bottom: 3px; }
     .week-tile-rival { font-size: 0.64rem; color: var(--warning); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .theatre-run-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
-    .theatre-run-card:hover { border-color: var(--gold-bright); }
+    .theatre-run-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
     .theatre-header { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
     .theatre-poster { width: 48px; height: 68px; border-radius: 5px; object-fit: cover; border: 1px solid var(--gold-primary); }
 
@@ -597,8 +609,7 @@
       border-radius: 6px;
       font-size: 0.78rem;
       font-weight: 600;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
-      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
       pointer-events: auto;
       display: flex;
       align-items: center;
@@ -615,7 +626,6 @@
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
       background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
       z-index: 950;
       display: none;
       align-items: center;
@@ -632,8 +642,32 @@
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.65);
       color: var(--text-main);
+    }
+
+    .whats-new-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .whats-new-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color-subtle);
+      border-left: 3px solid var(--gold-bright);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    .whats-new-item strong {
+      color: var(--gold-bright);
+      display: block;
+      margin-bottom: 2px;
+      font-weight: 800;
     }
 
     .event-choice-btn {
@@ -644,12 +678,7 @@
       border-radius: 8px;
       padding: 10px 12px;
       color: var(--text-main);
-      cursor: pointer;
       margin-bottom: 8px;
-    }
-    .event-choice-btn:hover {
-      border-color: var(--gold-bright);
-      background: rgba(212, 175, 55, 0.12);
     }
 
     .btn-gold {
@@ -661,7 +690,6 @@
       font-family: var(--font-body);
       font-weight: 800;
       font-size: 0.82rem;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -675,7 +703,6 @@
       font-family: var(--font-body);
       font-weight: 600;
       font-size: 0.8rem;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -689,7 +716,6 @@
       font-family: var(--font-body);
       font-weight: 700;
       font-size: 0.8rem;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -738,6 +764,8 @@
     <div class="header-actions">
       <button class="btn-advance-desktop" id="btn-advance-week-desktop">
         <i class="fa-solid fa-forward-step"></i> Advance Week
+      </button>
+        <i class="fa-solid fa-sparkles"></i>
       </button>
       <button class="btn-theme-toggle" id="btn-theme-toggle" title="Toggle Theme">
         <i class="fa-solid fa-sun"></i>
@@ -811,7 +839,7 @@
     <section id="tab-new-movie" class="tab-view">
       <div class="card">
         <div class="card-title">
-          <span><i class="fa-solid fa-clapperboard"></i> Filmmaking Pipeline Wizard</span>
+          <span><i class="fa-solid fa-clapperboard"></i> Filmmaking</span>
         </div>
 
         <div class="wizard-steps-indicator" id="pipeline-steps-indicator">
@@ -829,8 +857,8 @@
         <div class="pipeline-step-pane active" id="wizard-step-1">
           <div class="step-header-box">
             <span class="step-badge">Step 1 of 8</span>
-            <h3 class="step-heading">Script Concept, Runtime, Sets & VFX</h3>
-            <p class="step-subtext">Configure your universe, title, movie runtime duration, set scale, VFX studio, and genre.</p>
+            <h3 class="step-heading">Production of Movie</h3>
+            <p class="step-subtext">Configure your Movie.</p>
           </div>
 
           <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Production Universe Model:</label>
@@ -841,7 +869,7 @@
 
           <div id="franchise-picker-container" style="display:none; margin-bottom:14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <label style="font-size:0.75rem; font-weight:700;">Tap a Franchise Tile to Auto-Load Its Template:</label>
+              <label style="font-size:0.75rem; font-weight:700;">Choose Your Franchise:</label>
               <button class="btn-outline" style="font-size:0.7rem; padding:2px 6px;" onclick="openCreateFranchiseModal()">
                 <i class="fa-solid fa-plus"></i> New Franchise
               </button>
@@ -850,7 +878,7 @@
             <div class="franchise-tiles-grid" id="pipeline-franchise-tiles"></div>
             
             <div id="pipeline-franchise-edit-wrap" style="display:none; background:rgba(212,175,55,0.06); border:1px dashed var(--gold-primary); border-radius:6px; padding:6px 10px; margin-top:6px;">
-              <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:2px;">Editable Franchise Title:</label>
+              <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:2px;">Edit Franchise Title:</label>
               <input type="text" id="pipeline-active-franchise-name" class="input-field" style="margin-bottom:0; font-size:0.78rem; padding:4px 8px;">
             </div>
           </div>
@@ -897,7 +925,7 @@
             <button class="curved-choice-btn" data-vfx="dneg" onclick="setVfxQuality('dneg', this)">DNEG / Weta FX (₹65Cr)</button>
           </div>
 
-          <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Release Format (How to Release):</label>
+          <label style="font-size:0.78rem; font-weight:700; margin-bottom:6px; display:block;">Release Format:</label>
           <div class="pills-flex-wrap" style="margin-bottom:14px;" id="release-format-pills">
             <button class="curved-choice-btn" data-format="only_theatres" onclick="setReleaseFormat('only_theatres', this)">
               <i class="fa-solid fa-ticket"></i> Only Theatres (+8% Hype)
@@ -913,7 +941,7 @@
           <label style="font-size:0.78rem; font-weight:700;">Select Genre (10 Categories):</label>
           <div class="pills-flex-wrap" style="margin-top:4px; margin-bottom:14px;" id="genre-pills">
             <button class="curved-choice-btn active" data-genre="Action">Action</button>
-            <button class="curved-choice-btn" data-genre="Patriotic">Patriotic (Holiday Boost)</button>
+            <button class="curved-choice-btn" data-genre="Patriotic">Patriotic</button>
             <button class="curved-choice-btn" data-genre="Romance">Romance</button>
             <button class="curved-choice-btn" data-genre="Drama">Drama</button>
             <button class="curved-choice-btn" data-genre="Comedy">Comedy</button>
@@ -948,8 +976,8 @@
           <div class="step-header-box" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
               <span class="step-badge">Step 2 of 8</span>
-              <h3 class="step-heading">Star Cast & Deal Negotiation</h3>
-              <p class="step-subtext">Select actors to lock their standard fee & backend %, then tap "Negotiate" to structure Fixed Fee, Profit %, or Hybrid deals!</p>
+              <h3 class="step-heading">Star Casting</h3>
+              <p class="step-subtext">Select actors.</p>
             </div>
             <button class="btn-gold" style="font-size:0.74rem; padding:6px 12px;" onclick="openLaunchTalentModal('actor')">
               <i class="fa-solid fa-user-plus"></i> Launch New Actor
@@ -963,8 +991,8 @@
           <div class="step-header-box" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
               <span class="step-badge">Step 3 of 8</span>
-              <h3 class="step-heading">Director & Deal Negotiation</h3>
-              <p class="step-subtext">Select a director and tap "Negotiate" to customize their upfront fee & profit share %.</p>
+              <h3 class="step-heading">Director</h3>
+              <p class="step-subtext">Select a director.</p>
             </div>
             <button class="btn-gold" style="font-size:0.74rem; padding:6px 12px;" onclick="openLaunchTalentModal('director')">
               <i class="fa-solid fa-user-plus"></i> Launch New Director
@@ -977,20 +1005,20 @@
         <div class="pipeline-step-pane" id="wizard-step-4">
           <div class="step-header-box">
             <span class="step-badge">Step 4 of 8</span>
-            <h3 class="step-heading">Shooting Locations & Logistics</h3>
-            <p class="step-subtext">Select at least 1 location. 1st click sets Whole Movie (subsequent clicks default to Shots; if 1st is Half, 2nd sets Half and 3rd+ sets Shots).</p>
+            <h3 class="step-heading">Shooting Locations</h3>
+            <p class="step-subtext">Select at least 1 location. 1st click sets Whole Movie.</p>
             <div style="font-size:0.75rem; color:var(--gold-bright); font-weight:700;" id="loc-cast-multiplier-label">Cast Travel Multiplier: 1.0x</div>
           </div>
           <div class="tiles-grid" id="locations-selection-grid" style="grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));"></div>
         </div>
 
-        <!-- STEP 5: MUSIC, ALBUM & LYRICS QUALITY (ROCK-SOLID BUTTONS) -->
+        <!-- STEP 5: MUSIC, ALBUM & LYRICS QUALITY -->
         <div class="pipeline-step-pane" id="wizard-step-5">
           <div class="step-header-box" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
               <span class="step-badge">Step 5 of 8</span>
-              <h3 class="step-heading">Music Direction, Lyrics & Playback</h3>
-              <p class="step-subtext">Select music composer, lyrics pedigree, tracks, and playback voices.</p>
+              <h3 class="step-heading">Music Direction & Playback</h3>
+              <p class="step-subtext">Select music composer and playback voices.</p>
             </div>
             <button class="btn-outline" style="font-size:0.74rem; padding:5px 10px;" onclick="openLaunchTalentModal('composer')">
               <i class="fa-solid fa-music"></i> Launch Composer
@@ -1012,7 +1040,7 @@
           <div style="margin-top:12px; margin-bottom:10px;">
             <label style="font-size:0.78rem; font-weight:700;">Number of Original Songs:</label>
             <div class="pills-flex-wrap" style="margin-top:4px;" id="song-count-pills">
-              <button class="curved-choice-btn" data-count="0">0 (Songless)</button>
+              <button class="curved-choice-btn" data-count="0">Songless</button>
               <button class="curved-choice-btn" data-count="1">1 Track</button>
               <button class="curved-choice-btn active" data-count="2">2 Tracks</button>
               <button class="curved-choice-btn" data-count="3">3 Tracks</button>
@@ -1035,15 +1063,15 @@
         <div class="pipeline-step-pane" id="wizard-step-6">
           <div class="step-header-box">
             <span class="step-badge">Step 6 of 8</span>
-            <h3 class="step-heading">Pre-Release Rights & Live Bidding Auctions</h3>
-            <p class="step-subtext">Pick a partner directly or launch a 2-second Live Auction to auto-lock the highest bidder!</p>
+            <h3 class="step-heading">Pre Release Rights & Live Bidding Auctions</h3>
+            <p class="step-subtext">Pick a partner.</p>
           </div>
 
           <div id="music-rights-section">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
               <label style="font-size:0.78rem; font-weight:700;">Music Rights Partner:</label>
               <button class="btn-gold" style="font-size:0.7rem; padding:4px 10px;" id="btn-auction-music" onclick="runRightsAuction('music')">
-                <i class="fa-solid fa-gavel"></i> Run Live Auction (2s)
+                <i class="fa-solid fa-gavel"></i> Run Auction (2s)
               </button>
             </div>
             <div class="brand-tiles-grid" id="music-rights-grid"></div>
@@ -1053,7 +1081,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-top:14px;">
               <label style="font-size:0.78rem; font-weight:700;">Worldwide Digital Streaming Rights (OTT):</label>
               <button class="btn-gold" style="font-size:0.7rem; padding:4px 10px;" id="btn-auction-ott" onclick="runRightsAuction('ott')">
-                <i class="fa-solid fa-gavel"></i> Run Live Auction (2s)
+                <i class="fa-solid fa-gavel"></i> Run Auction (2s)
               </button>
             </div>
             <div class="brand-tiles-grid" id="ott-rights-grid"></div>
@@ -1062,7 +1090,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-top:14px;">
             <label style="font-size:0.78rem; font-weight:700;">Satellite TV Broadcast Rights:</label>
             <button class="btn-gold" style="font-size:0.7rem; padding:4px 10px;" id="btn-auction-sat" onclick="runRightsAuction('satellite')">
-              <i class="fa-solid fa-gavel"></i> Run Live Auction (2s)
+              <i class="fa-solid fa-gavel"></i> Run Auction (2s)
             </button>
           </div>
           <div class="brand-tiles-grid" id="satellite-rights-grid"></div>
@@ -1123,8 +1151,8 @@
         <div class="pipeline-step-pane" id="wizard-step-8">
           <div class="step-header-box">
             <span class="step-badge">Step 8 of 8</span>
-            <h3 class="step-heading">Release Window & Greenlight (Weeks 2 to 30)</h3>
-            <p class="step-subtext">Target Patriotic movies on Republic Day / Independence Day for automatic massive surges!</p>
+            <h3 class="step-heading">Release Window</h3>
+            <p class="step-subtext">Choose a window to launch your movie.</p>
           </div>
 
           <div class="week-tiles-grid" id="release-week-grid"></div>
@@ -1201,7 +1229,7 @@
     <section id="tab-studios" class="tab-view">
       <div class="card">
         <div class="card-title">
-          <span><i class="fa-solid fa-building"></i> Bollywood Studio Rankings</span>
+          <span><i class="fa-solid fa-building"></i> Studio Rankings</span>
           <button class="btn-danger" style="font-size:0.74rem; padding:5px 10px;" onclick="openSellCompanyModal()">
             <i class="fa-solid fa-handshake"></i> Sell My Studio
           </button>
@@ -1250,17 +1278,17 @@
       </div>
     </section>
 
-    <!-- 7. STARS & TALENT POOL TAB (TAP ANY TALENT TO EDIT, CHANGE PHOTO, OR DELETE) -->
+    <!-- 7. STARS & TALENT POOL TAB -->
     <section id="tab-stars" class="tab-view">
       <div class="card">
         <div class="card-title">
-          <span><i class="fa-solid fa-star"></i> Bollywood Talent Pool (Tap Any Card to Edit / Change Photo / Delete)</span>
+          <span><i class="fa-solid fa-star"></i> Talent Pool</span>
           <button class="btn-gold" style="font-size:0.74rem; padding:5px 12px;" onclick="openLaunchTalentModal('actor')">
             <i class="fa-solid fa-user-plus"></i> Launch New Talent
           </button>
         </div>
         <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:10px;">
-          Newcomers start at ₹3 Lakhs (editable). Tap any actor, director, composer, or singer below to edit their name, fee, profit share, photo, or remove them from the pool.
+          Tap any actor, director, composer, or singer below to edit their name, fee, profit share, photo, or remove them from the pool.
         </p>
 
         <h4 style="font-size:0.85rem; color:var(--gold-bright); margin-top:8px; margin-bottom:4px;">Actors & Actresses</h4>
@@ -1288,7 +1316,7 @@
     <!-- 9. FINANCES & LOANS TAB -->
     <section id="tab-finances" class="tab-view">
       <div class="card">
-        <div class="card-title"><i class="fa-solid fa-building-columns"></i> Studio Treasury & Credit Facility (100% of Studio Valuation)</div>
+        <div class="card-title"><i class="fa-solid fa-building-columns"></i> Studio Treasury & Credit Facility</div>
         <div class="metrics-grid">
           <div class="metric-box"><div class="metric-lbl">Available Cash</div><div class="metric-num" id="fin-cash">₹20 Cr</div></div>
           <div class="metric-box"><div class="metric-lbl">Outstanding Debt</div><div class="metric-num" id="fin-debt">₹0</div></div>
@@ -1330,6 +1358,50 @@
 
   </main>
 
+  <!-- MODAL: WHAT'S NEW (VERSION 1.12(o) ON TOP + SIMPLE FEATURE GUIDE) -->
+  <div class="modal-overlay" id="modal-whats-new">
+    <div class="modal-window">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+        <div>
+          <span class="step-badge" style="margin-bottom:4px;">Version 1.12 (o)</span>
+          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.2rem;">What's New in Bollywood Cinema</h3>
+        </div>
+        <button class="btn-outline" style="padding:3px 8px;" onclick="closeWhatsNewModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+        Build your film empire from ₹20 Crores! Here is everything you can do in this release:
+      </p>
+
+      <ul class="whats-new-list">
+        <li class="whats-new-item">
+          <strong>1. Faster One UI Design & Smooth Touch</strong>
+          Updated typography to One UI Sans APP VF with crisp ExtraBold headings and instant touch response across phones, tablets, and desktops.
+        </li>
+        <li class="whats-new-item">
+          <strong>2. Talent Deal Negotiations & Custom Debutants</strong>
+          Negotiate with stars, directors, composers, and singers using Fixed Fees, Profit Share %, or both—or launch fresh newcomers starting at ₹3 Lakhs and edit/customize anyone in the Talent Pool.
+        </li>
+        <li class="whats-new-item">
+          <strong>3. Live Rights & Studio Auctions</strong>
+          Run 2-second live bidding wars between Music Labels, OTT platforms, and TV channels, or auction off your studio and franchises to rival banners.
+        </li>
+        <li class="whats-new-item">
+          <strong>4. Regional Marketing & Cinema Blast Hype</strong>
+          Promote across India, Gulf, North America, Europe, and Asia-Pacific. Release exclusively in theatres (+8% Hype) and boost hype past 100/100 for a massive opening!
+        </li>
+        <li class="whats-new-item">
+          <strong>5. Multi-Year Cinema Runs & 4K Re-Releases</strong>
+          Watch hits run from Silver Jubilee (25 weeks) up to 10-Year Legacy (480 weeks), take films down anytime, and re-release classics in 4K IMAX.
+        </li>
+      </ul>
+
+      <button class="btn-gold" style="width:100%; justify-content:center; padding:10px;" onclick="closeWhatsNewModal()">
+        <i class="fa-solid fa-clapperboard"></i> Start Producing
+      </button>
+    </div>
+  </div>
+
   <!-- MODAL: EDIT / DELETE TALENT & CHANGE PHOTO -->
   <div class="modal-overlay" id="modal-edit-talent">
     <div class="modal-window">
@@ -1365,7 +1437,7 @@
     </div>
   </div>
 
-  <!-- MODAL: TALENT CONTRACT NEGOTIATION STUDIO (STARTS AT 3 LAKHS) -->
+  <!-- MODAL: TALENT CONTRACT NEGOTIATION STUDIO -->
   <div class="modal-overlay" id="modal-negotiate-talent">
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1431,7 +1503,7 @@
     </div>
   </div>
 
-  <!-- MODAL: LAUNCH NEW TALENT (STARTS AT 3 LAKHS) -->
+  <!-- MODAL: LAUNCH NEW TALENT -->
   <div class="modal-overlay" id="modal-launch-talent">
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1476,7 +1548,7 @@
     </div>
   </div>
 
-  <!-- MODAL: ONBOARDING (FIXED ₹20 CR STARTING CAPITAL — NO CAPITAL SELECTION PROMPT) -->
+  <!-- MODAL: ONBOARDING -->
   <div class="modal-overlay" id="modal-onboarding">
     <div class="modal-window">
       <div style="text-align:center; margin-bottom:14px;">
@@ -1493,7 +1565,7 @@
 
       <div style="background:rgba(34, 197, 94, 0.12); border:1px solid var(--success); border-radius:8px; padding:10px; margin-bottom:16px; text-align:center;">
         <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase;" id="onboard-capital-label">Starting Studio Treasury</div>
-        <div style="font-size:1.15rem; font-weight:900; color:var(--success); margin-top:2px;" id="onboard-carryover-amount">₹20.00 Cr</div>
+        <div style="font-size:1.15rem; font-weight:800; color:var(--success); margin-top:2px;" id="onboard-carryover-amount">₹20.00 Cr</div>
       </div>
 
       <button class="btn-gold" style="width:100%; justify-content:center; padding:10px;" onclick="confirmStudioOnboarding()">
@@ -1653,7 +1725,7 @@
   <!-- END OF PART 1 — APPEND PART 2 IMMEDIATELY BELOW THIS LINE -->
 <script>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.12(n) — COMPLETE TYCOON ENGINE (PART 2 OF 3)
+       BOLLYWOOD CINEMA v1.12(o) — COMPLETE TYCOON ENGINE (PART 2 OF 3)
        ========================================================================= */
 
     let CARRIED_OVER_CAPITAL = null;
@@ -1684,17 +1756,33 @@
       "Latin America": { costMult: 1.15, reachMult: 0.45 }
     };
 
+    function openWhatsNewModal() {
+      const m = document.getElementById("modal-whats-new");
+      if (m) m.classList.add("active");
+    }
+
+    function closeWhatsNewModal() {
+      const m = document.getElementById("modal-whats-new");
+      if (m) m.classList.remove("active");
+      localStorage.setItem("bollywood_tycoon_v112o_whatsnew", "true");
+      if (!localStorage.getItem("bollywood_tycoon_v112o_init")) {
+        openOnboardingModal(null);
+      }
+    }
+
     function dismissSplash() {
       const splash = document.getElementById("splash-screen");
       if (splash && !splash.classList.contains("hidden")) {
         splash.classList.add("hidden");
-        if (!localStorage.getItem("bollywood_tycoon_v112n_init")) {
+        if (!localStorage.getItem("bollywood_tycoon_v112o_whatsnew")) {
+          openWhatsNewModal();
+        } else if (!localStorage.getItem("bollywood_tycoon_v112o_init")) {
           openOnboardingModal(null);
         }
       }
     }
 
-    setTimeout(dismissSplash, 1500);
+    setTimeout(dismissSplash, 1400);
     window.addEventListener("click", () => {
       const splash = document.getElementById("splash-screen");
       if (splash && !splash.classList.contains("hidden")) dismissSplash();
@@ -1823,7 +1911,6 @@
       { id: "colorstvb", name: "Colors Cineplex", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeqXrC15ArSmDq9-1zD2IyHgJHTULk5rsoYNOoi_LeK9grAEBq1Dtgmk0&s=10", baseAdvance: 65000000, mult: 1.0 }
     ];
 
-    /* 26 MARKETING CAMPAIGNS (BURJ KHALIFA LOCKED TO GULF; OTHERS ADAPT TO CHOSEN REGION) */
     const TARGETED_MARKETING = [
       { id: "m_news", name: "Newspaper Spread", fee: 28000000, hype: 2.5, reach: 18000000, cat: "Traditional" },
       { id: "m_mag", name: "Magazine Cover", fee: 14000000, hype: 1.5, reach: 6000000, cat: "Traditional" },
@@ -1952,7 +2039,6 @@
       51: { title: "Christmas All-Star Masala", studio: "Jio Studios", clash: -30 }
     };
 
-    /* DEFAULT CAPITAL FIXED AT ₹20 CRORES (200,000,000) */
     let GAME_STATE = {
       studioName: "Novus Film Productions",
       studioHead: "Studio Founder",
@@ -2043,7 +2129,7 @@
       } catch (err) {
         console.error("Init Error:", err);
       } finally {
-        setTimeout(dismissSplash, 1500);
+        setTimeout(dismissSplash, 1400);
       }
     });
 
@@ -2194,9 +2280,6 @@
       document.addEventListener("click", playHaptic);
     }
 
-    /* =========================================================================
-       LAUNCH, EDIT & DELETE TALENT (STARTS AT ₹3 LAKHS EDITABLE)
-       ========================================================================= */
     function openLaunchTalentModal(defaultRole) {
       LAUNCH_TALENT_ROLE = defaultRole || "actor";
       LAUNCH_TALENT_PHOTO_DATA = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
@@ -2329,7 +2412,7 @@
       closeLaunchTalentModal();
       renderAll();
       addTradeNews(`[${GAME_STATE.studioName}] Launched fresh debutant ${name} (${LAUNCH_TALENT_ROLE.toUpperCase()}) into Bollywood!`);
-      showToast(`Launched ${name} (${LAUNCH_TALENT_ROLE})! Saved to Talent Pool.`, "success");
+      showToast(`Launched ${name} (${LAUNCH_TALENT_ROLE})!`, "success");
       triggerConfetti();
     }
 
@@ -2531,7 +2614,6 @@
       document.getElementById("btn-theme-toggle").innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
     }
 
-    /* ONBOARDING: DEFAULT ₹20 CR STARTING CAPITAL (OR CARRYOVER VALUATION - DEBT) */
     function openOnboardingModal(carryoverAmount) {
       CARRIED_OVER_CAPITAL = carryoverAmount;
       const labelEl = document.getElementById("onboard-capital-label");
@@ -2555,7 +2637,7 @@
       GAME_STATE.cash = CARRIED_OVER_CAPITAL !== null ? CARRIED_OVER_CAPITAL : 200000000;
       CARRIED_OVER_CAPITAL = null;
 
-      localStorage.setItem("bollywood_tycoon_v112n_init", "true");
+      localStorage.setItem("bollywood_tycoon_v112o_init", "true");
       saveState();
       document.getElementById("modal-onboarding").classList.remove("active");
       document.getElementById("studio-name-display").value = chosenName;
@@ -2566,7 +2648,7 @@
       triggerConfetti();
     }
 /* =========================================================================
-       BOLLYWOOD CINEMA v1.12(n) — COMPLETE TYCOON ENGINE (PART 3 OF 3)
+       BOLLYWOOD CINEMA v1.12(o) — COMPLETE TYCOON ENGINE (PART 3 OF 3)
        ========================================================================= */
 
     function addTradeNews(msg) {
@@ -2869,7 +2951,7 @@
 
           if (btn) {
             btn.disabled = false;
-            btn.innerHTML = `<i class="fa-solid fa-gavel"></i> Run Live Auction (2s)`;
+            btn.innerHTML = `<i class="fa-solid fa-gavel"></i> Run Auction (2s)`;
           }
           showToast(`Auction Won! ${bestItem.name} bid ${formatINR(bestVal)}!`, "success");
         }
@@ -3032,8 +3114,8 @@
       closeSellCompanyModal();
       triggerConfetti();
 
-      localStorage.removeItem("bollywood_tycoon_v112n");
-      localStorage.removeItem("bollywood_tycoon_v112n_init");
+      localStorage.removeItem("bollywood_tycoon_v112o");
+      localStorage.removeItem("bollywood_tycoon_v112o_init");
 
       GAME_STATE = {
         studioName: "Novus Film Productions",
@@ -4415,6 +4497,7 @@
       return { label: "All-Time Blockbuster", css: "verdict-all-time-blockbuster", desc: "Exceptional success by historical standards" };
     }
 
+    /* NO WEEK CHANGE NOTIFICATIONS */
     function advanceWeek() {
       GAME_STATE.week++;
       if (GAME_STATE.debt > 0) {
@@ -4452,7 +4535,6 @@
 
       saveState();
       renderAll();
-      showToast(`Week ${GAME_STATE.week}!`, "info");
     }
 
     function triggerRandomStudioEvent() {
@@ -5193,6 +5275,7 @@
       renderAll();
     }
 
+    /* NO TEMPLATE LOADED NOTIFICATION */
     function autoLoadFranchisePackage(franId) {
       const f = GAME_STATE.franchises.find(x => x.id === franId);
       if (!f) return;
@@ -5276,7 +5359,6 @@
       renderBrandRights();
       renderMarketingPromos();
       updateCostHUD();
-      showToast(`Loaded template from ${f.name}!`, "info");
     }
 
     function rememberFranchisePreferences(recordRightsPartners) {
@@ -5619,7 +5701,7 @@
       toast.className = `toast-msg ${type}`;
       toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i> <span>${msg}</span>`;
       container.appendChild(toast);
-      setTimeout(() => { toast.remove(); }, 3200);
+      setTimeout(() => { toast.remove(); }, 3000);
     }
 
     function formatINR(val) {
@@ -5673,12 +5755,12 @@
     }
 
     function saveState() {
-      try { localStorage.setItem("bollywood_tycoon_v112n", JSON.stringify(GAME_STATE)); } catch (e) {}
+      try { localStorage.setItem("bollywood_tycoon_v112o", JSON.stringify(GAME_STATE)); } catch (e) {}
     }
 
     function loadSaveState() {
       try {
-        const raw = localStorage.getItem("bollywood_tycoon_v112n");
+        const raw = localStorage.getItem("bollywood_tycoon_v112o");
         if (raw) GAME_STATE = { ...GAME_STATE, ...JSON.parse(raw) };
       } catch (e) {}
     }
