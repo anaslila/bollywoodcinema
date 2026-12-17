@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Bollywood Cinema v1.13(a) — Studio Tycoon</title>
+  <title>Bollywood Cinema v1.13(c) — Studio Tycoon</title>
 
   <link rel="icon" type="image/jpeg" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <link rel="apple-touch-icon" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
@@ -15,7 +15,7 @@
 
   <style>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.13(a) — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
+       BOLLYWOOD CINEMA v1.13(c) — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
        ========================================================================= */
     :root {
       --bg-base: #0b0c10;
@@ -42,9 +42,10 @@
       --toast-border: rgba(212, 175, 114, 0.35);
       --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.28);
       --shadow-pill: 0 10px 30px rgba(0, 0, 0, 0.42);
-      /* Dark mode supporting: white border + slightly black fill (lighter than unselected #0f1117) */
-      --support-bg: #181b24;
+      /* Dark mode supporting: white border + slightly more light black fill */
+      --support-bg: #222634;
       --support-border: #ffffff;
+      --support-text: #f8fafc;
       --font-display: 'One UI Sans APP VF', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'One UI Sans APP VF', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -74,9 +75,10 @@
       --toast-border: rgba(15, 23, 42, 0.12);
       --shadow-card: 0 6px 22px rgba(15, 23, 42, 0.06);
       --shadow-pill: 0 10px 28px rgba(15, 23, 42, 0.10);
-      /* Light mode supporting: grey border + slightly grey fill */
-      --support-bg: #e3e6ee;
-      --support-border: #94a3b8;
+      /* Light mode supporting: grey border + slightly more dark grey fill */
+      --support-bg: #cfd5e2;
+      --support-border: #64748b;
+      --support-text: #0f172a;
     }
 
     * {
@@ -119,11 +121,11 @@
       cursor: pointer;
       user-select: none;
       touch-action: manipulation;
-      transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1), opacity 0.18s ease, background-color 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1), opacity 0.18s ease, background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, box-shadow 0.2s ease;
     }
 
     button:active:not(:disabled), .tile-card:active, .brand-card:active, .week-tile:active, .franchise-tile-card:active, .dock-btn:active {
-      opacity: 0.84;
+      opacity: 0.86;
       transform: scale(0.985) translateZ(0);
     }
 
@@ -488,6 +490,15 @@
       font-weight: 800 !important;
     }
 
+    /* Supporting pill inside Negotiation Modal */
+    .curved-choice-btn.supp-pill.active {
+      background: var(--support-bg) !important;
+      color: var(--support-text) !important;
+      border: 1.5px solid var(--support-border) !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+    }
+
     .verdict-pill { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
     .verdict-disaster, .verdict-flop { background: rgba(239, 68, 68, 0.16); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.35); }
     .verdict-below-average, .verdict-average { background: rgba(245, 158, 11, 0.16); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.35); }
@@ -618,7 +629,7 @@
       align-self: start;
     }
     .tile-card.talent-fixed {
-      height: 146px;
+      height: 150px;
       justify-content: space-between;
     }
     .tile-card:hover { border-color: var(--border-color); }
@@ -630,26 +641,57 @@
       border-color: var(--support-border);
       background: var(--support-bg);
     }
-    .tile-img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; margin-bottom: 4px; border: 1.5px solid var(--border-color); background: #202028; flex-shrink: 0; }
+    .tile-img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; margin-bottom: 3px; border: 1.5px solid var(--border-color); background: #202028; flex-shrink: 0; }
     .tile-icon-box { width: 40px; height: 40px; border-radius: 50%; background: rgba(212, 175, 114, 0.12); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; color: var(--gold-bright); font-size: 1rem; margin-bottom: 4px; }
-    .tile-name { font-size: 0.74rem; font-weight: 700; color: var(--text-main); line-height: 1.15; margin-bottom: 1px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .tile-meta { font-size: 0.61rem; color: var(--text-muted); line-height: 1.15; }
+    .tile-name { font-size: 0.73rem; font-weight: 700; color: var(--text-main); line-height: 1.15; margin-bottom: 1px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tile-meta { font-size: 0.6rem; color: var(--text-muted); line-height: 1.15; }
     .tile-fee { font-size: 0.66rem; font-weight: 800; color: var(--gold-bright); }
     .tile-pct { font-size: 0.58rem; font-weight: 700; color: var(--warning); }
 
+    /* Lead / Supporting Front Toggle Switch */
+    .front-role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      width: 100%;
+      background: var(--bg-surface);
+      padding: 2px;
+      border-radius: 7px;
+      border: 1px solid var(--border-color-subtle);
+      margin-bottom: 3px;
+    }
+    .front-role-opt {
+      padding: 2px 0;
+      font-size: 0.58rem;
+      font-weight: 800;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .front-role-opt.active-lead {
+      background: var(--gold-gradient);
+      color: #101114;
+    }
+    .front-role-opt.active-supp {
+      background: var(--support-bg);
+      color: var(--support-text);
+      border: 1px solid var(--support-border);
+    }
+
     .tile-bottom-slot {
       width: 100%;
-      min-height: 30px;
+      min-height: 44px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
     }
 
     .negotiate-mini-btn {
       width: 100%;
-      padding: 5px 4px;
-      font-size: 0.64rem;
+      padding: 4px 4px;
+      font-size: 0.62rem;
       font-weight: 800;
       border-radius: 7px;
       border: 1px solid var(--border-color);
@@ -659,6 +701,11 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
+    }
+    .negotiate-mini-btn.supp-styled {
+      background: var(--support-bg);
+      color: var(--support-text);
+      border-color: var(--support-border);
     }
 
     .franchise-name-inline-input {
@@ -673,9 +720,10 @@
       width: 100%;
       outline: none;
     }
-    .franchise-name-inline-input:focus {
+    .franchise-name-inline-input.editable-active {
       border-color: var(--gold-primary);
       background: var(--bg-surface);
+      cursor: text;
     }
 
     .region-cycle-pill {
@@ -700,6 +748,42 @@
     .franchise-tile-card { background: var(--bg-card-inner); border: 1.5px solid var(--border-color-subtle); border-radius: 10px; padding: 9px; text-align: left; }
     .franchise-tile-card.selected { border-color: var(--gold-bright); background: rgba(212, 175, 114, 0.14); }
     .fran-tile-meta { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Compact 3-per-row (max 2 lines = up to 6 items) Studio Franchises Grid */
+    .my-franchises-compact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: start;
+    }
+    .my-fran-mini-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      min-width: 0;
+    }
+    .my-fran-mini-name {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .my-fran-mini-stat {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .brand-tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; margin-top: 8px; align-items: start; }
     .brand-card { background: var(--bg-card-inner); border: 1.5px solid var(--border-color-subtle); border-radius: 12px; padding: 9px 6px; text-align: center; position: relative; align-self: start; }
@@ -869,7 +953,6 @@
     }
     .modal-overlay.active { display: flex; }
 
-    /* Random Event Positioned Slightly Above Advance Button on Mobile */
     #modal-random-event.active {
       align-items: flex-end;
       padding-bottom: calc(78px + env(safe-area-inset-bottom));
@@ -1155,7 +1238,7 @@
 
           <div id="franchise-picker-container" style="display:none; margin-bottom:14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <label style="font-size:0.74rem; font-weight:700;">Tap a Franchise to Select (Tap Title to Edit — No Spaces):</label>
+              <label style="font-size:0.74rem; font-weight:700;">1st tap selects franchise • Tap title again when selected to edit:</label>
               <button class="btn-outline" style="font-size:0.7rem; padding:3px 8px;" onclick="openCreateFranchiseModal()">
                 <i class="fa-solid fa-plus"></i> New Franchise
               </button>
@@ -1263,7 +1346,7 @@
             <div>
               <span class="step-badge">Step 2 of 8</span>
               <h3 class="step-heading">Star Casting</h3>
-              <p class="step-subtext">Tap to select (auto-Lead). Tap Negotiate to switch Lead/Supporting & deal terms.</p>
+              <p class="step-subtext">Selecting an actor sets Lead automatically. Toggle Lead/Supporting right on the card & tap Negotiate.</p>
             </div>
             <button class="btn-gold" style="font-size:0.74rem; padding:6px 12px;" onclick="openLaunchTalentModal('actor')">
               <i class="fa-solid fa-user-plus"></i> Launch New Actor
@@ -1536,12 +1619,17 @@
     <section id="tab-franchises" class="tab-view">
       <div class="card">
         <div class="card-title">
-          <span><i class="fa-solid fa-sitemap"></i> Studio Universes (Selling Removes Movies & 4K Rights)</span>
-          <button class="btn-gold" style="font-size:0.72rem; padding:4px 10px;" onclick="openCreateFranchiseModal()"><i class="fa-solid fa-plus"></i> New Franchise</button>
+          <span><i class="fa-solid fa-sitemap"></i> Your Studio Franchises</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="btn-outline" id="btn-toggle-all-franchises" style="display:none; font-size:0.7rem; padding:3px 8px;" onclick="toggleShowAllStudioFranchises()">
+              View All
+            </button>
+            <button class="btn-gold" style="font-size:0.72rem; padding:4px 10px;" onclick="openCreateFranchiseModal()"><i class="fa-solid fa-plus"></i> New Franchise</button>
+          </div>
         </div>
-        <div id="studio-franchises-list" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:10px; margin-bottom:16px;"></div>
+        <div id="studio-franchises-list" class="my-franchises-compact-grid"></div>
 
-        <div class="card-title" style="margin-top:14px;"><i class="fa-solid fa-ranking-star"></i> Pan-India Top 100 Franchise Leaderboard</div>
+        <div class="card-title" style="margin-top:16px;"><i class="fa-solid fa-ranking-star"></i> Pan-India Top 100 Franchise Leaderboard</div>
         <div style="overflow-x:auto;">
           <table style="width:100%; border-collapse:collapse; font-size:0.78rem; text-align:left;">
             <thead>
@@ -1655,27 +1743,23 @@
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
         <div>
-          <span class="step-badge" style="margin-bottom:4px;">Version 1.13 (a)</span>
-          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.13(a)</h3>
+          <span class="step-badge" style="margin-bottom:4px;">Version 1.13 (c)</span>
+          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.13(c)</h3>
         </div>
         <button class="btn-outline" style="padding:3px 8px;" onclick="closeWhatsNewModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <ul class="whats-new-list">
         <li class="whats-new-item">
-          <strong>1. One-Time Upward Live Auctions</strong>
-          Rights auctions climb upward over 2 seconds and can only be triggered once per rights button.
+          <strong>1. Front Lead & Supporting Morph Toggle</strong>
+          Selecting an actor auto-assigns Lead and shows Lead / Supporting right on the card with smooth morphing colors.
         </li>
         <li class="whats-new-item">
-          <strong>2. Fixed-Height Talent Cards & Lead/Supporting Styling</strong>
-          Lead stars highlight in gold; Supporting stars highlight in white border + subtle dark fill in dark mode (grey border + light grey fill in light mode) with a clean Negotiate button.
+          <strong>2. Selected-Only Franchise Name Editing (Spaces Supported)</strong>
+          Tap once to select a franchise tile, tap its title again when selected to edit with spaces intact.
         </li>
         <li class="whats-new-item">
-          <strong>3. Reschedule Releases & Safe Event Placement</strong>
-          Adjust any upcoming movie's release week anytime, and random events sit cleanly above the Advance button so accidental taps never trigger the wrong choice.
-        </li>
-        <li class="whats-new-item">
-          <strong>4. Strict Franchise Sales & 120Hz Smooth UI</strong>
-          Selling a franchise transfers its films, stats & 4K re-release rights. Includes 16 genres, loan words, max-2 bottom-latest notifications, and Studios in the mobile dock.
+          <strong>3. Clean Post-Auction View & Compact Franchise Grid</strong>
+          Auction bid history hides automatically once completed; studio franchises sit in a compact 3-per-row grid (max 2 rows) with View All toggle above 6.
         </li>
       </ul>
       <button class="btn-gold" style="width:100%; justify-content:center; padding:10px;" onclick="closeWhatsNewModal()">
@@ -1741,10 +1825,6 @@
         <img id="neg-talent-photo" src="" style="width:52px; height:52px; border-radius:50%; object-fit:cover; border:1.5px solid var(--gold-bright);">
         <div style="flex:1; font-size:0.76rem;">
           <div style="font-weight:800; font-size:0.94rem; color:var(--gold-bright);" id="neg-talent-name">Star Name</div>
-          <div id="neg-actor-role-pills" class="pills-flex-wrap" style="margin:5px 0; display:none;">
-            <button class="curved-choice-btn active" style="min-height:26px; padding:3px 10px; font-size:0.68rem;" data-role="Lead" onclick="setNegotiationActorRole('Lead', this)">Lead Role</button>
-            <button class="curved-choice-btn" style="min-height:26px; padding:3px 10px; font-size:0.68rem;" data-role="Supporting" onclick="setNegotiationActorRole('Supporting', this)">Supporting</button>
-          </div>
           <div style="color:var(--text-muted);" id="neg-talent-meta">Popularity: 95 | Craft: 95</div>
           <div style="margin-top:2px; color:var(--success); font-weight:700;" id="neg-talent-track">Studio Track Record: New Collaboration</div>
           <div style="margin-top:2px;">Market Demand: <strong style="color:var(--text-main);" id="neg-market-demand">₹50 Cr + 15% Profit</strong></div>
@@ -1772,7 +1852,7 @@
       </div>
       <div style="display:flex; justify-content:space-between; gap:8px; margin-top:6px;">
         <button class="btn-outline" onclick="pitchTalentCounterOffer()"><i class="fa-solid fa-comments-dollar"></i> Pitch Counter-Offer</button>
-        <button class="btn-gold" onclick="acceptTalentTerms()"><i class="fa-solid fa-check"></i> Sign Deal</button>
+        <button class="btn-gold" id="btn-neg-sign-deal" onclick="acceptTalentTerms()"><i class="fa-solid fa-check"></i> Sign Deal</button>
       </div>
     </div>
   </div>
@@ -1977,7 +2057,7 @@
 
   <script>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.13(a) — STABLE TYCOON ENGINE
+       BOLLYWOOD CINEMA v1.13(c) — STABLE TYCOON ENGINE
        ========================================================================= */
 
     let CARRIED_OVER_CAPITAL = null;
@@ -2002,6 +2082,7 @@
       satellite: false
     };
 
+    let SHOW_ALL_STUDIO_FRANCHISES = false;
     let ACTIVE_ADJUST_PROD_ID = null;
     let SELECTED_ADJUST_OFFSET = 3;
 
@@ -2026,8 +2107,8 @@
     function closeWhatsNewModal() {
       const m = document.getElementById("modal-whats-new");
       if (m) m.classList.remove("active");
-      localStorage.setItem("bollywood_tycoon_v113a_whatsnew", "true");
-      if (!localStorage.getItem("bollywood_tycoon_v113a_init")) {
+      localStorage.setItem("bollywood_tycoon_v113c_whatsnew", "true");
+      if (!localStorage.getItem("bollywood_tycoon_v113c_init")) {
         openOnboardingModal(null);
       }
     }
@@ -2037,9 +2118,9 @@
       if (splash && !splash.classList.contains("hidden")) {
         splash.classList.add("hidden");
         splash.style.display = "none";
-        if (!localStorage.getItem("bollywood_tycoon_v113a_whatsnew")) {
+        if (!localStorage.getItem("bollywood_tycoon_v113c_whatsnew")) {
           openWhatsNewModal();
-        } else if (!localStorage.getItem("bollywood_tycoon_v113a_init")) {
+        } else if (!localStorage.getItem("bollywood_tycoon_v113c_init")) {
           openOnboardingModal(null);
         }
       }
@@ -2349,6 +2430,7 @@
       AUCTION_OVERRIDES = { music: {}, ott: {}, satellite: {} };
       AUCTION_DONE = { music: false, ott: false, satellite: false };
       updateAuctionButtonStates();
+      clearAuctionTickers();
 
       const titleInput = document.getElementById("movie-title");
       if (titleInput) titleInput.value = "";
@@ -2371,6 +2453,13 @@
       const ottSec = document.getElementById("ott-rights-section");
       if (ottSec) ottSec.style.display = "block";
       if (!silent) { goToStep(1); renderAll(); }
+    }
+
+    function clearAuctionTickers() {
+      ["ticker-music", "ticker-ott", "ticker-satellite"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.innerHTML = ""; el.classList.remove("active"); }
+      });
     }
 
     function updateAuctionButtonStates() {
@@ -2595,7 +2684,7 @@
       GAME_STATE.studioName = chosenName; GAME_STATE.studioHead = chosenHead;
       GAME_STATE.cash = CARRIED_OVER_CAPITAL !== null ? CARRIED_OVER_CAPITAL : 200000000;
       CARRIED_OVER_CAPITAL = null;
-      localStorage.setItem("bollywood_tycoon_v113a_init", "true");
+      localStorage.setItem("bollywood_tycoon_v113c_init", "true");
       saveState(); document.getElementById("modal-onboarding").classList.remove("active");
       document.getElementById("studio-name-display").value = chosenName;
       updateHeaderStats(); renderStudiosIntel(); showToast(`Founded ${chosenName}!`, "success"); triggerConfetti();
@@ -2897,6 +2986,8 @@
           });
           setterFn(bestItem.id);
           rememberFranchisePreferences(); renderBrandRights(); updateCostHUD();
+          // Hide bid history space once auction finishes
+          if (ticker) { ticker.innerHTML = ""; ticker.classList.remove("active"); }
           showToast(`Won: ${bestItem.name} (${formatINR(bestVal)})`, "success");
         }
       }, 500);
@@ -2924,6 +3015,7 @@
         if (ticks >= 4) {
           clearInterval(interval);
           if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-gavel"></i> Trigger Rival Studio Auction (2s)`; }
+          if (ticker) { ticker.innerHTML = ""; ticker.classList.remove("active"); }
           statusEl.innerHTML = `<span style="color:var(--success);"><i class="fa-solid fa-trophy"></i> Final Bid: ${ACTIVE_BUYOUT_BUYER} at ${formatINR(ACTIVE_BUYOUT_OFFER)}</span>`;
         }
       }, 500);
@@ -2953,6 +3045,7 @@
         if (ticks >= 4) {
           clearInterval(interval);
           if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-gavel"></i> Run Live Franchise Auction (2s)`; }
+          if (ticker) { ticker.innerHTML = ""; ticker.classList.remove("active"); }
           statusEl.innerHTML = `<span style="color:var(--success);"><i class="fa-solid fa-trophy"></i> Final Bid: ${ACTIVE_FRAN_BUYER} at ${formatINR(ACTIVE_FRAN_OFFER)}</span>`;
         }
       }, 500);
@@ -3011,7 +3104,7 @@
       closeSellCompanyModal(); triggerConfetti();
 
       localStorage.removeItem("bollywood_tycoon_v113a");
-      localStorage.removeItem("bollywood_tycoon_v113a_init");
+      localStorage.removeItem("bollywood_tycoon_v113c_init");
 
       GAME_STATE = {
         studioName: "Novus Film Productions", studioHead: oldHead, cash: netProceedsInHand, week: 1, reputation: 75, debt: 0,
@@ -3192,40 +3285,34 @@
     function openNegotiateTalentModal(category, id, event) {
       if (event) event.stopPropagation();
       let talentObj = null, marketFee = 0, marketPct = 0, agreedFee = 0, agreedPct = 0, metaStr = "";
-      const rolePills = document.getElementById("neg-actor-role-pills");
+      let isSupportingActor = false;
 
       if (category === "actor") {
         talentObj = ALL_ACTORS.find(a => a.id === id);
         const cEntry = CURRENT_DRAFT.cast.find(c => c.id === id);
         if (!talentObj || !cEntry) return;
+        isSupportingActor = cEntry.role === "Supporting";
         marketFee = getDynamicActorFee(talentObj, cEntry.role);
         marketPct = getDynamicActorPct(talentObj, cEntry.role);
         agreedFee = cEntry.dealFee !== undefined ? cEntry.dealFee : marketFee;
         agreedPct = cEntry.dealPct !== undefined ? cEntry.dealPct : marketPct;
-        metaStr = `Pop ${talentObj.popularity} • Craft ${talentObj.skill}`;
-        if (rolePills) {
-          rolePills.style.display = "flex";
-          rolePills.querySelectorAll(".curved-choice-btn").forEach(b => b.classList.toggle("active", b.dataset.role === cEntry.role));
-        }
-      } else {
-        if (rolePills) rolePills.style.display = "none";
-        if (category === "director") {
-          talentObj = REAL_DIRECTORS.find(d => d.id === id); if (!talentObj || !CURRENT_DRAFT.directorDeal) return;
-          marketFee = getDynamicDirectorFee(talentObj); marketPct = talentObj.defaultPct || 0;
-          agreedFee = CURRENT_DRAFT.directorDeal.dealFee; agreedPct = CURRENT_DRAFT.directorDeal.dealPct;
-          metaStr = `Skill ${talentObj.skill}`;
-        } else if (category === "composer") {
-          talentObj = REAL_COMPOSERS.find(c => c.id === id); if (!talentObj || !CURRENT_DRAFT.composerDeal) return;
-          marketFee = getDynamicComposerFee(talentObj); marketPct = talentObj.defaultPct || 0;
-          agreedFee = CURRENT_DRAFT.composerDeal.dealFee; agreedPct = CURRENT_DRAFT.composerDeal.dealPct;
-          metaStr = `Melody ${talentObj.skill}`;
-        } else if (category === "singer") {
-          talentObj = REAL_SINGERS.find(s => s.id === id); const sEntry = CURRENT_DRAFT.singerDeals.find(s => s.id === id);
-          if (!talentObj || !sEntry) return;
-          marketFee = getDynamicSingerFee(talentObj); marketPct = talentObj.defaultPct || 0;
-          agreedFee = sEntry.dealFee; agreedPct = sEntry.dealPct;
-          metaStr = `Vocals ${talentObj.skill} / Track`;
-        }
+        metaStr = `${cEntry.role} • Pop ${talentObj.popularity} • Craft ${talentObj.skill}`;
+      } else if (category === "director") {
+        talentObj = REAL_DIRECTORS.find(d => d.id === id); if (!talentObj || !CURRENT_DRAFT.directorDeal) return;
+        marketFee = getDynamicDirectorFee(talentObj); marketPct = talentObj.defaultPct || 0;
+        agreedFee = CURRENT_DRAFT.directorDeal.dealFee; agreedPct = CURRENT_DRAFT.directorDeal.dealPct;
+        metaStr = `Skill ${talentObj.skill}`;
+      } else if (category === "composer") {
+        talentObj = REAL_COMPOSERS.find(c => c.id === id); if (!talentObj || !CURRENT_DRAFT.composerDeal) return;
+        marketFee = getDynamicComposerFee(talentObj); marketPct = talentObj.defaultPct || 0;
+        agreedFee = CURRENT_DRAFT.composerDeal.dealFee; agreedPct = CURRENT_DRAFT.composerDeal.dealPct;
+        metaStr = `Melody ${talentObj.skill}`;
+      } else if (category === "singer") {
+        talentObj = REAL_SINGERS.find(s => s.id === id); const sEntry = CURRENT_DRAFT.singerDeals.find(s => s.id === id);
+        if (!talentObj || !sEntry) return;
+        marketFee = getDynamicSingerFee(talentObj); marketPct = talentObj.defaultPct || 0;
+        agreedFee = sEntry.dealFee; agreedPct = sEntry.dealPct;
+        metaStr = `Vocals ${talentObj.skill} / Track`;
       }
 
       NEG_CONTEXT = { category, id, marketFee, marketPct, agreedFee, agreedPct, dealMode: (agreedFee > 0 && agreedPct > 0) ? "both" : (agreedFee === 0 && agreedPct > 0 ? "pct" : "fixed"), attempts: 0 };
@@ -3237,37 +3324,41 @@
       document.getElementById("neg-offer-fee-lakhs").value = "3";
       document.getElementById("neg-offer-pct").value = agreedPct;
       updateNegotiationOfferPreview(); updateNegotiationTermsDisplay();
-      document.querySelectorAll("#neg-deal-mode-pills .curved-choice-btn").forEach(b => b.classList.toggle("active", b.dataset.dmode === NEG_CONTEXT.dealMode));
+
+      const signBtn = document.getElementById("btn-neg-sign-deal");
+      if (signBtn) {
+        if (isSupportingActor) {
+          signBtn.style.background = "var(--support-bg)";
+          signBtn.style.color = "var(--support-text)";
+          signBtn.style.border = "1.5px solid var(--support-border)";
+        } else {
+          signBtn.style.background = "var(--gold-gradient)";
+          signBtn.style.color = "#101114";
+          signBtn.style.border = "none";
+        }
+      }
+
+      document.querySelectorAll("#neg-deal-mode-pills .curved-choice-btn").forEach(b => {
+        b.classList.remove("active", "supp-pill");
+        if (b.dataset.dmode === NEG_CONTEXT.dealMode) {
+          b.classList.add("active");
+          if (isSupportingActor) b.classList.add("supp-pill");
+        }
+      });
       applyNegotiationModeInputs();
       document.getElementById("neg-status-msg").innerText = "Offer starts at ₹3 Lakhs (editable). Pitch your deal!";
       document.getElementById("modal-negotiate-talent").classList.add("active");
     }
 
-    function setNegotiationActorRole(newRole, el) {
-      if (NEG_CONTEXT.category !== "actor") return;
-      const cEntry = CURRENT_DRAFT.cast.find(c => c.id === NEG_CONTEXT.id);
-      const actor = ALL_ACTORS.find(a => a.id === NEG_CONTEXT.id);
-      if (!cEntry || !actor) return;
-      cEntry.role = newRole;
-      const mFee = getDynamicActorFee(actor, newRole);
-      const mPct = getDynamicActorPct(actor, newRole);
-      NEG_CONTEXT.marketFee = mFee; NEG_CONTEXT.marketPct = mPct;
-      NEG_CONTEXT.agreedFee = mFee; NEG_CONTEXT.agreedPct = mPct;
-      cEntry.dealFee = mFee; cEntry.dealPct = mPct;
-
-      document.querySelectorAll("#neg-actor-role-pills .curved-choice-btn").forEach(b => b.classList.remove("active"));
-      if (el) el.classList.add("active");
-      document.getElementById("neg-market-demand").innerText = `${formatINR(mFee)} + ${mPct}% Share`;
-      document.getElementById("neg-offer-pct").value = mPct;
-      updateNegotiationTermsDisplay();
-      rememberFranchisePreferences(); renderActorTiles(); updateCostHUD();
-    }
-
     function closeNegotiateModal() { document.getElementById("modal-negotiate-talent").classList.remove("active"); }
     function setNegotiationDealMode(mode, el) {
       NEG_CONTEXT.dealMode = mode;
-      document.querySelectorAll("#neg-deal-mode-pills .curved-choice-btn").forEach(b => b.classList.remove("active"));
-      if (el) el.classList.add("active");
+      const isSupp = NEG_CONTEXT.category === "actor" && CURRENT_DRAFT.cast.find(c => c.id === NEG_CONTEXT.id)?.role === "Supporting";
+      document.querySelectorAll("#neg-deal-mode-pills .curved-choice-btn").forEach(b => b.classList.remove("active", "supp-pill"));
+      if (el) {
+        el.classList.add("active");
+        if (isSupp) el.classList.add("supp-pill");
+      }
       applyNegotiationModeInputs();
     }
 
@@ -3358,7 +3449,8 @@
           const selectedObj = CURRENT_DRAFT.cast.find(c => c.id === actor.id);
           const isSelected = !!selectedObj;
           const role = selectedObj ? selectedObj.role : 'Lead';
-          const selClass = !isSelected ? '' : (role === 'Supporting' ? 'selected-supp' : 'selected-lead');
+          const isSupp = isSelected && role === 'Supporting';
+          const selClass = !isSelected ? '' : (isSupp ? 'selected-supp' : 'selected-lead');
           const displayFee = isSelected ? selectedObj.dealFee : getDynamicActorFee(actor, 'Lead');
           const displayPct = isSelected ? selectedObj.dealPct : getDynamicActorPct(actor, 'Lead');
 
@@ -3367,10 +3459,16 @@
               ${actor.isCustom ? `<span class="debut-badge">NEW</span>` : ''}
               <img src="${actor.photo}" alt="${actor.name}" class="tile-img">
               <div class="tile-name">${actor.name}</div>
-              <div class="tile-meta">Pop ${actor.popularity} • Craft ${actor.skill}</div>
+              ${isSelected ? '' : `<div class="tile-meta">Pop ${actor.popularity} • Craft ${actor.skill}</div>`}
               <div class="tile-bottom-slot">
                 ${isSelected
-                  ? `<button type="button" class="negotiate-mini-btn" onclick="openNegotiateTalentModal('actor', '${actor.id}', event)"><i class="fa-solid fa-handshake"></i> Negotiate</button>`
+                  ? `
+                    <div class="front-role-switch" onclick="event.stopPropagation()">
+                      <button type="button" class="front-role-opt ${!isSupp ? 'active-lead' : ''}" onclick="setFrontActorRole('${actor.id}', 'Lead', event)">Lead</button>
+                      <button type="button" class="front-role-opt ${isSupp ? 'active-supp' : ''}" onclick="setFrontActorRole('${actor.id}', 'Supporting', event)">Supp</button>
+                    </div>
+                    <button type="button" class="negotiate-mini-btn ${isSupp ? 'supp-styled' : ''}" onclick="openNegotiateTalentModal('actor', '${actor.id}', event)"><i class="fa-solid fa-handshake"></i> Negotiate</button>
+                  `
                   : `<div class="tile-fee">${formatINR(displayFee)}</div><div class="tile-pct">${displayPct > 0 ? `+ ${displayPct}% Share` : '0% Share'}</div>`
                 }
               </div>
@@ -3402,6 +3500,17 @@
         CURRENT_DRAFT.cast.push({ id: actorId, role: "Lead", dealFee: getDynamicActorFee(actor, "Lead"), dealPct: getDynamicActorPct(actor, "Lead") });
       }
       renderActorTiles(); renderLocationsTiles(); rememberFranchisePreferences(); renderBrandRights(); renderMarketingPromos(); updateCostHUD();
+    }
+
+    function setFrontActorRole(actorId, newRole, event) {
+      if (event) event.stopPropagation();
+      const cEntry = CURRENT_DRAFT.cast.find(c => c.id === actorId);
+      const actor = ALL_ACTORS.find(a => a.id === actorId);
+      if (!cEntry || !actor) return;
+      cEntry.role = newRole;
+      cEntry.dealFee = getDynamicActorFee(actor, newRole);
+      cEntry.dealPct = getDynamicActorPct(actor, newRole);
+      renderActorTiles(); rememberFranchisePreferences(); renderBrandRights(); renderMarketingPromos(); updateCostHUD();
     }
 
     function renderDirectorTiles() {
@@ -4393,17 +4502,16 @@
       renderAll();
     }
 
+    /* EDIT FRANCHISE NAME: ONLY WHEN SELECTED; SPACES ALLOWED */
     function handleInlineFranchiseEdit(franId, inputEl) {
-      const noSpaceVal = inputEl.value.replace(/\s+/g, "");
-      if (inputEl.value !== noSpaceVal) inputEl.value = noSpaceVal;
+      if (CURRENT_DRAFT.franchiseId !== franId) return;
+      const cleanName = inputEl.value;
       const fran = GAME_STATE.franchises.find(f => f.id === franId);
       if (fran) {
-        fran.name = noSpaceVal || "Universe";
-        if (CURRENT_DRAFT.franchiseId === franId) {
-          CURRENT_DRAFT.title = fran.name;
-          const tInp = document.getElementById("movie-title");
-          if (tInp) tInp.value = fran.name;
-        }
+        fran.name = cleanName || "Universe";
+        CURRENT_DRAFT.title = fran.name;
+        const tInp = document.getElementById("movie-title");
+        if (tInp) tInp.value = fran.name;
         saveState();
         renderFranchiseView();
       }
@@ -4413,27 +4521,61 @@
       const container = document.getElementById("pipeline-franchise-tiles");
       if (!container) return;
       container.innerHTML = GAME_STATE.franchises.length === 0 ? `<div style="font-size:0.74rem; color:var(--text-muted);">No universes created yet.</div>`
-        : GAME_STATE.franchises.map(f => `
-          <div class="franchise-tile-card ${CURRENT_DRAFT.franchiseId === f.id ? 'selected' : ''}" onclick="selectPipelineFranchise('${f.id}')">
-            <input type="text" class="franchise-name-inline-input" value="${f.name}" onclick="event.stopPropagation()" onkeydown="if(event.key===' '){event.preventDefault();}" oninput="handleInlineFranchiseEdit('${f.id}', this)" title="Tap to edit (no spaces)">
-            <div class="fran-tile-meta">${f.rating} Fame • ${f.films} Films</div>
-          </div>
-        `).join('');
+        : GAME_STATE.franchises.map(f => {
+          const isSel = CURRENT_DRAFT.franchiseId === f.id;
+          return `
+            <div class="franchise-tile-card ${isSel ? 'selected' : ''}" onclick="selectPipelineFranchise('${f.id}')">
+              <input type="text" class="franchise-name-inline-input ${isSel ? 'editable-active' : ''}" value="${f.name}" ${isSel ? '' : 'readonly'} onclick="if(this.dataset.sel==='1'){event.stopPropagation();}" oninput="handleInlineFranchiseEdit('${f.id}', this)" title="${isSel ? 'Tap to edit name (spaces allowed)' : 'Tap card once to select first'}">
+              <div class="fran-tile-meta">${f.rating} Fame • ${f.films} Films</div>
+            </div>
+          `;
+        }).join('');
+
+      container.querySelectorAll(".franchise-name-inline-input").forEach(inp => {
+        inp.dataset.sel = inp.classList.contains("editable-active") ? "1" : "0";
+      });
     }
 
-    function selectPipelineFranchise(franId) { CURRENT_DRAFT.franchiseId = franId; renderPipelineFranchiseTiles(); autoLoadFranchisePackage(franId); }
+    function selectPipelineFranchise(franId) {
+      CURRENT_DRAFT.franchiseId = franId;
+      renderPipelineFranchiseTiles();
+      autoLoadFranchisePackage(franId);
+    }
 
+    function toggleShowAllStudioFranchises() {
+      SHOW_ALL_STUDIO_FRANCHISES = !SHOW_ALL_STUDIO_FRANCHISES;
+      renderFranchiseView();
+    }
+
+    /* COMPACT 3-PER-ROW (MAX 2 LINES = UP TO 6) STUDIO FRANCHISES WITH VIEW ALL ABOVE 6 */
     function renderFranchiseView() {
       const studioList = document.getElementById("studio-franchises-list");
+      const viewAllBtn = document.getElementById("btn-toggle-all-franchises");
+
       if (studioList) {
-        studioList.innerHTML = GAME_STATE.franchises.length === 0 ? `<p style="color:var(--text-muted); font-size:0.78rem;">No studio franchises yet.</p>`
-          : GAME_STATE.franchises.map(f => `
-            <div class="card" style="margin:0; border-color:var(--border-color); display:flex; flex-direction:column; justify-content:space-between;">
-              <div><div style="font-family:var(--font-display); color:var(--gold-bright);">${f.name}</div><p style="font-size:0.7rem; color:var(--text-muted); margin:4px 0;">${f.desc}</p><div style="font-size:0.74rem; margin-bottom:8px;">Films: <strong>${f.films}</strong> | Gross: <strong style="color:var(--success);">${formatINR(f.gross || 0)}</strong></div></div>
-              <button class="btn-danger" style="width:100%; justify-content:center; font-size:0.72rem;" onclick="openSellFranchiseModal('${f.id}')">Sell Franchise IP</button>
+        if (GAME_STATE.franchises.length === 0) {
+          if (viewAllBtn) viewAllBtn.style.display = "none";
+          studioList.innerHTML = `<p style="color:var(--text-muted); font-size:0.78rem; grid-column:1/-1;">No studio franchises yet.</p>`;
+        } else {
+          const hasOverflow = GAME_STATE.franchises.length > 6;
+          if (viewAllBtn) {
+            viewAllBtn.style.display = hasOverflow ? "inline-flex" : "none";
+            viewAllBtn.innerText = SHOW_ALL_STUDIO_FRANCHISES ? "Collapse" : `View All (${GAME_STATE.franchises.length})`;
+          }
+          const visibleList = (!hasOverflow || SHOW_ALL_STUDIO_FRANCHISES) ? GAME_STATE.franchises : GAME_STATE.franchises.slice(0, 6);
+
+          studioList.innerHTML = visibleList.map(f => `
+            <div class="my-fran-mini-card">
+              <div>
+                <div class="my-fran-mini-name" title="${f.name}">${f.name}</div>
+                <div class="my-fran-mini-stat">${f.films} Films • <strong style="color:var(--success);">${formatINR(f.gross || 0)}</strong></div>
+              </div>
+              <button class="btn-danger" style="width:100%; justify-content:center; font-size:0.64rem; padding:4px 6px;" onclick="openSellFranchiseModal('${f.id}')">Sell IP</button>
             </div>
           `).join('');
+        }
       }
+
       const tbody = document.getElementById("pan-india-franchise-tbody");
       if (tbody) {
         const combined = [...BENCHMARK_FRANCHISES, ...GAME_STATE.franchises.map(f => ({ name: f.name, studio: GAME_STATE.studioName, films: f.films, gross: f.gross || 0, rating: f.rating }))].sort((a, b) => b.gross - a.gross);
