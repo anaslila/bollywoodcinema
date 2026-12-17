@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Bollywood Cinema v1.13(e) — Studio Tycoon</title>
+  <title>Bollywood Cinema v1.13(g) — Studio Tycoon</title>
 
   <link rel="icon" type="image/jpeg" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <link rel="apple-touch-icon" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0b0c10">
+  <meta name="theme-color" content="#f6f7fb">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
   <style>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.13(e) — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
+       BOLLYWOOD CINEMA v1.13(g) — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
        ========================================================================= */
     :root {
       --bg-base: #0b0c10;
@@ -1139,7 +1139,7 @@
         <i class="fa-solid fa-forward-step"></i> Advance Week
       </button>
       <button class="btn-theme-toggle" id="btn-theme-toggle" title="Toggle Theme">
-        <i class="fa-solid fa-sun"></i>
+        <i class="fa-solid fa-moon"></i>
       </button>
     </div>
   </header>
@@ -1613,7 +1613,7 @@
       <div class="card">
         <div class="card-title">
           <span><i class="fa-solid fa-hourglass-half"></i> Upcoming Releases on Horizon</span>
-          <span style="font-size:0.72rem; color:var(--gold-bright);">Adjust release week or boost hype past 100/100!</span>
+          <span style="font-size:0.72rem; color:var(--gold-bright);">Tap a movie tile to view full star cast</span>
         </div>
         <div id="theatrical-upcoming-container">
           <p style="color:var(--text-muted); font-size:0.8rem;">No upcoming productions scheduled yet.</p>
@@ -1691,7 +1691,7 @@
       <div class="card">
         <div class="card-title">
           <span><i class="fa-solid fa-compact-disc"></i> Studio Filmography & 4K Remasters</span>
-          <span style="font-size:0.72rem; color:var(--text-muted);">Tap film to view complete dossier</span>
+          <span style="font-size:0.72rem; color:var(--text-muted);">Tap film to view complete dossier & star cast</span>
         </div>
         <div id="releases-filmography-container">
           <p style="color:var(--text-muted); font-size:0.8rem;">No movies archived yet. Release films to unlock 4K remaster re-release privileges!</p>
@@ -1782,23 +1782,23 @@
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
         <div>
-          <span class="step-badge" style="margin-bottom:4px;">Version 1.13 (e)</span>
-          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.13(e)</h3>
+          <span class="step-badge" style="margin-bottom:4px;">Version 1.13 (g)</span>
+          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.13(g)</h3>
         </div>
         <button class="btn-outline" style="padding:3px 8px;" onclick="closeWhatsNewModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <ul class="whats-new-list">
         <li class="whats-new-item">
-          <strong>1. Clear Movie Wizard Navigation Buttons</strong>
-          Notifications move out of the way of Back/Next while creating a movie so navigation stays unobstructed.
+          <strong>1. Full Franchise Template Auto-Load</strong>
+          Selecting an existing franchise now restores the last used title, runtime, script quality, set scale, VFX, release format, genre, poster, locations, cast, director, composer, lyrics, songs, rights & promos. Actor fees update automatically if the last franchise film was a hit or above.
         </li>
         <li class="whats-new-item">
-          <strong>2. Fixed-Size Location Tiles with Whole & Shots</strong>
-          Whole and Shots sit inside the lower tile slot without resizing cards.
+          <strong>2. Full Star Cast in Movie Dossiers (Pre & Post Release)</strong>
+          Tap any upcoming, live, or archived movie tile to view its complete star cast list with Lead & Supporting roles.
         </li>
         <li class="whats-new-item">
-          <strong>3. Weekly Box Office Lakh Formatting</strong>
-          Weekly theatrical figures under ₹1 Cr display as "L" (e.g. "1.00L", "119.00L") and ₹1 Cr+ display in "Cr".
+          <strong>3. Exact Studio Sale Carryover (v1.13g Fix)</strong>
+          Selling your studio now carries over the exact net accepted buyout price (after debt) to your new studio without enforcing a ₹5 Cr minimum floor.
         </li>
       </ul>
       <button class="btn-gold" style="width:100%; justify-content:center; padding:10px;" onclick="closeWhatsNewModal()">
@@ -2096,7 +2096,7 @@
 
   <script>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.13(e) — STABLE TYCOON ENGINE
+       BOLLYWOOD CINEMA v1.13(g) — STABLE TYCOON ENGINE
        ========================================================================= */
 
     let CARRIED_OVER_CAPITAL = null;
@@ -2155,8 +2155,8 @@
     function closeWhatsNewModal() {
       const m = document.getElementById("modal-whats-new");
       if (m) m.classList.remove("active");
-      localStorage.setItem("bollywood_tycoon_v113e_whatsnew", "true");
-      if (!localStorage.getItem("bollywood_tycoon_v113e_init")) {
+      localStorage.setItem("bollywood_tycoon_v113g_whatsnew", "true");
+      if (!localStorage.getItem("bollywood_tycoon_v113g_init")) {
         openOnboardingModal(null);
       }
     }
@@ -2166,9 +2166,9 @@
       if (splash && !splash.classList.contains("hidden")) {
         splash.classList.add("hidden");
         splash.style.display = "none";
-        if (!localStorage.getItem("bollywood_tycoon_v113e_whatsnew")) {
+        if (!localStorage.getItem("bollywood_tycoon_v113g_whatsnew")) {
           openWhatsNewModal();
-        } else if (!localStorage.getItem("bollywood_tycoon_v113e_init")) {
+        } else if (!localStorage.getItem("bollywood_tycoon_v113g_init")) {
           openOnboardingModal(null);
         }
       }
@@ -2751,7 +2751,7 @@
       GAME_STATE.studioName = chosenName; GAME_STATE.studioHead = chosenHead;
       GAME_STATE.cash = CARRIED_OVER_CAPITAL !== null ? CARRIED_OVER_CAPITAL : 200000000;
       CARRIED_OVER_CAPITAL = null;
-      localStorage.setItem("bollywood_tycoon_v113e_init", "true");
+      localStorage.setItem("bollywood_tycoon_v113g_init", "true");
       saveState(); document.getElementById("modal-onboarding").classList.remove("active");
       document.getElementById("studio-name-display").value = chosenName;
       updateHeaderStats(); renderStudiosIntel(); showToast(`Founded ${chosenName}!`, "success"); triggerConfetti();
@@ -2912,7 +2912,7 @@
         return;
       }
       container.innerHTML = GAME_STATE.activeProductions.map(prod => `
-        <div style="display:flex; align-items:center; gap:10px; background:var(--bg-card-inner); border:1px solid var(--border-color-subtle); border-radius:10px; padding:8px 10px; margin-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:10px; background:var(--bg-card-inner); border:1px solid var(--border-color-subtle); border-radius:10px; padding:8px 10px; margin-bottom:8px; cursor:pointer;" onclick="openMovieDossier('${prod.id}', false, true)">
           <img src="${prod.posterUrl}" style="width:36px; height:50px; border-radius:5px; object-fit:cover;">
           <div style="flex:1; min-width:0;">
             <div style="font-weight:800; font-size:0.84rem; color:var(--gold-bright); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${prod.title}</div>
@@ -3166,13 +3166,13 @@
 
     function acceptCompanyBuyout() {
       const grossSoldPrice = ACTIVE_BUYOUT_OFFER, debtsCleared = GAME_STATE.debt || 0;
-      const netProceedsInHand = Math.max(50000000, grossSoldPrice - debtsCleared);
+      const netProceedsInHand = Math.max(0, grossSoldPrice - debtsCleared);
       const oldName = GAME_STATE.studioName, oldHead = GAME_STATE.studioHead;
       const savedCustom = GAME_STATE.customTalent || { actors: [], directors: [], composers: [], singers: [] };
       closeSellCompanyModal(); triggerConfetti();
 
-      localStorage.removeItem("bollywood_tycoon_v113a");
-      localStorage.removeItem("bollywood_tycoon_v113e_init");
+      localStorage.removeItem("bollywood_tycoon_v113g");
+      localStorage.removeItem("bollywood_tycoon_v113g_init");
 
       GAME_STATE = {
         studioName: "Novus Film Productions", studioHead: oldHead, cash: netProceedsInHand, week: 1, reputation: 75, debt: 0,
@@ -3293,7 +3293,6 @@
       return Math.round(locObj.baseCost * scopeFactor * getCastTravelMultiplier());
     }
 
-    /* LOCATION BUTTONS IN PLACE OF APPEAL & FEES WITHOUT CHANGING TILE SIZE */
     function renderLocationsTiles() {
       const container = document.getElementById("locations-selection-grid");
       if (!container) return;
@@ -4373,14 +4372,14 @@
       if (upContainer) {
         upContainer.innerHTML = GAME_STATE.activeProductions.length === 0 ? `<p style="color:var(--text-muted); font-size:0.8rem;">No upcoming productions scheduled yet.</p>`
           : GAME_STATE.activeProductions.map(prod => `
-            <div style="display:flex; align-items:center; gap:10px; background:var(--bg-card-inner); border:1px solid ${(prod.hype || 0) > 100 ? 'var(--gold-bright)' : 'var(--border-color-subtle)'}; border-radius:12px; padding:10px; margin-bottom:8px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:10px; background:var(--bg-card-inner); border:1px solid ${(prod.hype || 0) > 100 ? 'var(--gold-bright)' : 'var(--border-color-subtle)'}; border-radius:12px; padding:10px; margin-bottom:8px; flex-wrap:wrap; cursor:pointer;" onclick="openMovieDossier('${prod.id}', false, true)">
               <img src="${prod.posterUrl}" style="width:42px; height:58px; border-radius:6px; object-fit:cover;">
               <div style="flex:1; min-width:160px;">
                 <div style="font-weight:800; color:var(--gold-bright); font-size:0.88rem;">${prod.title} ${(prod.hype || 0) > 100 ? `<span class="blast-badge">BLAST</span>` : ''}</div>
                 <div style="font-size:0.72rem; color:var(--text-muted);">${prod.genre} (${prod.duration || 2}h) • W${prod.releaseWeek} (${prod.weeksRemaining}w left)</div>
                 <div style="font-size:0.72rem; color:var(--warning); font-weight:700;">Hype: ${prod.hype || 0} • ${prod.releaseFormat === 'ott_satellite' ? 'OTT & Satellite' : `${(prod.screens || 0).toLocaleString()} Screens`}</div>
               </div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;" onclick="event.stopPropagation()">
                 <button class="btn-outline" style="font-size:0.7rem; padding:6px 10px;" onclick="openAdjustWeekModal('${prod.id}')"><i class="fa-regular fa-calendar-days"></i> Week</button>
                 <button class="btn-gold" style="font-size:0.7rem; padding:6px 10px;" onclick="openPreReleasePublicityModal('${prod.id}')"><i class="fa-solid fa-fire"></i> Boost Hype</button>
               </div>
@@ -4394,7 +4393,7 @@
           : running.map(run => {
             if (run.releaseFormat === "ott_satellite") {
               return `
-                <div class="theatre-run-card" onclick="openMovieDossier('${run.id}', true)">
+                <div class="theatre-run-card" onclick="openMovieDossier('${run.id}', true, false)">
                   <div class="theatre-header" style="margin-bottom:0;">
                     <img src="${run.posterUrl}" class="theatre-poster">
                     <div style="flex:1; min-width:160px;">
@@ -4409,7 +4408,7 @@
             const v = computeBoxOfficeVerdict(run);
             const maxWk = Math.max(1, ...run.weeklyHistory);
             return `
-              <div class="theatre-run-card" onclick="openMovieDossier('${run.id}', true)">
+              <div class="theatre-run-card" onclick="openMovieDossier('${run.id}', true, false)">
                 <div class="theatre-header">
                   <img src="${run.posterUrl}" class="theatre-poster">
                   <div style="flex:1; min-width:160px;">
@@ -4452,10 +4451,10 @@
         archContainer.innerHTML = GAME_STATE.releasedMovies.length === 0 ? `<p style="color:var(--text-muted); font-size:0.8rem;">No completed runs archived yet.</p>`
           : GAME_STATE.releasedMovies.slice(0, 5).map(m => {
             if (m.releaseFormat === "ott_satellite") {
-              return `<div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-card-inner); border:1px solid var(--border-color-subtle); border-radius:8px; padding:7px 10px; margin-bottom:6px; cursor:pointer;" onclick="openMovieDossier('${m.id}', false)"><strong style="color:var(--gold-bright); font-size:0.82rem;">${m.title}</strong><span style="font-size:0.72rem; color:var(--warning); font-weight:700;">OTT • Hype ${m.activeHype || 0}</span></div>`;
+              return `<div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-card-inner); border:1px solid var(--border-color-subtle); border-radius:8px; padding:7px 10px; margin-bottom:6px; cursor:pointer;" onclick="openMovieDossier('${m.id}', false, false)"><strong style="color:var(--gold-bright); font-size:0.82rem;">${m.title}</strong><span style="font-size:0.72rem; color:var(--warning); font-weight:700;">OTT • Hype ${m.activeHype || 0}</span></div>`;
             }
             const v = m.verdict ? { label: m.verdict, css: m.verdictCss } : computeBoxOfficeVerdict(m);
-            return `<div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-card-inner); border:1px solid var(--border-color-subtle); border-radius:8px; padding:7px 10px; margin-bottom:6px; cursor:pointer;" onclick="openMovieDossier('${m.id}', false)"><div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><strong style="color:var(--gold-bright); font-size:0.82rem;">${m.title}</strong><span class="verdict-pill ${v.css}">${v.label}</span></div><strong style="color:var(--success); font-size:0.75rem;">${formatINR(m.totalGross)}</strong></div>`;
+            return `<div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-card-inner); border:1px solid var(--border-color-subtle); border-radius:8px; padding:7px 10px; margin-bottom:6px; cursor:pointer;" onclick="openMovieDossier('${m.id}', false, false)"><div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><strong style="color:var(--gold-bright); font-size:0.82rem;">${m.title}</strong><span class="verdict-pill ${v.css}">${v.label}</span></div><strong style="color:var(--success); font-size:0.75rem;">${formatINR(m.totalGross)}</strong></div>`;
           }).join('');
       }
     }
@@ -4467,7 +4466,7 @@
       container.innerHTML = GAME_STATE.releasedMovies.map(movie => {
         if (movie.releaseFormat === "ott_satellite") {
           return `
-            <div class="card" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; cursor:pointer;" onclick="openMovieDossier('${movie.id}', false)">
+            <div class="card" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; cursor:pointer;" onclick="openMovieDossier('${movie.id}', false, false)">
               <img src="${movie.posterUrl}" style="width:52px; height:74px; border-radius:8px; object-fit:cover; border:1px solid var(--border-color);">
               <div style="flex:1; min-width:0;">
                 <span style="font-family:var(--font-display); font-size:0.95rem; color:var(--gold-bright);">${movie.title}</span>
@@ -4479,7 +4478,7 @@
         }
         const v = movie.verdict ? { label: movie.verdict, css: movie.verdictCss, desc: movie.verdictDesc } : computeBoxOfficeVerdict(movie);
         return `
-          <div class="card" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; cursor:pointer;" onclick="openMovieDossier('${movie.id}', false)">
+          <div class="card" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; cursor:pointer;" onclick="openMovieDossier('${movie.id}', false, false)">
             <img src="${movie.posterUrl}" style="width:52px; height:74px; border-radius:8px; object-fit:cover; border:1px solid var(--border-color);">
             <div style="flex:1; min-width:0;">
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><span style="font-family:var(--font-display); font-size:0.95rem; color:var(--gold-bright);">${movie.title}</span><span class="verdict-pill ${v.css}">${v.label}</span></div>
@@ -4492,16 +4491,45 @@
       }).join('');
     }
 
-    function openMovieDossier(movieId, isRunning) {
-      const film = (isRunning ? GAME_STATE.theatreRuns : GAME_STATE.releasedMovies).find(m => m.id === movieId);
+    function openMovieDossier(movieId, isRunning, isUpcoming = false) {
+      let film = null;
+      if (isUpcoming) film = GAME_STATE.activeProductions.find(m => m.id === movieId);
+      else if (isRunning) film = GAME_STATE.theatreRuns.find(m => m.id === movieId);
+      else film = GAME_STATE.releasedMovies.find(m => m.id === movieId);
       if (!film) return;
+
       const dir = REAL_DIRECTORS.find(d => d.id === (film.directorDeal ? film.directorDeal.id : film.directorId));
-      const v = film.verdict ? { label: film.verdict, css: film.verdictCss } : computeBoxOfficeVerdict(film);
-      const netProfit = film.producerEarnings + film.inflow - film.cost;
+      const comp = REAL_COMPOSERS.find(c => c.id === (film.composerDeal ? film.composerDeal.id : film.composerId));
+      const castList = (film.cast || []).map(c => {
+        const actor = ALL_ACTORS.find(a => a.id === c.id);
+        return {
+          name: actor ? actor.name : c.id,
+          role: c.role || "Lead"
+        };
+      });
+
+      const leadCast = castList.filter(c => c.role === "Lead").map(c => c.name);
+      const suppCast = castList.filter(c => c.role === "Supporting").map(c => c.name);
+      const allCastNamesHtml = castList.length > 0
+        ? `
+          <div style="margin-top:10px; background:var(--bg-card-inner); border:1px solid var(--border-color-subtle); border-radius:10px; padding:10px; font-size:0.76rem;">
+            <div style="font-weight:800; color:var(--gold-bright); margin-bottom:4px;"><i class="fa-solid fa-users"></i> Full Star Cast (${castList.length})</div>
+            ${leadCast.length > 0 ? `<div style="margin-bottom:3px;"><strong>Lead:</strong> ${leadCast.join(", ")}</div>` : ''}
+            ${suppCast.length > 0 ? `<div><strong>Supporting:</strong> ${suppCast.join(", ")}</div>` : ''}
+          </div>
+        `
+        : '';
+
+      const badgeHtml = isUpcoming
+        ? `<span class="step-badge" style="margin:0;">Upcoming • W${film.releaseWeek}</span>`
+        : `<span class="verdict-pill ${(film.verdict ? film.verdictCss : computeBoxOfficeVerdict(film).css)}">${film.releaseFormat === 'ott_satellite' ? 'OTT & Satellite' : (film.verdict || computeBoxOfficeVerdict(film).label)}</span>`;
+
+      const netProfit = (film.producerEarnings || 0) + (film.inflow || 0) - (film.cost || 0);
+
       document.getElementById("modal-dossier-window").innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
           <div>
-            <span class="verdict-pill ${v.css}">${film.releaseFormat === 'ott_satellite' ? 'OTT & Satellite' : v.label}</span>
+            ${badgeHtml}
             <h2 style="font-family:var(--font-display); color:var(--gold-bright); font-size:1.15rem; margin-top:4px;">${film.title}</h2>
           </div>
           <button class="btn-outline" style="padding:3px 8px;" onclick="closeMovieDossier()"><i class="fa-solid fa-xmark"></i></button>
@@ -4510,14 +4538,19 @@
           <img src="${film.posterUrl}" style="width:72px; height:102px; border-radius:8px; object-fit:cover; border:1px solid var(--border-color);">
           <div style="flex:1; font-size:0.78rem;">
             <div>Genre: <strong>${film.genre}</strong> (${film.duration || 2}h)</div>
-            <div>Director: <strong>${dir ? dir.name : 'Director'}</strong></div>
+            <div>Director: <strong>${dir ? dir.name : '—'}</strong></div>
+            <div>Music: <strong>${comp ? comp.name : '—'}</strong></div>
             <div>Quality: <strong>${film.quality}/100</strong> • Hype: <strong>${film.activeHype || film.hype || 0}</strong></div>
           </div>
         </div>
-        ${film.releaseFormat === 'ott_satellite'
-          ? `<div style="background:var(--bg-card-inner); border:1px solid var(--border-color-subtle); border-radius:10px; padding:10px; font-size:0.76rem;">One-time OTT & Satellite rights settled upon launch. No weekly collection tracking.</div>`
-          : `<div style="background:var(--bg-card-inner); border:1px solid var(--border-color-subtle); border-radius:10px; padding:10px; font-size:0.76rem;"><div>Budget: <strong style="color:var(--danger);">${formatINR(film.cost)}</strong> | Rights: <strong style="color:var(--success);">+${formatINR(film.inflow)}</strong></div><div style="margin-top:4px;">Total Gross: <strong>${formatINR(film.totalGross)}</strong> | Net Profit: <strong style="color:${netProfit >= 0 ? 'var(--success)' : 'var(--danger)'};">${formatINR(netProfit)}</strong></div></div>`
+        ${isUpcoming
+          ? `<div style="background:var(--bg-card-inner); border:1px solid var(--border-color-subtle); border-radius:10px; padding:10px; font-size:0.76rem;">Budget: <strong style="color:var(--danger);">${formatINR(film.cost)}</strong> | Pre-Release Rights: <strong style="color:var(--success);">+${formatINR(film.inflow)}</strong></div>`
+          : (film.releaseFormat === 'ott_satellite'
+              ? `<div style="background:var(--bg-card-inner); border:1px solid var(--border-color-subtle); border-radius:10px; padding:10px; font-size:0.76rem;">One-time OTT & Satellite rights settled upon launch. No weekly collection tracking.</div>`
+              : `<div style="background:var(--bg-card-inner); border:1px solid var(--border-color-subtle); border-radius:10px; padding:10px; font-size:0.76rem;"><div>Budget: <strong style="color:var(--danger);">${formatINR(film.cost)}</strong> | Rights: <strong style="color:var(--success);">+${formatINR(film.inflow)}</strong></div><div style="margin-top:4px;">Total Gross: <strong>${formatINR(film.totalGross)}</strong> | Net Profit: <strong style="color:${netProfit >= 0 ? 'var(--success)' : 'var(--danger)'};">${formatINR(netProfit)}</strong></div></div>`
+            )
         }
+        ${allCastNamesHtml}
       `;
       document.getElementById("modal-dossier").classList.add("active");
     }
@@ -4546,21 +4579,92 @@
       saveState(); closeReReleaseModal(); showToast("4K Re-Release scheduled!", "success"); switchTab("tab-theatre-runs"); renderAll();
     }
 
+    /* FULL FRANCHISE TEMPLATE AUTO-LOAD (REFRESHES ACTOR FEES IF LAST FRANCHISE FILM WAS HIT OR ABOVE) */
     function autoLoadFranchisePackage(franId) {
       const f = GAME_STATE.franchises.find(x => x.id === franId);
       if (!f) return;
       const pkg = f.savedPackage || {};
+
       CURRENT_DRAFT.title = pkg.title || f.name;
       const titleInput = document.getElementById("movie-title");
       if (titleInput) titleInput.value = CURRENT_DRAFT.title;
-      if (pkg.duration) { CURRENT_DRAFT.duration = pkg.duration; document.querySelectorAll("#duration-pills .curved-choice-btn").forEach(x => x.classList.toggle("active", parseFloat(x.dataset.dur) === pkg.duration)); }
-      if (pkg.genre) { CURRENT_DRAFT.genre = pkg.genre; document.querySelectorAll("#genre-pills .curved-choice-btn").forEach(x => x.classList.toggle("active", x.dataset.genre === pkg.genre)); }
+
+      if (pkg.duration !== undefined) {
+        CURRENT_DRAFT.duration = pkg.duration;
+        document.querySelectorAll("#duration-pills .curved-choice-btn").forEach(x => x.classList.toggle("active", parseFloat(x.dataset.dur) === pkg.duration));
+      }
+      if (pkg.scriptQuality) {
+        CURRENT_DRAFT.scriptQuality = pkg.scriptQuality;
+        document.querySelectorAll("#script-quality-pills .curved-choice-btn").forEach(x => x.classList.toggle("active", x.dataset.sq === pkg.scriptQuality));
+      }
+      if (pkg.setScale) {
+        CURRENT_DRAFT.setScale = pkg.setScale;
+        document.querySelectorAll("#set-scale-pills .curved-choice-btn").forEach(x => x.classList.toggle("active", x.dataset.set === pkg.setScale));
+      }
+      if (pkg.vfxQuality) {
+        CURRENT_DRAFT.vfxQuality = pkg.vfxQuality;
+        document.querySelectorAll("#vfx-quality-pills .curved-choice-btn").forEach(x => x.classList.toggle("active", x.dataset.vfx === pkg.vfxQuality));
+      }
+      if (pkg.releaseFormat) {
+        CURRENT_DRAFT.releaseFormat = pkg.releaseFormat;
+        document.querySelectorAll("#release-format-pills .curved-choice-btn").forEach(x => x.classList.toggle("active", x.dataset.format === pkg.releaseFormat));
+        const ottSec = document.getElementById("ott-rights-section");
+        if (ottSec) ottSec.style.display = pkg.releaseFormat === "only_theatres" ? "none" : "block";
+      }
+      if (pkg.genre) {
+        CURRENT_DRAFT.genre = pkg.genre;
+        document.querySelectorAll("#genre-pills .curved-choice-btn").forEach(x => x.classList.toggle("active", x.dataset.genre === pkg.genre));
+      }
+      if (pkg.lyricsTier) {
+        CURRENT_DRAFT.lyricsTier = pkg.lyricsTier;
+        document.querySelectorAll("#lyrics-quality-pills .curved-choice-btn").forEach(x => x.classList.toggle("active", x.dataset.tier === pkg.lyricsTier));
+      }
+      if (pkg.songCount !== undefined) {
+        CURRENT_DRAFT.songCount = pkg.songCount;
+        document.querySelectorAll("#song-count-pills .curved-choice-btn").forEach(x => x.classList.toggle("active", parseInt(x.dataset.count) === pkg.songCount));
+      }
+
+      if (pkg.posterUrl) {
+        CURRENT_DRAFT.posterUrl = pkg.posterUrl;
+        CURRENT_DRAFT.customPosterUploaded = !!pkg.customPosterUploaded;
+        const uploadBox = document.getElementById("user-uploaded-poster-box");
+        const uploadImg = document.getElementById("user-uploaded-img");
+        if (CURRENT_DRAFT.customPosterUploaded && uploadBox && uploadImg) {
+          uploadImg.src = pkg.posterUrl;
+          uploadBox.classList.add("visible");
+        } else if (uploadBox) {
+          uploadBox.classList.remove("visible");
+        }
+      }
+
       if (pkg.locations) CURRENT_DRAFT.locations = JSON.parse(JSON.stringify(pkg.locations));
-      if (pkg.cast) CURRENT_DRAFT.cast = JSON.parse(JSON.stringify(pkg.cast));
+
+      if (pkg.cast) {
+        const shouldRefreshActorFees = f.lastStatus === "hit" && f.films > 0;
+        CURRENT_DRAFT.cast = JSON.parse(JSON.stringify(pkg.cast)).map(c => {
+          if (shouldRefreshActorFees) {
+            const actor = ALL_ACTORS.find(a => a.id === c.id);
+            if (actor) {
+              return {
+                ...c,
+                dealFee: getDynamicActorFee(actor, c.role || "Lead"),
+                dealPct: getDynamicActorPct(actor, c.role || "Lead")
+              };
+            }
+          }
+          return c;
+        });
+      }
+
       if (pkg.directorDeal) CURRENT_DRAFT.directorDeal = JSON.parse(JSON.stringify(pkg.directorDeal));
       if (pkg.composerDeal) CURRENT_DRAFT.composerDeal = JSON.parse(JSON.stringify(pkg.composerDeal));
       if (pkg.singerDeals) CURRENT_DRAFT.singerDeals = JSON.parse(JSON.stringify(pkg.singerDeals));
+      if (pkg.musicRightsId) CURRENT_DRAFT.musicRightsId = pkg.musicRightsId;
+      if (pkg.ottRightsId) CURRENT_DRAFT.ottRightsId = pkg.ottRightsId;
+      if (pkg.satelliteRightsId) CURRENT_DRAFT.satelliteRightsId = pkg.satelliteRightsId;
       if (pkg.promos) CURRENT_DRAFT.promos = JSON.parse(JSON.stringify(pkg.promos));
+      if (pkg.releaseWeekOffset !== undefined) CURRENT_DRAFT.releaseWeekOffset = pkg.releaseWeekOffset;
+
       renderAll();
     }
 
@@ -4576,7 +4680,8 @@
           cast: JSON.parse(JSON.stringify(CURRENT_DRAFT.cast)), directorDeal: CURRENT_DRAFT.directorDeal ? JSON.parse(JSON.stringify(CURRENT_DRAFT.directorDeal)) : null,
           composerDeal: CURRENT_DRAFT.composerDeal ? JSON.parse(JSON.stringify(CURRENT_DRAFT.composerDeal)) : null,
           singerDeals: JSON.parse(JSON.stringify(CURRENT_DRAFT.singerDeals)), musicRightsId: CURRENT_DRAFT.musicRightsId,
-          ottRightsId: CURRENT_DRAFT.ottRightsId, satelliteRightsId: CURRENT_DRAFT.satelliteRightsId, promos: JSON.parse(JSON.stringify(CURRENT_DRAFT.promos))
+          ottRightsId: CURRENT_DRAFT.ottRightsId, satelliteRightsId: CURRENT_DRAFT.satelliteRightsId, promos: JSON.parse(JSON.stringify(CURRENT_DRAFT.promos)),
+          releaseWeekOffset: CURRENT_DRAFT.releaseWeekOffset
         };
         if (recordRightsPartners) { f.lastMusicRights = CURRENT_DRAFT.musicRightsId; f.lastOttRights = CURRENT_DRAFT.ottRightsId; f.lastSatRights = CURRENT_DRAFT.satelliteRightsId; }
       }
@@ -4806,7 +4911,6 @@
       setTimeout(() => dismissToastWithFadeUp(toast), 2600);
     }
 
-    /* WEEKLY THEATRICAL STAT FORMATTER: CR WHEN >= 1 CR, ONLY L WHEN < 1 CR ("1.00L", "119.00L") */
     function formatWeeklyAmount(val) {
       const num = val || 0, sign = num < 0 ? "-" : "", abs = Math.abs(num);
       if (abs >= 10000000) return sign + "₹" + (abs / 10000000).toFixed(2) + " Cr";
@@ -4845,10 +4949,10 @@
       })();
     }
 
-    function saveState() { try { localStorage.setItem("bollywood_tycoon_v113e", JSON.stringify(GAME_STATE)); } catch (e) {} }
+    function saveState() { try { localStorage.setItem("bollywood_tycoon_v113g", JSON.stringify(GAME_STATE)); } catch (e) {} }
     function loadSaveState() {
       try {
-        const raw = localStorage.getItem("bollywood_tycoon_v113e") || localStorage.getItem("bollywood_tycoon_v113d") || localStorage.getItem("bollywood_tycoon_v113a");
+        const raw = localStorage.getItem("bollywood_tycoon_v113g") || localStorage.getItem("bollywood_tycoon_v113f") || localStorage.getItem("bollywood_tycoon_v113e") || localStorage.getItem("bollywood_tycoon_v113d") || localStorage.getItem("bollywood_tycoon_v113a");
         if (raw) GAME_STATE = { ...GAME_STATE, ...JSON.parse(raw) };
       } catch (e) {}
     }
