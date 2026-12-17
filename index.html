@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Bollywood Cinema v1.13(d) — Studio Tycoon</title>
+  <title>Bollywood Cinema v1.13(e) — Studio Tycoon</title>
 
   <link rel="icon" type="image/jpeg" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <link rel="apple-touch-icon" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
@@ -15,7 +15,7 @@
 
   <style>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.13(d) — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
+       BOLLYWOOD CINEMA v1.13(e) — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
        ========================================================================= */
     :root {
       --bg-base: #0b0c10;
@@ -42,7 +42,6 @@
       --toast-border: rgba(212, 175, 114, 0.35);
       --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.28);
       --shadow-pill: 0 10px 30px rgba(0, 0, 0, 0.42);
-      /* Dark mode supporting: tile color slightly light black, outer border grey (not dark), negotiate border slightly darker grey */
       --support-bg: #222634;
       --support-border: #9ca3af;
       --support-neg-border: #6b7280;
@@ -76,7 +75,6 @@
       --toast-border: rgba(15, 23, 42, 0.12);
       --shadow-card: 0 6px 22px rgba(15, 23, 42, 0.06);
       --shadow-pill: 0 10px 28px rgba(15, 23, 42, 0.10);
-      /* Light mode supporting: slightly dark grey tile, negotiate button slightly darker than tile */
       --support-bg: #cfd5e2;
       --support-neg-bg: #bcc4d4;
       --support-border: #64748b;
@@ -493,6 +491,14 @@
       font-weight: 800 !important;
     }
 
+    .curved-choice-btn.supp-pill.active {
+      background: var(--support-bg) !important;
+      color: var(--support-text) !important;
+      border: 1.5px solid var(--support-border) !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+    }
+
     .verdict-pill { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
     .verdict-disaster, .verdict-flop { background: rgba(239, 68, 68, 0.16); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.35); }
     .verdict-below-average, .verdict-average { background: rgba(245, 158, 11, 0.16); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.35); }
@@ -598,7 +604,7 @@
     .hud-val.net { color: var(--gold-bright); }
     .hud-val.share { color: var(--warning); }
 
-    /* FIXED HEIGHT TALENT CARDS */
+    /* FIXED HEIGHT TALENT & LOCATION CARDS */
     .tiles-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
@@ -626,6 +632,10 @@
       height: 150px;
       justify-content: space-between;
     }
+    .tile-card.loc-fixed {
+      height: 132px;
+      justify-content: space-between;
+    }
     .tile-card:hover { border-color: var(--border-color); }
     .tile-card.selected, .tile-card.selected-lead {
       border-color: var(--gold-bright);
@@ -636,7 +646,7 @@
       background: var(--support-bg);
     }
     .tile-img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; margin-bottom: 3px; border: 1.5px solid var(--border-color); background: #202028; flex-shrink: 0; }
-    .tile-icon-box { width: 40px; height: 40px; border-radius: 50%; background: rgba(212, 175, 114, 0.12); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; color: var(--gold-bright); font-size: 1rem; margin-bottom: 4px; }
+    .tile-icon-box { width: 38px; height: 38px; border-radius: 50%; background: rgba(212, 175, 114, 0.12); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; color: var(--gold-bright); font-size: 0.96rem; margin-bottom: 3px; flex-shrink: 0; }
     .tile-name { font-size: 0.73rem; font-weight: 700; color: var(--text-main); line-height: 1.15; margin-bottom: 1px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .tile-meta { font-size: 0.6rem; color: var(--text-muted); line-height: 1.15; }
     .tile-fee { font-size: 0.66rem; font-weight: 800; color: var(--gold-bright); }
@@ -680,6 +690,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
+    }
+
+    .loc-bottom-slot {
+      width: 100%;
+      height: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .negotiate-mini-btn {
@@ -747,8 +766,8 @@
     }
 
     /* 2-Button Location Scope Row (Whole & Shots) */
-    .loc-scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 100%; margin-top: 4px; background: var(--bg-surface-elevated); padding: 2px; border-radius: 6px; }
-    .loc-scope-btn { padding: 3px 0; font-size: 0.6rem; font-weight: 700; background: transparent; border: none; color: var(--text-muted); border-radius: 4px; }
+    .loc-scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 100%; background: var(--bg-surface-elevated); padding: 2px; border-radius: 6px; }
+    .loc-scope-btn { padding: 4px 0; font-size: 0.6rem; font-weight: 700; background: transparent; border: none; color: var(--text-muted); border-radius: 4px; }
     .loc-scope-btn.active { background: var(--gold-primary); color: #101114; font-weight: 800; }
 
     .franchise-tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin-top: 6px; margin-bottom: 12px; align-items: start; }
@@ -875,7 +894,7 @@
       border-radius: 8px;
       padding: 4px 7px;
       text-align: center;
-      min-width: 72px;
+      min-width: 78px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -907,13 +926,27 @@
       max-width: 320px;
       width: calc(100% - 28px);
     }
+    #toast-container.avoid-wizard-hud {
+      top: 112px !important;
+      bottom: auto !important;
+      left: auto !important;
+      right: 14px !important;
+      max-width: 300px !important;
+    }
     @media (max-width: 768px) {
-      #toast-container {
+      #toast-container:not(.avoid-wizard-hud) {
         top: auto;
         bottom: calc(82px + env(safe-area-inset-bottom));
         left: 12px;
         right: 12px;
         max-width: none;
+      }
+      #toast-container.avoid-wizard-hud {
+        top: 96px !important;
+        bottom: auto !important;
+        left: 12px !important;
+        right: 12px !important;
+        max-width: none !important;
       }
     }
     .toast-msg {
@@ -1749,23 +1782,23 @@
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
         <div>
-          <span class="step-badge" style="margin-bottom:4px;">Version 1.13 (d)</span>
-          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.13(d)</h3>
+          <span class="step-badge" style="margin-bottom:4px;">Version 1.13 (e)</span>
+          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.13(e)</h3>
         </div>
         <button class="btn-outline" style="padding:3px 8px;" onclick="closeWhatsNewModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <ul class="whats-new-list">
         <li class="whats-new-item">
-          <strong>1. Tap-Again-To-Edit Franchise Name</strong>
-          Franchise name stays as text until you tap the already-selected franchise title again to open the edit input.
+          <strong>1. Clear Movie Wizard Navigation Buttons</strong>
+          Notifications move out of the way of Back/Next while creating a movie so navigation stays unobstructed.
         </li>
         <li class="whats-new-item">
-          <strong>2. Whole & Shots Location Buttons + Hit/Flop Fee & Rights Dynamics</strong>
-          Selected locations show Whole & Shots (first is Whole, subsequent are Shots), and cast fees + rights advances scale dynamically with hit/flop performance.
+          <strong>2. Fixed-Size Location Tiles with Whole & Shots</strong>
+          Whole and Shots sit inside the lower tile slot without resizing cards.
         </li>
         <li class="whats-new-item">
-          <strong>3. Refined Supporting Card & Negotiate Button Contrast</strong>
-          Supporting cards and Negotiate buttons match dark and light themes smoothly without layout shifts.
+          <strong>3. Weekly Box Office Lakh Formatting</strong>
+          Weekly theatrical figures under ₹1 Cr display as "L" (e.g. "1.00L", "119.00L") and ₹1 Cr+ display in "Cr".
         </li>
       </ul>
       <button class="btn-gold" style="width:100%; justify-content:center; padding:10px;" onclick="closeWhatsNewModal()">
@@ -2063,7 +2096,7 @@
 
   <script>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.13(d) — STABLE TYCOON ENGINE
+       BOLLYWOOD CINEMA v1.13(e) — STABLE TYCOON ENGINE
        ========================================================================= */
 
     let CARRIED_OVER_CAPITAL = null;
@@ -2106,6 +2139,14 @@
       "Latin America": { costMult: 1.15, reachMult: 0.45 }
     };
 
+    function syncToastHudPosition() {
+      const toastWrap = document.getElementById("toast-container");
+      const newMovieTab = document.getElementById("tab-new-movie");
+      if (!toastWrap) return;
+      const inMovieCreation = !!(newMovieTab && newMovieTab.classList.contains("active"));
+      toastWrap.classList.toggle("avoid-wizard-hud", inMovieCreation);
+    }
+
     function openWhatsNewModal() {
       const m = document.getElementById("modal-whats-new");
       if (m) m.classList.add("active");
@@ -2114,8 +2155,8 @@
     function closeWhatsNewModal() {
       const m = document.getElementById("modal-whats-new");
       if (m) m.classList.remove("active");
-      localStorage.setItem("bollywood_tycoon_v113d_whatsnew", "true");
-      if (!localStorage.getItem("bollywood_tycoon_v113d_init")) {
+      localStorage.setItem("bollywood_tycoon_v113e_whatsnew", "true");
+      if (!localStorage.getItem("bollywood_tycoon_v113e_init")) {
         openOnboardingModal(null);
       }
     }
@@ -2125,9 +2166,9 @@
       if (splash && !splash.classList.contains("hidden")) {
         splash.classList.add("hidden");
         splash.style.display = "none";
-        if (!localStorage.getItem("bollywood_tycoon_v113d_whatsnew")) {
+        if (!localStorage.getItem("bollywood_tycoon_v113e_whatsnew")) {
           openWhatsNewModal();
-        } else if (!localStorage.getItem("bollywood_tycoon_v113d_init")) {
+        } else if (!localStorage.getItem("bollywood_tycoon_v113e_init")) {
           openOnboardingModal(null);
         }
       }
@@ -2643,7 +2684,6 @@
       saveState(); closeEditTalentModal(); renderAll(); showToast("Talent removed.", "info");
     }
 
-    /* DYNAMIC HIT / FLOP FEE & RIGHTS GROWTH/DROP FOR TALENT */
     function evolveTalentAfterFilmVerdict(film, verdictLabel) {
       const isHit = ["Semi Hit", "Hit", "Super Hit", "Super Duper Hit", "Blockbuster", "All-Time Blockbuster"].includes(verdictLabel);
       const isFlop = ["Disaster", "Flop", "Below Average"].includes(verdictLabel);
@@ -2686,6 +2726,7 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
       document.querySelectorAll(".dock-btn").forEach(d => d.classList.toggle("active", d.dataset.dockTab === tabId));
       document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === tabId));
+      syncToastHudPosition();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2710,7 +2751,7 @@
       GAME_STATE.studioName = chosenName; GAME_STATE.studioHead = chosenHead;
       GAME_STATE.cash = CARRIED_OVER_CAPITAL !== null ? CARRIED_OVER_CAPITAL : 200000000;
       CARRIED_OVER_CAPITAL = null;
-      localStorage.setItem("bollywood_tycoon_v113d_init", "true");
+      localStorage.setItem("bollywood_tycoon_v113e_init", "true");
       saveState(); document.getElementById("modal-onboarding").classList.remove("active");
       document.getElementById("studio-name-display").value = chosenName;
       updateHeaderStats(); renderStudiosIntel(); showToast(`Founded ${chosenName}!`, "success"); triggerConfetti();
@@ -2831,6 +2872,7 @@
       const activePane = document.getElementById(`wizard-step-${CURRENT_WIZARD_STEP}`);
       if (activePane) activePane.classList.add("active");
       updateFloatingWizardButtons();
+      syncToastHudPosition();
       window.scrollTo({ top: 90, behavior: 'smooth' });
     }
 
@@ -2857,6 +2899,7 @@
       renderPaginatedNews();
       updateFloatingWizardButtons();
       updateCostHUD();
+      syncToastHudPosition();
     }
 
     function renderAllTalentRosters() { renderActorTiles(); renderDirectorTiles(); renderComposerTiles(); renderSingerTiles(); }
@@ -3129,7 +3172,7 @@
       closeSellCompanyModal(); triggerConfetti();
 
       localStorage.removeItem("bollywood_tycoon_v113a");
-      localStorage.removeItem("bollywood_tycoon_v113d_init");
+      localStorage.removeItem("bollywood_tycoon_v113e_init");
 
       GAME_STATE = {
         studioName: "Novus Film Productions", studioHead: oldHead, cash: netProceedsInHand, week: 1, reputation: 75, debt: 0,
@@ -3250,7 +3293,7 @@
       return Math.round(locObj.baseCost * scopeFactor * getCastTravelMultiplier());
     }
 
-    /* LOCATION BUTTONS: ONLY 2 AFTER SELECTED (WHOLE & SHOTS); 1ST = WHOLE, SUBSEQUENT = SHOTS */
+    /* LOCATION BUTTONS IN PLACE OF APPEAL & FEES WITHOUT CHANGING TILE SIZE */
     function renderLocationsTiles() {
       const container = document.getElementById("locations-selection-grid");
       if (!container) return;
@@ -3261,12 +3304,15 @@
         const isSelected = !!selectedObj;
         const scope = selectedObj ? (selectedObj.scope === "shots" ? "shots" : "whole") : "whole";
         return `
-          <div class="tile-card ${isSelected ? 'selected' : ''}" onclick="toggleLocationCard('${loc.id}', event)">
+          <div class="tile-card loc-fixed ${isSelected ? 'selected' : ''}" onclick="toggleLocationCard('${loc.id}', event)">
             <div class="tile-icon-box"><i class="fa-solid ${loc.icon}"></i></div>
             <div class="tile-name" title="${loc.name}">${loc.name}</div>
-            <div class="tile-meta">+${loc.appeal} Appeal</div>
-            <div class="tile-fee">${formatINR(calculateLocationEntryCost(loc, scope))}</div>
-            ${isSelected ? `<div class="loc-scope-grid" onclick="event.stopPropagation()"><button class="loc-scope-btn ${scope === 'whole' ? 'active' : ''}" onclick="setLocationScope('${loc.id}', 'whole', event)">Whole</button><button class="loc-scope-btn ${scope === 'shots' ? 'active' : ''}" onclick="setLocationScope('${loc.id}', 'shots', event)">Shots</button></div>` : ''}
+            <div class="loc-bottom-slot">
+              ${isSelected
+                ? `<div class="loc-scope-grid" onclick="event.stopPropagation()"><button class="loc-scope-btn ${scope === 'whole' ? 'active' : ''}" onclick="setLocationScope('${loc.id}', 'whole', event)">Whole</button><button class="loc-scope-btn ${scope === 'shots' ? 'active' : ''}" onclick="setLocationScope('${loc.id}', 'shots', event)">Shots</button></div>`
+                : `<div class="tile-meta">+${loc.appeal} Appeal</div><div class="tile-fee">${formatINR(calculateLocationEntryCost(loc, 'whole'))}</div>`
+              }
+            </div>
           </div>
         `;
       }).join('');
@@ -3723,7 +3769,6 @@
     function selectOttRights(id) { CURRENT_DRAFT.ottRightsId = id; rememberFranchisePreferences(); renderBrandRights(); updateCostHUD(); }
     function selectSatelliteRights(id) { CURRENT_DRAFT.satelliteRightsId = id; rememberFranchisePreferences(); renderBrandRights(); updateCostHUD(); }
 
-    /* STUDIO HIT / FLOP RIGHTS MULTIPLIER + FRANCHISE MULTIPLIER */
     function getStudioHitFlopRightsMultiplier() {
       const completed = [...GAME_STATE.theatreRuns.filter(r => !r.active), ...GAME_STATE.releasedMovies];
       if (completed.length === 0) return 1.0;
@@ -4392,7 +4437,7 @@
                       <div class="sparkline-item">
                         <div class="sparkline-bar-wrap"><div class="sparkline-bar" style="height:${barH}%;"></div></div>
                         <div style="font-size:0.58rem; color:var(--text-subtle);">W${idx+1}</div>
-                        <div style="font-size:0.66rem; font-weight:800; color:var(--gold-bright);">${formatINR(amt)}</div>
+                        <div style="font-size:0.65rem; font-weight:800; color:var(--gold-bright);">${formatWeeklyAmount(amt)}</div>
                         <div class="sparkline-delta ${dClass}">${dText}</div>
                       </div>
                     `;
@@ -4544,7 +4589,6 @@
       renderAll();
     }
 
-    /* EDIT FRANCHISE NAME: ONLY OPENS WHEN SELECTED FRANCHISE NAME IS TAPPED AGAIN; SPACES ALLOWED */
     function startEditingFranchiseName(franId, event) {
       if (event) event.stopPropagation();
       if (CURRENT_DRAFT.franchiseId !== franId) {
@@ -4746,6 +4790,7 @@
     }
 
     function showToast(msg, type = "info") {
+      syncToastHudPosition();
       const container = document.getElementById("toast-container");
       const activeToasts = Array.from(container.children).filter(el => el.dataset.fading !== "1");
       if (activeToasts.length >= 2) {
@@ -4759,6 +4804,13 @@
       toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i> <span>${msg}</span>`;
       container.appendChild(toast);
       setTimeout(() => dismissToastWithFadeUp(toast), 2600);
+    }
+
+    /* WEEKLY THEATRICAL STAT FORMATTER: CR WHEN >= 1 CR, ONLY L WHEN < 1 CR ("1.00L", "119.00L") */
+    function formatWeeklyAmount(val) {
+      const num = val || 0, sign = num < 0 ? "-" : "", abs = Math.abs(num);
+      if (abs >= 10000000) return sign + "₹" + (abs / 10000000).toFixed(2) + " Cr";
+      return sign + "₹" + (abs / 100000).toFixed(2) + "L";
     }
 
     function formatINR(val) {
@@ -4793,10 +4845,10 @@
       })();
     }
 
-    function saveState() { try { localStorage.setItem("bollywood_tycoon_v113d", JSON.stringify(GAME_STATE)); } catch (e) {} }
+    function saveState() { try { localStorage.setItem("bollywood_tycoon_v113e", JSON.stringify(GAME_STATE)); } catch (e) {} }
     function loadSaveState() {
       try {
-        const raw = localStorage.getItem("bollywood_tycoon_v113d") || localStorage.getItem("bollywood_tycoon_v113a");
+        const raw = localStorage.getItem("bollywood_tycoon_v113e") || localStorage.getItem("bollywood_tycoon_v113d") || localStorage.getItem("bollywood_tycoon_v113a");
         if (raw) GAME_STATE = { ...GAME_STATE, ...JSON.parse(raw) };
       } catch (e) {}
     }
