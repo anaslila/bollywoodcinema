@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Bollywood Cinema v1.15(a) — Studio Tycoon</title>
+  <title>Bollywood Cinema v1.16(a) — Studio Tycoon</title>
 
   <link rel="icon" type="image/jpeg" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <link rel="apple-touch-icon" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
@@ -15,7 +15,7 @@
 
   <style>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.15(a) — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
+       BOLLYWOOD CINEMA v1.16(a) — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
        ========================================================================= */
     :root {
       --bg-base: #0b0c10;
@@ -1216,6 +1216,104 @@
       flex-wrap: wrap;
     }
 
+
+    /* v1.16(a) Compact, Clean & Professional UI Density */
+    header.main-header { padding: 6px 12px; gap: 8px; }
+    .brand-icon { width: 28px; height: 28px; border-radius: 8px; }
+    .studio-name-input { font-size: 0.88rem; }
+    .stat-badge { padding: 4px 8px; font-size: 0.68rem; gap: 4px; }
+    .btn-advance-desktop { padding: 5px 11px; font-size: 0.72rem; }
+    .btn-theme-toggle { width: 28px; height: 28px; font-size: 0.78rem; }
+
+    .floating-pill-nav-wrap { padding: 6px 10px 2px 10px; top: 46px; }
+    nav.tab-nav { padding: 3px; gap: 2px; }
+    .tab-btn { font-size: 0.7rem; padding: 5px 9px; gap: 4px; }
+
+    main.app-viewport { padding: 8px 12px 68px 12px; }
+    .card { padding: 11px 12px; margin-bottom: 10px; border-radius: 12px; }
+    .card-title { font-size: 0.92rem; margin-bottom: 8px; gap: 6px; }
+
+    .metrics-grid { gap: 7px; margin-bottom: 10px; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+    .metric-box { padding: 8px 10px; border-radius: 10px; }
+    .metric-lbl { font-size: 0.6rem; margin-bottom: 2px; }
+    .metric-num { font-size: 0.98rem; }
+
+    .records-strip { gap: 6px; margin-top: 6px; }
+    .record-item { padding: 7px 9px; }
+    .record-lbl { font-size: 0.58rem; }
+    .record-title { font-size: 0.76rem; }
+    .record-val { font-size: 0.66rem; }
+
+    .wizard-steps-indicator { padding: 5px 8px; margin-bottom: 10px; gap: 4px; }
+    .wizard-step-node { font-size: 0.66rem; gap: 4px; }
+    .step-circle { width: 17px; height: 17px; font-size: 0.58rem; }
+    .step-heading { font-size: 0.96rem; }
+    .step-subtext { font-size: 0.68rem; margin-bottom: 8px; }
+    .step-badge { font-size: 0.58rem; padding: 1px 6px; margin-bottom: 3px; }
+
+    .pills-flex-wrap { gap: 4px; }
+    .curved-choice-btn {
+      padding: 4px 9px;
+      font-size: 0.68rem;
+      min-height: 26px;
+      line-height: 1.15;
+      gap: 4px;
+      border-width: 1px;
+    }
+
+    .btn-gold, .btn-outline, .btn-danger {
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      border-radius: 8px;
+      gap: 4px;
+    }
+    .input-field { padding: 6px 9px; font-size: 0.76rem; border-radius: 8px; margin-bottom: 7px; }
+    .talent-search-input { padding: 5px 11px; font-size: 0.74rem; }
+
+    .tiles-grid { gap: 6px; margin-top: 6px; }
+    .tile-card { padding: 6px 5px; border-radius: 10px; border-width: 1px; }
+    .tile-card.talent-fixed { height: 132px; }
+    .tile-card.loc-fixed { height: 112px; }
+    .tile-img { width: 40px; height: 40px; margin-bottom: 2px; }
+    .tile-icon-box { width: 32px; height: 32px; font-size: 0.84rem; }
+    .tile-name { font-size: 0.68rem; }
+    .tile-meta { font-size: 0.56rem; }
+    .tile-fee { font-size: 0.62rem; }
+    .tile-pct { font-size: 0.54rem; }
+    .negotiate-mini-btn { padding: 3px 4px; font-size: 0.58rem; }
+
+    .brand-tiles-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin-top: 6px; }
+    .brand-card { padding: 7px 5px; border-radius: 10px; }
+    .brand-logo-img { height: 24px; margin-bottom: 3px; }
+    .brand-name { font-size: 0.66rem; }
+    .brand-advance { font-size: 0.62rem; }
+
+    .unified-wizard-hud { padding: 6px 8px; gap: 5px; border-radius: 12px; margin-top: 10px; }
+    .unified-hud-metrics { gap: 4px; padding-bottom: 4px; }
+    .hud-label { font-size: 0.52rem; }
+    .hud-val { font-size: 0.76rem; }
+
+    .verticals-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 6px; }
+    .vertical-card { padding: 10px; gap: 7px; border-radius: 12px; }
+    .vertical-logo-preview, .vertical-icon-badge { width: 38px; height: 38px; border-radius: 10px; font-size: 1rem; }
+    .vertical-stat-row { padding: 5px 4px; gap: 4px; }
+    .vertical-stat-val { font-size: 0.74rem; }
+
+    .week-tiles-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 5px; }
+    .week-tile { padding: 5px 6px; border-radius: 8px; }
+    .week-tile-num { font-size: 0.68rem; }
+    .week-tile-fest { font-size: 0.58rem; }
+    .week-tile-rival { font-size: 0.56rem; }
+
+    .theatre-run-card { padding: 9px; margin-bottom: 8px; border-radius: 12px; }
+    .theatre-poster { width: 40px; height: 56px; }
+    .sparkline-item { padding: 3px 5px; min-width: 68px; }
+
+    .modal-window { padding: 14px; border-radius: 14px; }
+    .mobile-floating-dock { padding: 4px 6px; }
+    .dock-btn { padding: 4px 6px; font-size: 0.54rem; min-width: 42px; }
+    .btn-advance-mobile { padding: 7px 11px; font-size: 0.66rem; }
+
     #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
   </style>
 </head>
@@ -1900,23 +1998,23 @@
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
         <div>
-          <span class="step-badge" style="margin-bottom:4px;">Version 1.15 (a)</span>
-          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.15(a)</h3>
+          <span class="step-badge" style="margin-bottom:4px;">Version 1.16 (a)</span>
+          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.16(a)</h3>
         </div>
         <button class="btn-outline" style="padding:3px 8px;" onclick="closeWhatsNewModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <ul class="whats-new-list">
         <li class="whats-new-item">
-          <strong>1. VFX Sorted by Quality + % Badge</strong>
-          While creating a movie, VFX studios are sorted from lowest quality (0%) to highest (100%) with a clear quality percentage badge next to each price.
+          <strong>1. Huge Box Office Boost for Own Rights Partners</strong>
+          Using your own Music or Satellite Distribution gives ₹0 upfront advance, but multiplies opening week box office collections significantly (plus stronger weekly holds) scaling with your vertical's quality rating.
         </li>
         <li class="whats-new-item">
-          <strong>2. Matching Golden Icons for Verticals</strong>
-          Music Distribution and Satellite Distribution now use the same crisp golden icon badge style as VFX Studio until you upload a custom logo.
+          <strong>2. Compact, Clean &amp; Professional UI</strong>
+          Every button, card, pill, tile, modal, and navigation strip is now tightened into a clean, space-saving compact layout without removing any features.
         </li>
         <li class="whats-new-item">
-          <strong>3. Version 1.15(a) Save Compatibility</strong>
-          Fully compatible with your previous v1.13 saves, keeping Light Mode as the default theme.
+          <strong>3. Version 1.16(a) Save Compatibility</strong>
+          Fully compatible with your previous v1.15 and v1.13 saves.
         </li>
       </ul>
       <button class="btn-gold" style="width:100%; justify-content:center; padding:10px;" onclick="closeWhatsNewModal()">
@@ -2214,7 +2312,7 @@
 
   <script>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.15(a) — STABLE TYCOON ENGINE
+       BOLLYWOOD CINEMA v1.16(a) — STABLE TYCOON ENGINE
        ========================================================================= */
 
     let CARRIED_OVER_CAPITAL = null;
@@ -2273,8 +2371,8 @@
     function closeWhatsNewModal() {
       const m = document.getElementById("modal-whats-new");
       if (m) m.classList.remove("active");
-      localStorage.setItem("bollywood_tycoon_v115a_whatsnew", "true");
-      if (!localStorage.getItem("bollywood_tycoon_v115a_init")) {
+      localStorage.setItem("bollywood_tycoon_v116a_whatsnew", "true");
+      if (!localStorage.getItem("bollywood_tycoon_v116a_init")) {
         openOnboardingModal(null);
       }
     }
@@ -2284,9 +2382,9 @@
       if (splash && !splash.classList.contains("hidden")) {
         splash.classList.add("hidden");
         splash.style.display = "none";
-        if (!localStorage.getItem("bollywood_tycoon_v115a_whatsnew")) {
+        if (!localStorage.getItem("bollywood_tycoon_v116a_whatsnew")) {
           openWhatsNewModal();
-        } else if (!localStorage.getItem("bollywood_tycoon_v115a_init")) {
+        } else if (!localStorage.getItem("bollywood_tycoon_v116a_init")) {
           openOnboardingModal(null);
         }
       }
@@ -2874,7 +2972,7 @@
       GAME_STATE.studioName = chosenName; GAME_STATE.studioHead = chosenHead;
       GAME_STATE.cash = CARRIED_OVER_CAPITAL !== null ? CARRIED_OVER_CAPITAL : 200000000;
       CARRIED_OVER_CAPITAL = null;
-      localStorage.setItem("bollywood_tycoon_v115a_init", "true");
+      localStorage.setItem("bollywood_tycoon_v116a_init", "true");
       saveState(); document.getElementById("modal-onboarding").classList.remove("active");
       document.getElementById("studio-name-display").value = chosenName;
       updateHeaderStats(); renderStudiosIntel(); showToast(`Founded ${chosenName}!`, "success"); triggerConfetti();
@@ -3169,8 +3267,8 @@
 
       const defs = [
         { type: "vfx", title: "VFX Studio", icon: "fa-wand-magic-sparkles", launchCost: 950000000, desc: "In-house CGI & visual effects pipeline. ₹0 partner cost when selected in films.", hasLogo: false },
-        { type: "music", title: "Music Distribution", icon: "fa-music", launchCost: 900000000, desc: "Distribute soundtracks in-house with custom branding and zero licensing fees.", hasLogo: true, defaultLogo: DEFAULT_MUSIC_LOGO },
-        { type: "satellite", title: "Satellite Distribution", icon: "fa-satellite-dish", launchCost: 1000000000, desc: "Own your TV broadcast rights network with custom logo upload and ₹0 fee.", hasLogo: true, defaultLogo: DEFAULT_SAT_LOGO }
+        { type: "music", title: "Music Distribution", icon: "fa-music", launchCost: 900000000, desc: "₹0 upfront rights deal — returns huge box office collection boost & stronger holds.", hasLogo: true, defaultLogo: DEFAULT_MUSIC_LOGO },
+        { type: "satellite", title: "Satellite Distribution", icon: "fa-satellite-dish", launchCost: 1000000000, desc: "₹0 upfront rights deal — returns huge box office collection boost & stronger holds.", hasLogo: true, defaultLogo: DEFAULT_SAT_LOGO }
       ];
 
       grid.innerHTML = defs.map(d => {
@@ -3547,8 +3645,8 @@
       const savedCustom = GAME_STATE.customTalent || { actors: [], directors: [], composers: [], singers: [] };
       closeSellCompanyModal(); triggerConfetti();
 
-      localStorage.removeItem("bollywood_tycoon_v115a");
-      localStorage.removeItem("bollywood_tycoon_v115a_init");
+      localStorage.removeItem("bollywood_tycoon_v116a");
+      localStorage.removeItem("bollywood_tycoon_v116a_init");
 
       GAME_STATE = {
         studioName: "Novus Film Productions", studioHead: oldHead, cash: netProceedsInHand, week: 1, reputation: 75, debt: 0,
@@ -4469,7 +4567,7 @@
         composerDeal: CURRENT_DRAFT.composerDeal ? JSON.parse(JSON.stringify(CURRENT_DRAFT.composerDeal)) : null,
         composerId: CURRENT_DRAFT.composerDeal ? CURRENT_DRAFT.composerDeal.id : null,
         singerDeals: JSON.parse(JSON.stringify(CURRENT_DRAFT.singerDeals)), talentProfitSharePct: calculateTotalProfitSharePct(),
-        songCount: CURRENT_DRAFT.songCount, cost: totalCost, inflow: totalInflow, releaseWeek, weeksRemaining: CURRENT_DRAFT.releaseWeekOffset,
+        songCount: CURRENT_DRAFT.songCount, musicRightsId: CURRENT_DRAFT.musicRightsId, satelliteRightsId: CURRENT_DRAFT.satelliteRightsId, cost: totalCost, inflow: totalInflow, releaseWeek, weeksRemaining: CURRENT_DRAFT.releaseWeekOffset,
         quality: computeQualityScore(), hype: totalHype, screens: CURRENT_DRAFT.releaseFormat === "ott_satellite" ? 0 : computeScreensFromHype(totalHype),
         archivedRecorded: false, awardsWon: []
       };
@@ -4598,7 +4696,10 @@
       const starPower = Math.max(15, film.cast.reduce((acc, c) => acc + (ALL_ACTORS.find(a => a.id === c.id)?.popularity || 10), 0) / Math.max(1, film.cast.length));
       const hypeVal = film.hype || 0, activeScreens = film.screens || computeScreensFromHype(hypeVal);
       const isCinemaBlast = hypeVal > 100;
-      const opening = Math.max(250000, Math.round((starPower * 2600000) * (activeScreens / 3500) * season.mult * clashMult * (film.quality / 85) * (hypeVal <= 0 ? 0.04 : (0.10 + ((Math.min(100, hypeVal) / 100) * 1.95)) * (isCinemaBlast ? (1 + ((hypeVal - 100) * 0.035)) : 1.0))));
+      const ownMusicBoost = (film.musicRightsId === "custom_music") ? (1.45 + (((GAME_STATE.verticals && GAME_STATE.verticals.music ? GAME_STATE.verticals.music.rating : 0) || 0) * 0.015)) : 1.0;
+      const ownSatBoost = (film.satelliteRightsId === "custom_satellite") ? (1.45 + (((GAME_STATE.verticals && GAME_STATE.verticals.satellite ? GAME_STATE.verticals.satellite.rating : 0) || 0) * 0.015)) : 1.0;
+      const ownRightsBoxOfficeMult = ownMusicBoost * ownSatBoost;
+      const opening = Math.max(250000, Math.round((starPower * 2600000) * (activeScreens / 3500) * season.mult * clashMult * (film.quality / 85) * ownRightsBoxOfficeMult * (hypeVal <= 0 ? 0.04 : (0.10 + ((Math.min(100, hypeVal) / 100) * 1.95)) * (isCinemaBlast ? (1 + ((hypeVal - 100) * 0.035)) : 1.0))));
       const share = Math.round(opening * studioNetPct);
       GAME_STATE.cash += share;
       GAME_STATE.theatreRuns.unshift({ ...film, currentWeekOfRun: 1, totalGross: opening, producerEarnings: share, weeklyHistory: [opening], activeHype: hypeVal, activeScreens, isCinemaBlast, boostTurnsRemaining: 0, archivedRecorded: false, active: true, jubilee: null });
@@ -4628,7 +4729,8 @@
         else if (publicitySurgeMult === 1.0) run.activeScreens = Math.max(0, Math.round(run.activeScreens * Math.min(1.05, Math.max(0.42, (Math.min(100, run.activeHype) / 100) * (run.quality / 80)))));
         if (run.activeScreens < 50 || run.activeHype <= 2) { run.active = false; archiveReleasedMovie(run); return; }
         const holdRatio = run.quality >= 95 ? 0.92 : (run.quality >= 90 ? 0.82 : (run.quality >= 80 ? 0.68 : (run.quality >= 70 ? 0.54 : 0.32)));
-        const thisGross = Math.max(100000, Math.round(lastColl * holdRatio * Math.min(1.2, Math.max(0.15, run.activeScreens / Math.max(1, run.screens || 1000))) * publicitySurgeMult));
+        const ownRightsHoldBoost = ((run.musicRightsId === "custom_music") ? 1.15 : 1.0) * ((run.satelliteRightsId === "custom_satellite") ? 1.15 : 1.0);
+        const thisGross = Math.max(100000, Math.round(lastColl * holdRatio * Math.min(1.2, Math.max(0.15, run.activeScreens / Math.max(1, run.screens || 1000))) * publicitySurgeMult * ownRightsHoldBoost));
         run.weeklyHistory.push(thisGross); run.totalGross += thisGross;
         const share = Math.round(thisGross * studioNetPct);
         run.producerEarnings += share; GAME_STATE.cash += share;
@@ -5327,10 +5429,10 @@
       })();
     }
 
-    function saveState() { try { localStorage.setItem("bollywood_tycoon_v115a", JSON.stringify(GAME_STATE)); } catch (e) {} }
+    function saveState() { try { localStorage.setItem("bollywood_tycoon_v116a", JSON.stringify(GAME_STATE)); } catch (e) {} }
     function loadSaveState() {
       try {
-        const raw = localStorage.getItem("bollywood_tycoon_v115a") || localStorage.getItem("bollywood_tycoon_v113h") || localStorage.getItem("bollywood_tycoon_v113g") || localStorage.getItem("bollywood_tycoon_v113f") || localStorage.getItem("bollywood_tycoon_v113e") || localStorage.getItem("bollywood_tycoon_v113d") || localStorage.getItem("bollywood_tycoon_v113a");
+        const raw = localStorage.getItem("bollywood_tycoon_v116a") || localStorage.getItem("bollywood_tycoon_v115a") || localStorage.getItem("bollywood_tycoon_v113h") || localStorage.getItem("bollywood_tycoon_v113g") || localStorage.getItem("bollywood_tycoon_v113f") || localStorage.getItem("bollywood_tycoon_v113e") || localStorage.getItem("bollywood_tycoon_v113d") || localStorage.getItem("bollywood_tycoon_v113a");
         if (raw) GAME_STATE = { ...GAME_STATE, ...JSON.parse(raw) };
       } catch (e) {}
     }
