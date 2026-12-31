@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Bollywood Cinema v1.20 — Studio Tycoon</title>
+  <title>Bollywood Cinema v1.21 — Studio Tycoon</title>
 
   <link rel="icon" type="image/jpeg" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <link rel="apple-touch-icon" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
@@ -15,7 +15,7 @@
 
   <style>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.20 — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
+       BOLLYWOOD CINEMA v1.21 — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
        ========================================================================= */
     :root {
       --bg-base: #0b0c10;
@@ -1369,6 +1369,47 @@
       }
     }
 
+
+    /* v1.21 Non-Distracting Zero-Lag Toast Pills & Polished Surfaces */
+    #toast-container {
+      pointer-events: none !important;
+      top: 52px !important;
+      right: 12px !important;
+      left: auto !important;
+      bottom: auto !important;
+      max-width: 260px !important;
+      width: auto !important;
+      z-index: 1000 !important;
+    }
+    @media (max-width: 768px) {
+      #toast-container, #toast-container.avoid-wizard-hud {
+        top: 50px !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: translateX(-50%) !important;
+        max-width: 88vw !important;
+        width: auto !important;
+      }
+    }
+    .toast-msg {
+      pointer-events: none !important;
+      padding: 5px 10px !important;
+      font-size: 0.7rem !important;
+      border-radius: 999px !important;
+      border-left-width: 3px !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10) !important;
+      gap: 5px !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .toast-msg.fade-up {
+      opacity: 0 !important;
+      transform: translateY(-6px) !important;
+    }
+
     #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
   </style>
 </head>
@@ -2053,8 +2094,8 @@
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
         <div>
-          <span class="step-badge" style="margin-bottom:4px;">Version 1.20</span>
-          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.20</h3>
+          <span class="step-badge" style="margin-bottom:4px;">Version 1.21</span>
+          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.21</h3>
         </div>
         <button class="btn-outline" style="padding:3px 8px;" onclick="closeWhatsNewModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -2064,7 +2105,7 @@
           Composers and playback singers—including custom ones you launch—now gain Melody/Vocals skill and higher market fees after hits (and drop slightly after flops), matching actors and directors.
         </li>
         <li class="whats-new-item">
-          <strong>2. Version 1.20 Save Compatibility</strong>
+          <strong>2. Version 1.21 Save Compatibility</strong>
           Fully compatible with your previous v1.16(a), v1.15(a), and v1.13 saves.
         </li>
       </ul>
@@ -2185,7 +2226,7 @@
         <h3 style="font-family:var(--font-display); color:var(--gold-bright); font-size:1.08rem;"><i class="fa-solid fa-user-plus"></i> Launch New Talent</h3>
         <button class="btn-outline" style="padding:2px 8px;" onclick="closeLaunchTalentModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <label style="font-size:0.74rem; font-weight:700; display:block; margin-bottom:4px;">Talent Role Category:</label>
+      <label style="font-size:0.74rem; font-weight:700; display:block; margin-bottom:4px;">Talent Roles (Multi-Select Allowed):</label>
       <div class="pills-flex-wrap" style="margin-bottom:12px;" id="launch-talent-role-pills">
         <button class="curved-choice-btn active" data-trole="actor" onclick="setLaunchTalentRole('actor', this)">Actor / Actress</button>
         <button class="curved-choice-btn" data-trole="director" onclick="setLaunchTalentRole('director', this)">Director</button>
@@ -2363,11 +2404,11 @@
 
   <script>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.20 — STABLE TYCOON ENGINE
+       BOLLYWOOD CINEMA v1.21 — STABLE TYCOON ENGINE
        ========================================================================= */
 
     let CARRIED_OVER_CAPITAL = null;
-    let LAUNCH_TALENT_ROLE = "actor";
+    let LAUNCH_TALENT_ROLES = new Set(["actor"]);
     let LAUNCH_TALENT_PHOTO_DATA = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
 
     let EDIT_TALENT_CTX = {
@@ -2422,8 +2463,8 @@
     function closeWhatsNewModal() {
       const m = document.getElementById("modal-whats-new");
       if (m) m.classList.remove("active");
-      localStorage.setItem("bollywood_tycoon_v120_whatsnew", "true");
-      if (!localStorage.getItem("bollywood_tycoon_v120_init")) {
+      localStorage.setItem("bollywood_tycoon_v121_whatsnew", "true");
+      if (!localStorage.getItem("bollywood_tycoon_v121_init")) {
         openOnboardingModal(null);
       }
     }
@@ -2433,9 +2474,9 @@
       if (splash && !splash.classList.contains("hidden")) {
         splash.classList.add("hidden");
         splash.style.display = "none";
-        if (!localStorage.getItem("bollywood_tycoon_v120_whatsnew")) {
+        if (!localStorage.getItem("bollywood_tycoon_v121_whatsnew")) {
           openWhatsNewModal();
-        } else if (!localStorage.getItem("bollywood_tycoon_v120_init")) {
+        } else if (!localStorage.getItem("bollywood_tycoon_v121_init")) {
           openOnboardingModal(null);
         }
       }
@@ -2849,13 +2890,13 @@
     }
 
     function openLaunchTalentModal(defaultRole) {
-      LAUNCH_TALENT_ROLE = defaultRole || "actor";
+      LAUNCH_TALENT_ROLES = new Set([defaultRole || "actor"]);
       LAUNCH_TALENT_PHOTO_DATA = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
       document.getElementById("launch-talent-name").value = "";
       document.getElementById("launch-talent-fee-lakhs").value = "3";
       document.getElementById("launch-talent-preview").src = LAUNCH_TALENT_PHOTO_DATA;
       updateLaunchTalentFeePreview();
-      document.querySelectorAll("#launch-talent-role-pills .curved-choice-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.trole === LAUNCH_TALENT_ROLE));
+      document.querySelectorAll("#launch-talent-role-pills .curved-choice-btn").forEach(btn => btn.classList.toggle("active", LAUNCH_TALENT_ROLES.has(btn.dataset.trole)));
       document.getElementById("modal-launch-talent").classList.add("active");
     }
 
@@ -2866,7 +2907,14 @@
     }
 
     function closeLaunchTalentModal() { document.getElementById("modal-launch-talent").classList.remove("active"); }
-    function setLaunchTalentRole(role, el) { LAUNCH_TALENT_ROLE = role; document.querySelectorAll("#launch-talent-role-pills .curved-choice-btn").forEach(b => b.classList.remove("active")); if (el) el.classList.add("active"); }
+    function setLaunchTalentRole(role, el) {
+      if (LAUNCH_TALENT_ROLES.has(role)) {
+        if (LAUNCH_TALENT_ROLES.size > 1) LAUNCH_TALENT_ROLES.delete(role);
+      } else {
+        LAUNCH_TALENT_ROLES.add(role);
+      }
+      document.querySelectorAll("#launch-talent-role-pills .curved-choice-btn").forEach(b => b.classList.toggle("active", LAUNCH_TALENT_ROLES.has(b.dataset.trole)));
+    }
     function handleTalentPhotoUpload(e) {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
@@ -2879,31 +2927,38 @@
       const feeLakhs = parseFloat(document.getElementById("launch-talent-fee-lakhs").value);
       if (!name) { showToast("Enter debutant name!", "error"); return; }
       if (isNaN(feeLakhs) || feeLakhs < 0) { showToast("Enter valid fee!", "error"); return; }
+      if (LAUNCH_TALENT_ROLES.size === 0) { showToast("Select at least one role!", "error"); return; }
+
       const feeInRupees = Math.round(feeLakhs * 100000);
-      const id = "custom_" + LAUNCH_TALENT_ROLE + "_" + Date.now();
+      const baseTs = Date.now();
       if (!GAME_STATE.customTalent) GAME_STATE.customTalent = { actors: [], directors: [], composers: [], singers: [] };
 
-      if (LAUNCH_TALENT_ROLE === "actor") {
-        const obj = { id, name, photo: LAUNCH_TALENT_PHOTO_DATA, popularity: 0, skill: 0, fee: feeInRupees, defaultPct: 0, tier: "Debutant", isCustom: true };
-        GAME_STATE.customTalent.actors.unshift(obj); ALL_ACTORS.unshift(obj);
-        CURRENT_DRAFT.cast.push({ id: obj.id, role: "Lead", dealFee: feeInRupees, dealPct: 0 });
-      } else if (LAUNCH_TALENT_ROLE === "director") {
-        const obj = { id, name, photo: LAUNCH_TALENT_PHOTO_DATA, skill: 0, fee: feeInRupees, defaultPct: 0, style: "Debut Filmmaker", isCustom: true };
-        GAME_STATE.customTalent.directors.unshift(obj); REAL_DIRECTORS.unshift(obj);
-        CURRENT_DRAFT.directorDeal = { id: obj.id, dealFee: feeInRupees, dealPct: 0 };
-      } else if (LAUNCH_TALENT_ROLE === "composer") {
-        const obj = { id, name, photo: LAUNCH_TALENT_PHOTO_DATA, skill: 0, fee: feeInRupees, defaultPct: 0, isCustom: true };
-        GAME_STATE.customTalent.composers.unshift(obj); REAL_COMPOSERS.unshift(obj);
-        CURRENT_DRAFT.composerDeal = { id: obj.id, dealFee: feeInRupees, dealPct: 0 };
-      } else if (LAUNCH_TALENT_ROLE === "singer") {
-        const obj = { id, name, photo: LAUNCH_TALENT_PHOTO_DATA, skill: 0, fee: feeInRupees, defaultPct: 0, isCustom: true };
-        GAME_STATE.customTalent.singers.unshift(obj); REAL_SINGERS.unshift(obj);
-        if (CURRENT_DRAFT.songCount > 0) CURRENT_DRAFT.singerDeals.push({ id: obj.id, dealFee: feeInRupees, dealPct: 0 });
-      }
+      const rolesArr = Array.from(LAUNCH_TALENT_ROLES);
+      rolesArr.forEach((role, idx) => {
+        const id = "custom_" + role + "_" + (baseTs + idx);
+        if (role === "actor") {
+          const obj = { id, name, photo: LAUNCH_TALENT_PHOTO_DATA, popularity: 0, skill: 0, fee: feeInRupees, defaultPct: 0, tier: "Debutant", isCustom: true };
+          GAME_STATE.customTalent.actors.unshift(obj); ALL_ACTORS.unshift(obj);
+          CURRENT_DRAFT.cast.push({ id: obj.id, role: "Lead", dealFee: feeInRupees, dealPct: 0 });
+        } else if (role === "director") {
+          const obj = { id, name, photo: LAUNCH_TALENT_PHOTO_DATA, skill: 0, fee: feeInRupees, defaultPct: 0, style: "Debut Filmmaker", isCustom: true };
+          GAME_STATE.customTalent.directors.unshift(obj); REAL_DIRECTORS.unshift(obj);
+          CURRENT_DRAFT.directorDeal = { id: obj.id, dealFee: feeInRupees, dealPct: 0 };
+        } else if (role === "composer") {
+          const obj = { id, name, photo: LAUNCH_TALENT_PHOTO_DATA, skill: 0, fee: feeInRupees, defaultPct: 0, isCustom: true };
+          GAME_STATE.customTalent.composers.unshift(obj); REAL_COMPOSERS.unshift(obj);
+          CURRENT_DRAFT.composerDeal = { id: obj.id, dealFee: feeInRupees, dealPct: 0 };
+        } else if (role === "singer") {
+          const obj = { id, name, photo: LAUNCH_TALENT_PHOTO_DATA, skill: 0, fee: feeInRupees, defaultPct: 0, isCustom: true };
+          GAME_STATE.customTalent.singers.unshift(obj); REAL_SINGERS.unshift(obj);
+          if (CURRENT_DRAFT.songCount > 0) CURRENT_DRAFT.singerDeals.push({ id: obj.id, dealFee: feeInRupees, dealPct: 0 });
+        }
+      });
 
       saveState(); closeLaunchTalentModal(); renderAll();
-      addTradeNews(`[${GAME_STATE.studioName}] Launched debutant ${name} (${LAUNCH_TALENT_ROLE.toUpperCase()})!`);
-      showToast(`Launched ${name}!`, "success"); triggerConfetti();
+      addTradeNews(`[${GAME_STATE.studioName}] Launched ${name} (${rolesArr.map(r => r.toUpperCase()).join(", ")})!`);
+      showToast(`Launched ${name} (${rolesArr.length} role${rolesArr.length > 1 ? 's' : ''})!`, "success");
+      triggerConfetti();
     }
 
     function openEditTalentModal(category, id) {
@@ -3032,7 +3087,7 @@
       GAME_STATE.studioName = chosenName; GAME_STATE.studioHead = chosenHead;
       GAME_STATE.cash = CARRIED_OVER_CAPITAL !== null ? CARRIED_OVER_CAPITAL : 200000000;
       CARRIED_OVER_CAPITAL = null;
-      localStorage.setItem("bollywood_tycoon_v120_init", "true");
+      localStorage.setItem("bollywood_tycoon_v121_init", "true");
       saveState(); document.getElementById("modal-onboarding").classList.remove("active");
       document.getElementById("studio-name-display").value = chosenName;
       updateHeaderStats(); renderStudiosIntel(); showToast(`Founded ${chosenName}!`, "success"); triggerConfetti();
@@ -3196,8 +3251,15 @@
           qualityBonus: Math.round(pct * 0.12)
         });
       }
-      // Sort strictly from lowest quality to highest quality
-      opts.sort((a, b) => a.qualityPct - b.qualityPct || a.cost - b.cost);
+      // Sort strictly from lowest quality to highest quality; if custom VFX reaches 100%, place it at the very bottom (top spot)
+      opts.sort((a, b) => {
+        if (a.qualityPct !== b.qualityPct) return a.qualityPct - b.qualityPct;
+        if (a.qualityPct === 100 && b.qualityPct === 100) {
+          if (a.id === "custom_vfx") return 1;
+          if (b.id === "custom_vfx") return -1;
+        }
+        return a.cost - b.cost;
+      });
       return opts;
     }
 
@@ -3705,8 +3767,8 @@
       const savedCustom = GAME_STATE.customTalent || { actors: [], directors: [], composers: [], singers: [] };
       closeSellCompanyModal(); triggerConfetti();
 
-      localStorage.removeItem("bollywood_tycoon_v120");
-      localStorage.removeItem("bollywood_tycoon_v120_init");
+      localStorage.removeItem("bollywood_tycoon_v121");
+      localStorage.removeItem("bollywood_tycoon_v121_init");
 
       GAME_STATE = {
         studioName: "Novus Film Productions", studioHead: oldHead, cash: netProceedsInHand, week: 1, reputation: 75, debt: 0,
@@ -5434,21 +5496,19 @@
       setTimeout(() => { if (toastEl.parentNode) toastEl.remove(); }, 200);
     }
 
+    let __ACTIVE_TOAST_TIMER = null;
     function showToast(msg, type = "info") {
-      syncToastHudPosition();
       const container = document.getElementById("toast-container");
-      const activeToasts = Array.from(container.children).filter(el => el.dataset.fading !== "1");
-      if (activeToasts.length >= 2) {
-        const overflowCount = activeToasts.length - 1;
-        for (let i = 0; i < overflowCount; i++) {
-          dismissToastWithFadeUp(activeToasts[i]);
-        }
-      }
+      if (!container) return;
+      if (__ACTIVE_TOAST_TIMER) clearTimeout(__ACTIVE_TOAST_TIMER);
+      container.innerHTML = "";
       const toast = document.createElement("div");
       toast.className = `toast-msg ${type}`;
       toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i> <span>${msg}</span>`;
       container.appendChild(toast);
-      setTimeout(() => dismissToastWithFadeUp(toast), 2600);
+      __ACTIVE_TOAST_TIMER = setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, 1700);
     }
 
     function formatWeeklyAmount(val) {
@@ -5510,11 +5570,39 @@
       })();
     }
 
-    function saveState() { try { localStorage.setItem("bollywood_tycoon_v120", JSON.stringify(GAME_STATE)); } catch (e) {} }
+    function saveState() {
+      try {
+        localStorage.setItem("bollywood_tycoon_v121", JSON.stringify(GAME_STATE));
+        localStorage.setItem("bollywood_tycoon_v121_init", "true");
+      } catch (e) {}
+    }
+    window.addEventListener("beforeunload", saveState);
+    window.addEventListener("pagehide", saveState);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") saveState();
+    });
     function loadSaveState() {
       try {
-        const raw = localStorage.getItem("bollywood_tycoon_v120") || localStorage.getItem("bollywood_tycoon_v117") || localStorage.getItem("bollywood_tycoon_v116a") || localStorage.getItem("bollywood_tycoon_v115a") || localStorage.getItem("bollywood_tycoon_v113h") || localStorage.getItem("bollywood_tycoon_v113g") || localStorage.getItem("bollywood_tycoon_v113f") || localStorage.getItem("bollywood_tycoon_v113e") || localStorage.getItem("bollywood_tycoon_v113d") || localStorage.getItem("bollywood_tycoon_v113a");
-        if (raw) GAME_STATE = { ...GAME_STATE, ...JSON.parse(raw) };
+        const raw = localStorage.getItem("bollywood_tycoon_v121") || localStorage.getItem("bollywood_tycoon_v120") || localStorage.getItem("bollywood_tycoon_v117") || localStorage.getItem("bollywood_tycoon_v116a") || localStorage.getItem("bollywood_tycoon_v115a") || localStorage.getItem("bollywood_tycoon_v113h") || localStorage.getItem("bollywood_tycoon_v113g") || localStorage.getItem("bollywood_tycoon_v113f") || localStorage.getItem("bollywood_tycoon_v113e") || localStorage.getItem("bollywood_tycoon_v113d") || localStorage.getItem("bollywood_tycoon_v113a");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          GAME_STATE = {
+            ...GAME_STATE,
+            ...parsed,
+            customTalent: {
+              actors: (parsed.customTalent && parsed.customTalent.actors) || [],
+              directors: (parsed.customTalent && parsed.customTalent.directors) || [],
+              composers: (parsed.customTalent && parsed.customTalent.composers) || [],
+              singers: (parsed.customTalent && parsed.customTalent.singers) || []
+            },
+            verticals: {
+              vfx: (parsed.verticals && parsed.verticals.vfx) || { owned: false, name: "", logo: "", rating: 0, invested: 0 },
+              music: (parsed.verticals && parsed.verticals.music) || { owned: false, name: "", logo: "", rating: 0, invested: 0 },
+              satellite: (parsed.verticals && parsed.verticals.satellite) || { owned: false, name: "", logo: "", rating: 0, invested: 0 }
+            }
+          };
+          localStorage.setItem("bollywood_tycoon_v121_init", "true");
+        }
       } catch (e) {}
     }
   </script>
