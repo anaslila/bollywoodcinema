@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Bollywood Cinema v1.21 — Studio Tycoon</title>
+  <title>Bollywood Cinema v1.22 — Studio Tycoon</title>
 
   <link rel="icon" type="image/jpeg" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <link rel="apple-touch-icon" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
@@ -15,7 +15,7 @@
 
   <style>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.21 — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
+       BOLLYWOOD CINEMA v1.22 — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
        ========================================================================= */
     :root {
       --bg-base: #0b0c10;
@@ -2094,8 +2094,8 @@
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
         <div>
-          <span class="step-badge" style="margin-bottom:4px;">Version 1.21</span>
-          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.21</h3>
+          <span class="step-badge" style="margin-bottom:4px;">Version 1.22</span>
+          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.22</h3>
         </div>
         <button class="btn-outline" style="padding:3px 8px;" onclick="closeWhatsNewModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -2105,7 +2105,7 @@
           Composers and playback singers—including custom ones you launch—now gain Melody/Vocals skill and higher market fees after hits (and drop slightly after flops), matching actors and directors.
         </li>
         <li class="whats-new-item">
-          <strong>2. Version 1.21 Save Compatibility</strong>
+          <strong>2. Version 1.22 Save Compatibility</strong>
           Fully compatible with your previous v1.16(a), v1.15(a), and v1.13 saves.
         </li>
       </ul>
@@ -2404,7 +2404,7 @@
 
   <script>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.21 — STABLE TYCOON ENGINE
+       BOLLYWOOD CINEMA v1.22 — STABLE TYCOON ENGINE
        ========================================================================= */
 
     let CARRIED_OVER_CAPITAL = null;
@@ -2463,8 +2463,8 @@
     function closeWhatsNewModal() {
       const m = document.getElementById("modal-whats-new");
       if (m) m.classList.remove("active");
-      localStorage.setItem("bollywood_tycoon_v121_whatsnew", "true");
-      if (!localStorage.getItem("bollywood_tycoon_v121_init")) {
+      localStorage.setItem("bollywood_tycoon_v122_whatsnew", "true");
+      if (!localStorage.getItem("bollywood_tycoon_v122_init")) {
         openOnboardingModal(null);
       }
     }
@@ -2474,9 +2474,9 @@
       if (splash && !splash.classList.contains("hidden")) {
         splash.classList.add("hidden");
         splash.style.display = "none";
-        if (!localStorage.getItem("bollywood_tycoon_v121_whatsnew")) {
+        if (!localStorage.getItem("bollywood_tycoon_v122_whatsnew")) {
           openWhatsNewModal();
-        } else if (!localStorage.getItem("bollywood_tycoon_v121_init")) {
+        } else if (!localStorage.getItem("bollywood_tycoon_v122_init")) {
           openOnboardingModal(null);
         }
       }
@@ -3087,7 +3087,7 @@
       GAME_STATE.studioName = chosenName; GAME_STATE.studioHead = chosenHead;
       GAME_STATE.cash = CARRIED_OVER_CAPITAL !== null ? CARRIED_OVER_CAPITAL : 200000000;
       CARRIED_OVER_CAPITAL = null;
-      localStorage.setItem("bollywood_tycoon_v121_init", "true");
+      localStorage.setItem("bollywood_tycoon_v122_init", "true");
       saveState(); document.getElementById("modal-onboarding").classList.remove("active");
       document.getElementById("studio-name-display").value = chosenName;
       updateHeaderStats(); renderStudiosIntel(); showToast(`Founded ${chosenName}!`, "success"); triggerConfetti();
@@ -3767,8 +3767,8 @@
       const savedCustom = GAME_STATE.customTalent || { actors: [], directors: [], composers: [], singers: [] };
       closeSellCompanyModal(); triggerConfetti();
 
-      localStorage.removeItem("bollywood_tycoon_v121");
-      localStorage.removeItem("bollywood_tycoon_v121_init");
+      localStorage.removeItem("bollywood_tycoon_v122");
+      localStorage.removeItem("bollywood_tycoon_v122_init");
 
       GAME_STATE = {
         studioName: "Novus Film Productions", studioHead: oldHead, cash: netProceedsInHand, week: 1, reputation: 75, debt: 0,
@@ -5570,10 +5570,75 @@
       })();
     }
 
+    let __SAVE_REV = 0;
+
+    function computeMovieCount(state) {
+      if (!state) return 0;
+      const rel = (state.releasedMovies || []).length;
+      const runs = (state.theatreRuns || []).length;
+      const act = (state.activeProductions || []).length;
+      return rel + runs + act;
+    }
+
+    function writeIndexedDbBackup(payloadStr) {
+      try {
+        if (!("indexedDB" in window)) return;
+        const req = indexedDB.open("NovusBollywoodCinemaDB", 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains("saves")) db.createObjectStore("saves");
+        };
+        req.onsuccess = () => {
+          const db = req.result;
+          const tx = db.transaction("saves", "readwrite");
+          tx.objectStore("saves").put(payloadStr, "latest_state");
+        };
+      } catch (e) {}
+    }
+
+    function buildCompactFallbackState(state) {
+      const clone = JSON.parse(JSON.stringify(state));
+      // Keep recent 40 news items & strip oversized inline base64 images only if quota fails
+      if (Array.isArray(clone.newsArchive) && clone.newsArchive.length > 40) {
+        clone.newsArchive = clone.newsArchive.slice(0, 40);
+      }
+      const stripDataUrl = (obj, key) => {
+        if (obj && typeof obj[key] === "string" && obj[key].startsWith("data:image/")) {
+          obj[key] = "";
+        }
+      };
+      if (clone.customTalent) {
+        ["actors", "directors", "composers", "singers"].forEach(k => {
+          (clone.customTalent[k] || []).forEach(t => stripDataUrl(t, "photo"));
+        });
+      }
+      if (clone.verticals) {
+        ["vfx", "music", "satellite"].forEach(k => {
+          if (clone.verticals[k]) stripDataUrl(clone.verticals[k], "logo");
+        });
+      }
+      (clone.activeProductions || []).forEach(m => stripDataUrl(m, "posterUrl"));
+      (clone.theatreRuns || []).forEach(m => stripDataUrl(m, "posterUrl"));
+      (clone.releasedMovies || []).forEach(m => stripDataUrl(m, "posterUrl"));
+      return clone;
+    }
+
     function saveState() {
       try {
-        localStorage.setItem("bollywood_tycoon_v121", JSON.stringify(GAME_STATE));
-        localStorage.setItem("bollywood_tycoon_v121_init", "true");
+        __SAVE_REV = Math.max(__SAVE_REV + 1, Number(GAME_STATE._saveRev || 0) + 1);
+        GAME_STATE._saveRev = __SAVE_REV;
+        GAME_STATE._savedAt = Date.now();
+        const serialized = JSON.stringify(GAME_STATE);
+        try {
+          localStorage.setItem("bollywood_tycoon_v122", serialized);
+          localStorage.setItem("bollywood_tycoon_v122_backup", serialized);
+        } catch (quotaErr) {
+          const compact = JSON.stringify(buildCompactFallbackState(GAME_STATE));
+          localStorage.setItem("bollywood_tycoon_v122", compact);
+          localStorage.setItem("bollywood_tycoon_v122_backup", compact);
+        }
+        localStorage.setItem("bollywood_tycoon_v122_init", "true");
+        writeIndexedDbBackup(serialized);
       } catch (e) {}
     }
     window.addEventListener("beforeunload", saveState);
@@ -5581,27 +5646,93 @@
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") saveState();
     });
+    function applyParsedSaveState(parsed) {
+      if (!parsed || typeof parsed !== "object") return;
+      __SAVE_REV = Math.max(__SAVE_REV, Number(parsed._saveRev || 0));
+      GAME_STATE = {
+        ...GAME_STATE,
+        ...parsed,
+        customTalent: {
+          actors: (parsed.customTalent && parsed.customTalent.actors) || [],
+          directors: (parsed.customTalent && parsed.customTalent.directors) || [],
+          composers: (parsed.customTalent && parsed.customTalent.composers) || [],
+          singers: (parsed.customTalent && parsed.customTalent.singers) || []
+        },
+        verticals: {
+          vfx: (parsed.verticals && parsed.verticals.vfx) || { owned: false, name: "", logo: "", rating: 0, invested: 0 },
+          music: (parsed.verticals && parsed.verticals.music) || { owned: false, name: "", logo: "", rating: 0, invested: 0 },
+          satellite: (parsed.verticals && parsed.verticals.satellite) || { owned: false, name: "", logo: "", rating: 0, invested: 0 }
+        }
+      };
+      localStorage.setItem("bollywood_tycoon_v122_init", "true");
+    }
+
     function loadSaveState() {
       try {
-        const raw = localStorage.getItem("bollywood_tycoon_v121") || localStorage.getItem("bollywood_tycoon_v120") || localStorage.getItem("bollywood_tycoon_v117") || localStorage.getItem("bollywood_tycoon_v116a") || localStorage.getItem("bollywood_tycoon_v115a") || localStorage.getItem("bollywood_tycoon_v113h") || localStorage.getItem("bollywood_tycoon_v113g") || localStorage.getItem("bollywood_tycoon_v113f") || localStorage.getItem("bollywood_tycoon_v113e") || localStorage.getItem("bollywood_tycoon_v113d") || localStorage.getItem("bollywood_tycoon_v113a");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          GAME_STATE = {
-            ...GAME_STATE,
-            ...parsed,
-            customTalent: {
-              actors: (parsed.customTalent && parsed.customTalent.actors) || [],
-              directors: (parsed.customTalent && parsed.customTalent.directors) || [],
-              composers: (parsed.customTalent && parsed.customTalent.composers) || [],
-              singers: (parsed.customTalent && parsed.customTalent.singers) || []
-            },
-            verticals: {
-              vfx: (parsed.verticals && parsed.verticals.vfx) || { owned: false, name: "", logo: "", rating: 0, invested: 0 },
-              music: (parsed.verticals && parsed.verticals.music) || { owned: false, name: "", logo: "", rating: 0, invested: 0 },
-              satellite: (parsed.verticals && parsed.verticals.satellite) || { owned: false, name: "", logo: "", rating: 0, invested: 0 }
+        const keys = [
+          "bollywood_tycoon_v122",
+          "bollywood_tycoon_v122_backup",
+          "bollywood_tycoon_v121",
+          "bollywood_tycoon_v120",
+          "bollywood_tycoon_v117",
+          "bollywood_tycoon_v116a",
+          "bollywood_tycoon_v115a",
+          "bollywood_tycoon_v113h",
+          "bollywood_tycoon_v113g",
+          "bollywood_tycoon_v113f",
+          "bollywood_tycoon_v113e",
+          "bollywood_tycoon_v113d",
+          "bollywood_tycoon_v113a"
+        ];
+        let bestParsed = null;
+        let bestScore = -1;
+        keys.forEach((k, idx) => {
+          const raw = localStorage.getItem(k);
+          if (!raw) return;
+          try {
+            const p = JSON.parse(raw);
+            if (!p || typeof p !== "object") return;
+            const rev = Number(p._saveRev || 0);
+            const savedAt = Number(p._savedAt || 0);
+            const movies = computeMovieCount(p);
+            const score = (rev * 1e12) + savedAt + (movies * 1000) + (keys.length - idx);
+            if (score > bestScore) {
+              bestScore = score;
+              bestParsed = p;
             }
+          } catch (err) {}
+        });
+        if (bestParsed) {
+          applyParsedSaveState(bestParsed);
+        }
+
+        // Also check IndexedDB asynchronously in case localStorage was evicted/truncated
+        if ("indexedDB" in window) {
+          const req = indexedDB.open("NovusBollywoodCinemaDB", 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains("saves")) db.createObjectStore("saves");
           };
-          localStorage.setItem("bollywood_tycoon_v121_init", "true");
+          req.onsuccess = () => {
+            const db = req.result;
+            const tx = db.transaction("saves", "readonly");
+            const getReq = tx.objectStore("saves").get("latest_state");
+            getReq.onsuccess = () => {
+              if (!getReq.result) return;
+              try {
+                const idbState = JSON.parse(getReq.result);
+                const idbRev = Number(idbState._saveRev || 0);
+                const idbTime = Number(idbState._savedAt || 0);
+                const curRev = Number(GAME_STATE._saveRev || 0);
+                const curTime = Number(GAME_STATE._savedAt || 0);
+                if (idbRev > curRev || (idbRev === curRev && idbTime > curTime)) {
+                  applyParsedSaveState(idbState);
+                  mergeCustomTalentIntoRosters();
+                  renderAll();
+                }
+              } catch (e) {}
+            };
+          };
         }
       } catch (e) {}
     }
