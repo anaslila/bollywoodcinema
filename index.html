@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Bollywood Cinema v1.13(g) — Studio Tycoon</title>
+  <title>Bollywood Cinema v1.15(a) — Studio Tycoon</title>
 
   <link rel="icon" type="image/jpeg" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <link rel="apple-touch-icon" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
@@ -15,7 +15,7 @@
 
   <style>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.13(g) — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
+       BOLLYWOOD CINEMA v1.15(a) — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
        ========================================================================= */
     :root {
       --bg-base: #0b0c10;
@@ -1108,6 +1108,114 @@
     }
     .input-field:focus { border-color: var(--gold-primary); }
 
+
+    /* v1.13(h) Refined Light-First Surfaces, Motion & Verticals */
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-view.active {
+      display: block;
+      animation: tabFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card {
+      transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover {
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] .card:hover {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+    }
+    .verticals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .vertical-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-color-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .vertical-card.owned {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 114, 0.06);
+    }
+    .vertical-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .vertical-logo-preview {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: contain;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .vertical-icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--gold-gradient);
+      color: #101114;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .vertical-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-surface-elevated);
+      overflow: hidden;
+      border: 1px solid var(--border-color-subtle);
+    }
+    .vertical-progress-fill {
+      height: 100%;
+      background: var(--gold-gradient);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .vertical-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color-subtle);
+      border-radius: 10px;
+      padding: 8px 6px;
+    }
+    .vertical-stat-lbl {
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .vertical-stat-val {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-top: 2px;
+    }
+    .vertical-invest-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
   </style>
 </head>
@@ -1157,6 +1265,7 @@
       <button class="tab-btn" data-tab="tab-new-movie"><i class="fa-solid fa-clapperboard"></i> New Movie</button>
       <button class="tab-btn" data-tab="tab-theatre-runs"><i class="fa-solid fa-film"></i> In Theatres</button>
       <button class="tab-btn" data-tab="tab-studios"><i class="fa-solid fa-building"></i> Studios</button>
+      <button class="tab-btn" data-tab="tab-verticals"><i class="fa-solid fa-cubes"></i> Verticals</button>
       <button class="tab-btn" data-tab="tab-franchises"><i class="fa-solid fa-sitemap"></i> Franchises</button>
       <button class="tab-btn" data-tab="tab-releases"><i class="fa-solid fa-compact-disc"></i> Filmography</button>
       <button class="tab-btn" data-tab="tab-stars"><i class="fa-solid fa-users-viewfinder"></i> Talent Pool</button>
@@ -1179,8 +1288,8 @@
       <button class="dock-btn" data-dock-tab="tab-theatre-runs" onclick="switchTab('tab-theatre-runs')">
         <i class="fa-solid fa-film"></i><span>Box Office</span>
       </button>
-      <button class="dock-btn" data-dock-tab="tab-studios" onclick="switchTab('tab-studios')">
-        <i class="fa-solid fa-building"></i><span>Studios</span>
+      <button class="dock-btn" data-dock-tab="tab-finances" onclick="switchTab('tab-finances')">
+        <i class="fa-solid fa-building-columns"></i><span>Finance</span>
       </button>
     </div>
   </div>
@@ -1319,13 +1428,7 @@
           </div>
 
           <label style="font-size:0.76rem; font-weight:700; margin-bottom:6px; display:block;">VFX & CGI Partner Studio:</label>
-          <div class="pills-flex-wrap" style="margin-bottom:14px;" id="vfx-quality-pills">
-            <button class="curved-choice-btn active" data-vfx="none" onclick="setVfxQuality('none', this)">No Heavy VFX (₹20L)</button>
-            <button class="curved-choice-btn" data-vfx="primefocus" onclick="setVfxQuality('primefocus', this)">Prime Focus (₹6Cr)</button>
-            <button class="curved-choice-btn" data-vfx="nyvfx" onclick="setVfxQuality('nyvfx', this)">NY VFXwaala (₹15Cr)</button>
-            <button class="curved-choice-btn" data-vfx="redchillies" onclick="setVfxQuality('redchillies', this)">Red Chillies VFX (₹35Cr)</button>
-            <button class="curved-choice-btn" data-vfx="dneg" onclick="setVfxQuality('dneg', this)">DNEG / Weta FX (₹65Cr)</button>
-          </div>
+          <div class="pills-flex-wrap" style="margin-bottom:14px;" id="vfx-quality-pills"></div>
 
           <label style="font-size:0.76rem; font-weight:700; margin-bottom:6px; display:block;">Release Format:</label>
           <div class="pills-flex-wrap" style="margin-bottom:14px;" id="release-format-pills">
@@ -1775,6 +1878,21 @@
       </div>
     </section>
 
+
+    <!-- 9. VERTICALS TAB (VFX STUDIO, MUSIC DISTRIBUTION, SATELLITE DISTRIBUTION) -->
+    <section id="tab-verticals" class="tab-view">
+      <div class="card">
+        <div class="card-title">
+          <span><i class="fa-solid fa-cubes"></i> Studio Verticals &amp; Distribution Empire</span>
+          <span class="step-badge" style="margin:0;">In-House Subsidiaries</span>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+          Build and grow your own in-house VFX Studio, Music Distribution label, and Satellite Distribution network. Using your own vertical in movie production carries ₹0 partner fee. Investing ₹100 Cr increases its quality/rating by +1% (starting from 0).
+        </p>
+        <div class="verticals-grid" id="verticals-manager-grid"></div>
+      </div>
+    </section>
+
   </main>
 
   <!-- MODAL: WHAT'S NEW -->
@@ -1782,23 +1900,23 @@
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
         <div>
-          <span class="step-badge" style="margin-bottom:4px;">Version 1.13 (g)</span>
-          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.13(g)</h3>
+          <span class="step-badge" style="margin-bottom:4px;">Version 1.15 (a)</span>
+          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.15(a)</h3>
         </div>
         <button class="btn-outline" style="padding:3px 8px;" onclick="closeWhatsNewModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <ul class="whats-new-list">
         <li class="whats-new-item">
-          <strong>1. Full Franchise Template Auto-Load</strong>
-          Selecting an existing franchise now restores the last used title, runtime, script quality, set scale, VFX, release format, genre, poster, locations, cast, director, composer, lyrics, songs, rights & promos. Actor fees update automatically if the last franchise film was a hit or above.
+          <strong>1. VFX Sorted by Quality + % Badge</strong>
+          While creating a movie, VFX studios are sorted from lowest quality (0%) to highest (100%) with a clear quality percentage badge next to each price.
         </li>
         <li class="whats-new-item">
-          <strong>2. Full Star Cast in Movie Dossiers (Pre & Post Release)</strong>
-          Tap any upcoming, live, or archived movie tile to view its complete star cast list with Lead & Supporting roles.
+          <strong>2. Matching Golden Icons for Verticals</strong>
+          Music Distribution and Satellite Distribution now use the same crisp golden icon badge style as VFX Studio until you upload a custom logo.
         </li>
         <li class="whats-new-item">
-          <strong>3. Exact Studio Sale Carryover (v1.13g Fix)</strong>
-          Selling your studio now carries over the exact net accepted buyout price (after debt) to your new studio without enforcing a ₹5 Cr minimum floor.
+          <strong>3. Version 1.15(a) Save Compatibility</strong>
+          Fully compatible with your previous v1.13 saves, keeping Light Mode as the default theme.
         </li>
       </ul>
       <button class="btn-gold" style="width:100%; justify-content:center; padding:10px;" onclick="closeWhatsNewModal()">
@@ -2096,7 +2214,7 @@
 
   <script>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.13(g) — STABLE TYCOON ENGINE
+       BOLLYWOOD CINEMA v1.15(a) — STABLE TYCOON ENGINE
        ========================================================================= */
 
     let CARRIED_OVER_CAPITAL = null;
@@ -2155,8 +2273,8 @@
     function closeWhatsNewModal() {
       const m = document.getElementById("modal-whats-new");
       if (m) m.classList.remove("active");
-      localStorage.setItem("bollywood_tycoon_v113g_whatsnew", "true");
-      if (!localStorage.getItem("bollywood_tycoon_v113g_init")) {
+      localStorage.setItem("bollywood_tycoon_v115a_whatsnew", "true");
+      if (!localStorage.getItem("bollywood_tycoon_v115a_init")) {
         openOnboardingModal(null);
       }
     }
@@ -2166,9 +2284,9 @@
       if (splash && !splash.classList.contains("hidden")) {
         splash.classList.add("hidden");
         splash.style.display = "none";
-        if (!localStorage.getItem("bollywood_tycoon_v113g_whatsnew")) {
+        if (!localStorage.getItem("bollywood_tycoon_v115a_whatsnew")) {
           openWhatsNewModal();
-        } else if (!localStorage.getItem("bollywood_tycoon_v113g_init")) {
+        } else if (!localStorage.getItem("bollywood_tycoon_v115a_init")) {
           openOnboardingModal(null);
         }
       }
@@ -2415,7 +2533,12 @@
       theatreRuns: [],
       releasedMovies: [],
       franchises: [],
-      customTalent: { actors: [], directors: [], composers: [], singers: [] }
+      customTalent: { actors: [], directors: [], composers: [], singers: [] },
+      verticals: {
+        vfx: { owned: false, name: "", logo: "", rating: 0, invested: 0 },
+        music: { owned: false, name: "", logo: "", rating: 0, invested: 0 },
+        satellite: { owned: false, name: "", logo: "", rating: 0, invested: 0 }
+      }
     };
 
     let CURRENT_WIZARD_STEP = 1;
@@ -2751,7 +2874,7 @@
       GAME_STATE.studioName = chosenName; GAME_STATE.studioHead = chosenHead;
       GAME_STATE.cash = CARRIED_OVER_CAPITAL !== null ? CARRIED_OVER_CAPITAL : 200000000;
       CARRIED_OVER_CAPITAL = null;
-      localStorage.setItem("bollywood_tycoon_v113g_init", "true");
+      localStorage.setItem("bollywood_tycoon_v115a_init", "true");
       saveState(); document.getElementById("modal-onboarding").classList.remove("active");
       document.getElementById("studio-name-display").value = chosenName;
       updateHeaderStats(); renderStudiosIntel(); showToast(`Founded ${chosenName}!`, "success"); triggerConfetti();
@@ -2876,11 +2999,264 @@
       window.scrollTo({ top: 90, behavior: 'smooth' });
     }
 
+
+    const DEFAULT_MUSIC_LOGO = "https://cdn-icons-png.flaticon.com/512/727/727245.png";
+    const DEFAULT_SAT_LOGO = "https://cdn-icons-png.flaticon.com/512/3163/3163478.png";
+
+    function ensureVerticalsState() {
+      if (!GAME_STATE.verticals) {
+        GAME_STATE.verticals = {
+          vfx: { owned: false, name: "", logo: "", rating: 0, invested: 0 },
+          music: { owned: false, name: "", logo: "", rating: 0, invested: 0 },
+          satellite: { owned: false, name: "", logo: "", rating: 0, invested: 0 }
+        };
+      }
+      ["vfx", "music", "satellite"].forEach(k => {
+        if (!GAME_STATE.verticals[k]) {
+          GAME_STATE.verticals[k] = { owned: false, name: "", logo: "", rating: 0, invested: 0 };
+        }
+      });
+    }
+
+    function getAvailableVfxOptions() {
+      ensureVerticalsState();
+      const opts = [
+        { id: "none", name: "No Heavy VFX", cost: 2000000, qualityPct: 0, qualityBonus: 0 },
+        { id: "primefocus", name: "Prime Focus", cost: 60000000, qualityPct: 25, qualityBonus: 2 },
+        { id: "nyvfx", name: "NY VFXwaala", cost: 150000000, qualityPct: 50, qualityBonus: 4 },
+        { id: "redchillies", name: "Red Chillies VFX", cost: 350000000, qualityPct: 75, qualityBonus: 6 },
+        { id: "dneg", name: "DNEG / Weta FX", cost: 650000000, qualityPct: 100, qualityBonus: 8 }
+      ];
+      if (GAME_STATE.verticals.vfx.owned) {
+        const v = GAME_STATE.verticals.vfx;
+        const pct = Math.min(100, Math.max(0, v.rating || 0));
+        opts.push({
+          id: "custom_vfx",
+          name: v.name || "Custom VFX",
+          cost: 0,
+          qualityPct: pct,
+          qualityBonus: Math.round(pct * 0.12)
+        });
+      }
+      // Sort strictly from lowest quality to highest quality
+      opts.sort((a, b) => a.qualityPct - b.qualityPct || a.cost - b.cost);
+      return opts;
+    }
+
+    function renderVfxPills() {
+      const wrap = document.getElementById("vfx-quality-pills");
+      if (!wrap) return;
+      const opts = getAvailableVfxOptions();
+      wrap.innerHTML = opts.map(o => {
+        const feeLbl = o.cost === 0 ? "₹0" : formatINR(o.cost);
+        const isActive = CURRENT_DRAFT.vfxQuality === o.id;
+        return `<button class="curved-choice-btn ${isActive ? 'active' : ''}" data-vfx="${o.id}" onclick="setVfxQuality('${o.id}', this)">${o.name} (${feeLbl}) <span style="font-size:0.65rem; font-weight:800; opacity:0.85; padding:1px 5px; border-radius:999px; background:rgba(0,0,0,0.08);">${o.qualityPct}%</span></button>`;
+      }).join('');
+    }
+
+    function getAllMusicLabels() {
+      ensureVerticalsState();
+      const list = [...MUSIC_LABELS];
+      if (GAME_STATE.verticals.music.owned) {
+        const m = GAME_STATE.verticals.music;
+        list.push({
+          id: "custom_music",
+          name: m.name || "Music Distribution",
+          logo: m.logo || DEFAULT_MUSIC_LOGO,
+          baseAdvance: 0,
+          isOwnedVertical: true
+        });
+      }
+      return list;
+    }
+
+    function getAllSatelliteChannels() {
+      ensureVerticalsState();
+      const list = [...SATELLITE_CHANNELS];
+      if (GAME_STATE.verticals.satellite.owned) {
+        const s = GAME_STATE.verticals.satellite;
+        list.push({
+          id: "custom_satellite",
+          name: s.name || "Satellite Distribution",
+          logo: s.logo || DEFAULT_SAT_LOGO,
+          baseAdvance: 0,
+          mult: 1.0,
+          isOwnedVertical: true
+        });
+      }
+      return list;
+    }
+
+    function handleVerticalLogoUpload(type, event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        if (GAME_STATE.verticals[type] && GAME_STATE.verticals[type].owned) {
+          GAME_STATE.verticals[type].logo = dataUrl;
+          saveState();
+          renderVerticalsTab();
+          renderBrandRights();
+          showToast("Logo updated!", "success");
+        } else {
+          window["__pending_vertical_logo_" + type] = dataUrl;
+          renderVerticalsTab();
+          showToast("Custom logo ready!", "success");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function launchVertical(type) {
+      ensureVerticalsState();
+      const cfg = {
+        vfx: { label: "VFX Studio", launchCost: 950000000 },
+        music: { label: "Music Distribution", launchCost: 900000000 },
+        satellite: { label: "Satellite Distribution", launchCost: 1000000000 }
+      }[type];
+      if (!cfg) return;
+      const nameInput = document.getElementById("v-launch-name-" + type);
+      const name = (nameInput ? nameInput.value : "").trim();
+      if (!name) { showToast(`Enter a name for your ${cfg.label}!`, "error"); return; }
+      if (GAME_STATE.cash < cfg.launchCost) {
+        showToast(`Need ${formatINR(cfg.launchCost - GAME_STATE.cash)} more to launch ${cfg.label}!`, "error");
+        return;
+      }
+      GAME_STATE.cash -= cfg.launchCost;
+      const pendingLogo = window["__pending_vertical_logo_" + type] || (type === "music" ? DEFAULT_MUSIC_LOGO : (type === "satellite" ? DEFAULT_SAT_LOGO : ""));
+      GAME_STATE.verticals[type] = {
+        owned: true,
+        name: name,
+        logo: pendingLogo,
+        rating: 0,
+        invested: cfg.launchCost
+      };
+      addTradeNews(`[${GAME_STATE.studioName}] Launched ${cfg.label} "${name}"!`);
+      saveState();
+      renderAll();
+      showToast(`${name} launched at 0% quality!`, "success");
+      triggerConfetti();
+    }
+
+    function investInVertical(type, amountRupees) {
+      ensureVerticalsState();
+      const v = GAME_STATE.verticals[type];
+      if (!v || !v.owned) return;
+      if (GAME_STATE.cash < amountRupees) {
+        showToast(`Need ${formatINR(amountRupees - GAME_STATE.cash)} more!`, "error");
+        return;
+      }
+      GAME_STATE.cash -= amountRupees;
+      v.invested = (v.invested || 0) + amountRupees;
+      const prevRating = v.rating || 0;
+      const newRating = Math.min(100, Math.floor((v.invested - 950000000) / 1000000000));
+      const baseCost = type === "vfx" ? 950000000 : (type === "music" ? 900000000 : 1000000000);
+      v.rating = Math.min(100, Math.max(0, Math.floor((v.invested - baseCost) / 1000000000)));
+      saveState();
+      renderAll();
+      if (v.rating > prevRating) {
+        showToast(`${v.name} rating increased to ${v.rating}%!`, "success");
+      } else {
+        showToast(`Invested ${formatINR(amountRupees)} in ${v.name}. Next +1% at ${formatINR(baseCost + ((v.rating + 1) * 1000000000))} total.`, "info");
+      }
+    }
+
+    function renderVerticalsTab() {
+      const grid = document.getElementById("verticals-manager-grid");
+      if (!grid) return;
+      ensureVerticalsState();
+
+      const defs = [
+        { type: "vfx", title: "VFX Studio", icon: "fa-wand-magic-sparkles", launchCost: 950000000, desc: "In-house CGI & visual effects pipeline. ₹0 partner cost when selected in films.", hasLogo: false },
+        { type: "music", title: "Music Distribution", icon: "fa-music", launchCost: 900000000, desc: "Distribute soundtracks in-house with custom branding and zero licensing fees.", hasLogo: true, defaultLogo: DEFAULT_MUSIC_LOGO },
+        { type: "satellite", title: "Satellite Distribution", icon: "fa-satellite-dish", launchCost: 1000000000, desc: "Own your TV broadcast rights network with custom logo upload and ₹0 fee.", hasLogo: true, defaultLogo: DEFAULT_SAT_LOGO }
+      ];
+
+      grid.innerHTML = defs.map(d => {
+        const v = GAME_STATE.verticals[d.type];
+        if (!v.owned) {
+          const previewLogo = window["__pending_vertical_logo_" + d.type] || d.defaultLogo || "";
+          return `
+            <div class="vertical-card">
+              <div class="vertical-header">
+                ${d.hasLogo && window["__pending_vertical_logo_" + d.type]
+                  ? `<img id="v-logo-preview-${d.type}" src="${window["__pending_vertical_logo_" + d.type]}" class="vertical-logo-preview" alt="${d.title}">`
+                  : `<div class="vertical-icon-badge"><i class="fa-solid ${d.icon}"></i></div>`
+                }
+                <div style="flex:1; min-width:0;">
+                  <div style="font-weight:800; font-size:0.95rem; color:var(--gold-bright);">${d.title}</div>
+                  <div style="font-size:0.7rem; color:var(--text-muted);">Launch Cost: <strong style="color:var(--danger);">${formatINR(d.launchCost)}</strong> • Starts at 0%</div>
+                </div>
+              </div>
+              <p style="font-size:0.74rem; color:var(--text-muted); line-height:1.4;">${d.desc}</p>
+              <input type="text" id="v-launch-name-${d.type}" class="input-field" placeholder="Enter custom ${d.title} name..." style="margin-bottom:4px;">
+              ${d.hasLogo ? `
+                <div>
+                  <input type="file" id="v-logo-file-${d.type}" accept="image/*" style="display:none;" onchange="handleVerticalLogoUpload('${d.type}', event)">
+                  <button class="btn-outline" style="font-size:0.72rem; width:100%; justify-content:center;" onclick="document.getElementById('v-logo-file-${d.type}').click()">
+                    <i class="fa-solid fa-upload"></i> Upload Custom Logo
+                  </button>
+                </div>
+              ` : ''}
+              <button class="btn-gold" style="width:100%; justify-content:center; padding:9px;" onclick="launchVertical('${d.type}')">
+                <i class="fa-solid fa-rocket"></i> Launch (${formatINR(d.launchCost)})
+              </button>
+            </div>
+          `;
+        }
+
+        const totalInv = v.invested || d.launchCost;
+        const progressPct = Math.min(100, Math.round((((totalInv - d.launchCost) % 1000000000) / 1000000000) * 100));
+        return `
+          <div class="vertical-card owned">
+            <div class="vertical-header">
+              ${d.hasLogo && v.logo && !v.logo.includes("flaticon.com")
+                ? `<img src="${v.logo}" class="vertical-logo-preview" alt="${v.name}">`
+                : `<div class="vertical-icon-badge"><i class="fa-solid ${d.icon}"></i></div>`
+              }
+              <div style="flex:1; min-width:0;">
+                <div style="font-weight:800; font-size:0.96rem; color:var(--gold-bright); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${v.name}</div>
+                <div style="font-size:0.7rem; color:var(--text-muted);">${d.title} • Active</div>
+              </div>
+            </div>
+            <div class="vertical-stat-row">
+              <div><div class="vertical-stat-lbl">Quality</div><div class="vertical-stat-val">${v.rating || 0}%</div></div>
+              <div><div class="vertical-stat-lbl">Invested</div><div class="vertical-stat-val" style="color:var(--text-main);">${formatINR(totalInv)}</div></div>
+              <div><div class="vertical-stat-lbl">Film Fee</div><div class="vertical-stat-val" style="color:var(--success);">₹0</div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.66rem; color:var(--text-muted); margin-bottom:4px;">
+                <span>Progress to ${(v.rating || 0) + 1}%</span>
+                <span>${progressPct}%</span>
+              </div>
+              <div class="vertical-progress-track"><div class="vertical-progress-fill" style="width:${progressPct}%;"></div></div>
+            </div>
+            ${d.hasLogo ? `
+              <div>
+                <input type="file" id="v-logo-file-${d.type}" accept="image/*" style="display:none;" onchange="handleVerticalLogoUpload('${d.type}', event)">
+                <button class="btn-outline" style="font-size:0.7rem; width:100%; justify-content:center;" onclick="document.getElementById('v-logo-file-${d.type}').click()">
+                  <i class="fa-solid fa-camera"></i> Change Logo
+                </button>
+              </div>
+            ` : ''}
+            <div class="vertical-invest-row">
+              <button class="btn-outline" style="flex:1; justify-content:center; font-size:0.72rem;" onclick="investInVertical('${d.type}', 250000000)">+₹25 Cr</button>
+              <button class="btn-outline" style="flex:1; justify-content:center; font-size:0.72rem;" onclick="investInVertical('${d.type}', 500000000)">+₹50 Cr</button>
+              <button class="btn-gold" style="flex:1; justify-content:center; font-size:0.72rem;" onclick="investInVertical('${d.type}', 1000000000)">+₹100 Cr (+1%)</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderAll() {
       updateHeaderStats();
       renderRecordsCabinet();
       renderDashboardActiveProductions();
       renderPresetPosters();
+      renderVfxPills();
+      renderVerticalsTab();
       renderActorTiles();
       renderDirectorTiles();
       renderLocationsTiles();
@@ -3024,9 +3400,9 @@
       AUCTION_DONE[type] = true;
       updateAuctionButtonStates();
 
-      let tickerId = "ticker-music", list = MUSIC_LABELS, calcFn = calculateMusicAdvance, setterFn = (id) => { CURRENT_DRAFT.musicRightsId = id; };
+      let tickerId = "ticker-music", list = getAllMusicLabels().filter(x => !x.isOwnedVertical), calcFn = calculateMusicAdvance, setterFn = (id) => { CURRENT_DRAFT.musicRightsId = id; };
       if (type === "ott") { tickerId = "ticker-ott"; list = OTT_PLATFORMS; calcFn = calculateOttAdvance; setterFn = (id) => { CURRENT_DRAFT.ottRightsId = id; }; }
-      else if (type === "satellite") { tickerId = "ticker-satellite"; list = SATELLITE_CHANNELS; calcFn = calculateSatelliteAdvance; setterFn = (id) => { CURRENT_DRAFT.satelliteRightsId = id; }; }
+      else if (type === "satellite") { tickerId = "ticker-satellite"; list = getAllSatelliteChannels().filter(x => !x.isOwnedVertical); calcFn = calculateSatelliteAdvance; setterFn = (id) => { CURRENT_DRAFT.satelliteRightsId = id; }; }
 
       const ticker = document.getElementById(tickerId);
       if (ticker) ticker.innerHTML = "";
@@ -3171,8 +3547,8 @@
       const savedCustom = GAME_STATE.customTalent || { actors: [], directors: [], composers: [], singers: [] };
       closeSellCompanyModal(); triggerConfetti();
 
-      localStorage.removeItem("bollywood_tycoon_v113g");
-      localStorage.removeItem("bollywood_tycoon_v113g_init");
+      localStorage.removeItem("bollywood_tycoon_v115a");
+      localStorage.removeItem("bollywood_tycoon_v115a_init");
 
       GAME_STATE = {
         studioName: "Novus Film Productions", studioHead: oldHead, cash: netProceedsInHand, week: 1, reputation: 75, debt: 0,
@@ -3735,7 +4111,7 @@
       const isFlopFran = fran && fran.films > 0 && fran.lastStatus === "flop";
 
       if (CURRENT_DRAFT.songCount > 0) {
-        document.getElementById("music-rights-grid").innerHTML = MUSIC_LABELS.map(lbl => `
+        document.getElementById("music-rights-grid").innerHTML = getAllMusicLabels().map(lbl => `
           <div class="brand-card ${CURRENT_DRAFT.musicRightsId === lbl.id ? 'selected' : ''}" onclick="selectMusicRights('${lbl.id}')">
             <img src="${lbl.logo}" class="brand-logo-img" alt="${lbl.name}">
             <div class="brand-name">${lbl.name}</div>
@@ -3754,7 +4130,7 @@
           </div>
         `).join('');
       }
-      document.getElementById("satellite-rights-grid").innerHTML = SATELLITE_CHANNELS.map(ch => `
+      document.getElementById("satellite-rights-grid").innerHTML = getAllSatelliteChannels().map(ch => `
         <div class="brand-card ${CURRENT_DRAFT.satelliteRightsId === ch.id ? 'selected' : ''}" onclick="selectSatelliteRights('${ch.id}')">
           <img src="${ch.logo}" class="brand-logo-img" alt="${ch.name}">
           <div class="brand-name">${ch.name}</div>
@@ -3791,6 +4167,7 @@
     }
 
     function calculateMusicAdvance(lbl, ignoreOverride) {
+      if (lbl.isOwnedVertical || lbl.id === "custom_music") return 0;
       if (!ignoreOverride && AUCTION_OVERRIDES.music[lbl.id]) return AUCTION_OVERRIDES.music[lbl.id];
       if (CURRENT_DRAFT.songCount === 0) return 0;
       const comp = REAL_COMPOSERS.find(c => c.id === (CURRENT_DRAFT.composerDeal ? CURRENT_DRAFT.composerDeal.id : null));
@@ -3806,6 +4183,7 @@
     }
 
     function calculateSatelliteAdvance(ch, ignoreOverride) {
+      if (ch.isOwnedVertical || ch.id === "custom_satellite") return 0;
       if (!ignoreOverride && AUCTION_OVERRIDES.satellite[ch.id]) return AUCTION_OVERRIDES.satellite[ch.id];
       return Math.round(ch.baseAdvance * (Math.max(10, getCastStarPower()) / 80) * ch.mult * getFranchiseFameMultiplier());
     }
@@ -3838,7 +4216,7 @@
       let cost = 45000000 + getDurationSpec(CURRENT_DRAFT.duration).cost;
       cost += CURRENT_DRAFT.scriptQuality === "masterpiece" ? 50000000 : (CURRENT_DRAFT.scriptQuality === "tight" ? 15000000 : 2500000);
       cost += CURRENT_DRAFT.setScale === "vfxgrand" ? 350000000 : (CURRENT_DRAFT.setScale === "grandcity" ? 180000000 : (CURRENT_DRAFT.setScale === "filmcity" ? 60000000 : (CURRENT_DRAFT.setScale === "real" ? 20000000 : 5000000)));
-      cost += CURRENT_DRAFT.vfxQuality === "dneg" ? 650000000 : (CURRENT_DRAFT.vfxQuality === "redchillies" ? 350000000 : (CURRENT_DRAFT.vfxQuality === "nyvfx" ? 150000000 : (CURRENT_DRAFT.vfxQuality === "primefocus" ? 60000000 : 2000000)));
+      cost += CURRENT_DRAFT.vfxQuality === "custom_vfx" ? 0 : (CURRENT_DRAFT.vfxQuality === "dneg" ? 650000000 : (CURRENT_DRAFT.vfxQuality === "redchillies" ? 350000000 : (CURRENT_DRAFT.vfxQuality === "nyvfx" ? 150000000 : (CURRENT_DRAFT.vfxQuality === "primefocus" ? 60000000 : 2000000))));
       CURRENT_DRAFT.locations.forEach(locEntry => { const locObj = SHOOTING_LOCATIONS.find(l => l.id === locEntry.id); if (locObj) cost += calculateLocationEntryCost(locObj, locEntry.scope); });
       CURRENT_DRAFT.cast.forEach(c => { cost += (c.dealFee || 0); });
       if (CURRENT_DRAFT.directorDeal) cost += (CURRENT_DRAFT.directorDeal.dealFee || 0);
@@ -4107,7 +4485,7 @@
       const comp = REAL_COMPOSERS.find(c => c.id === (CURRENT_DRAFT.composerDeal ? CURRENT_DRAFT.composerDeal.id : null));
       let locBonus = 0;
       CURRENT_DRAFT.locations.forEach(l => { const obj = SHOOTING_LOCATIONS.find(x => x.id === l.id); if (obj) locBonus += Math.round(obj.appeal * 0.25); });
-      const vfxB = { dneg: 8, redchillies: 6, nyvfx: 4, primefocus: 2, none: 0 }[CURRENT_DRAFT.vfxQuality] || 0;
+      const vfxB = CURRENT_DRAFT.vfxQuality === "custom_vfx" ? Math.round(((GAME_STATE.verticals && GAME_STATE.verticals.vfx ? GAME_STATE.verticals.vfx.rating : 0) || 0) * 0.12) : ({ dneg: 8, redchillies: 6, nyvfx: 4, primefocus: 2, none: 0 }[CURRENT_DRAFT.vfxQuality] || 0);
       const setB = { vfxgrand: 6, grandcity: 4, filmcity: 3, real: 2, minimal: 0 }[CURRENT_DRAFT.setScale] || 0;
       const scriptS = CURRENT_DRAFT.scriptQuality === 'masterpiece' ? 95 : (CURRENT_DRAFT.scriptQuality === 'masala' ? 55 : 75);
       return Math.min(99, Math.max(35, Math.round(((dir ? dir.skill : 50) * 0.30) + (getCastStarPower() * 0.30) + (scriptS * 0.20) + ((comp ? comp.skill : 50) * 0.10)) + (CURRENT_DRAFT.lyricsTier === 'legend' ? 5 : (CURRENT_DRAFT.lyricsTier === 'poetic' ? 2 : 0)) + vfxB + setB + Math.min(8, locBonus)));
@@ -4949,10 +5327,10 @@
       })();
     }
 
-    function saveState() { try { localStorage.setItem("bollywood_tycoon_v113g", JSON.stringify(GAME_STATE)); } catch (e) {} }
+    function saveState() { try { localStorage.setItem("bollywood_tycoon_v115a", JSON.stringify(GAME_STATE)); } catch (e) {} }
     function loadSaveState() {
       try {
-        const raw = localStorage.getItem("bollywood_tycoon_v113g") || localStorage.getItem("bollywood_tycoon_v113f") || localStorage.getItem("bollywood_tycoon_v113e") || localStorage.getItem("bollywood_tycoon_v113d") || localStorage.getItem("bollywood_tycoon_v113a");
+        const raw = localStorage.getItem("bollywood_tycoon_v115a") || localStorage.getItem("bollywood_tycoon_v113h") || localStorage.getItem("bollywood_tycoon_v113g") || localStorage.getItem("bollywood_tycoon_v113f") || localStorage.getItem("bollywood_tycoon_v113e") || localStorage.getItem("bollywood_tycoon_v113d") || localStorage.getItem("bollywood_tycoon_v113a");
         if (raw) GAME_STATE = { ...GAME_STATE, ...JSON.parse(raw) };
       } catch (e) {}
     }
