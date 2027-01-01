@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Bollywood Cinema v1.25 — Studio Tycoon</title>
+  <title>Bollywood Cinema v1.50 — Studio Tycoon</title>
 
   <link rel="icon" type="image/jpeg" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
   <link rel="apple-touch-icon" href="https://img.magnific.com/free-vector/realistic-bollywood-cinema-sign-illustration_23-2148470397.jpg?semt=ais_hybrid&w=740&q=80">
@@ -15,7 +15,7 @@
 
   <style>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.25 — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
+       BOLLYWOOD CINEMA v1.50 — STABLE 120HZ MODERN SURFACE & DEPTH SYSTEM
        ========================================================================= */
     :root {
       --bg-base: #0b0c10;
@@ -2100,8 +2100,8 @@
     <div class="modal-window">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
         <div>
-          <span class="step-badge" style="margin-bottom:4px;">Version 1.25</span>
-          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.25</h3>
+          <span class="step-badge" style="margin-bottom:4px;">Version 1.50</span>
+          <h3 style="font-family:var(--font-display); font-weight:800; color:var(--gold-bright); font-size:1.18rem;">What's New in 1.50</h3>
         </div>
         <button class="btn-outline" style="padding:3px 8px;" onclick="closeWhatsNewModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -2111,7 +2111,7 @@
           Composers and playback singers—including custom ones you launch—now gain Melody/Vocals skill and higher market fees after hits (and drop slightly after flops), matching actors and directors.
         </li>
         <li class="whats-new-item">
-          <strong>2. Version 1.25 Save Compatibility</strong>
+          <strong>2. Version 1.50 Save Compatibility</strong>
           Fully compatible with your previous v1.16(a), v1.15(a), and v1.13 saves.
         </li>
       </ul>
@@ -2410,7 +2410,7 @@
 
   <script>
     /* =========================================================================
-       BOLLYWOOD CINEMA v1.25 — STABLE TYCOON ENGINE
+       BOLLYWOOD CINEMA v1.50 — STABLE TYCOON ENGINE
        ========================================================================= */
 
     let CARRIED_OVER_CAPITAL = null;
@@ -3233,7 +3233,12 @@
       }
       ["vfx", "music", "satellite"].forEach(k => {
         if (!GAME_STATE.verticals[k]) {
-          GAME_STATE.verticals[k] = { owned: false, name: "", logo: "", rating: 0, invested: 0 };
+          GAME_STATE.verticals[k] = { owned: false, name: "", logo: "", rating: 0, invested: 0, publicOpen: false, marketFee: 50000000, contractsCount: 0, totalAmount: 0 };
+        } else {
+          if (GAME_STATE.verticals[k].publicOpen === undefined) GAME_STATE.verticals[k].publicOpen = false;
+          if (!GAME_STATE.verticals[k].marketFee) GAME_STATE.verticals[k].marketFee = 50000000;
+          if (!GAME_STATE.verticals[k].contractsCount) GAME_STATE.verticals[k].contractsCount = 0;
+          if (!GAME_STATE.verticals[k].totalAmount) GAME_STATE.verticals[k].totalAmount = 0;
         }
       });
     }
@@ -3381,6 +3386,14 @@
       triggerConfetti();
     }
 
+    function updateVerticalCustomWords(type) {
+      const inp = document.getElementById("v-custom-inv-" + type);
+      const out = document.getElementById("v-custom-words-" + type);
+      if (!inp || !out) return;
+      const cr = parseFloat(inp.value);
+      out.innerText = isNaN(cr) || cr <= 0 ? "" : croresToWords(cr);
+    }
+
     function investInVertical(type, amountRupees) {
       ensureVerticalsState();
       const v = GAME_STATE.verticals[type];
@@ -3392,15 +3405,14 @@
       GAME_STATE.cash -= amountRupees;
       v.invested = (v.invested || 0) + amountRupees;
       const prevRating = v.rating || 0;
-      const newRating = Math.min(100, Math.floor((v.invested - 950000000) / 1000000000));
       const baseCost = type === "vfx" ? 950000000 : (type === "music" ? 900000000 : 1000000000);
       v.rating = Math.min(100, Math.max(0, Math.floor((v.invested - baseCost) / 1000000000)));
       saveState();
       renderAll();
       if (v.rating > prevRating) {
-        showToast(`${v.name} rating increased to ${v.rating}%!`, "success");
+        showToast(`${v.name} Pop: ${v.rating}!`, "success");
       } else {
-        showToast(`Invested ${formatINR(amountRupees)} in ${v.name}. Pop: ${v.rating}`, "info");
+        showToast(`${type === 'vfx' ? 'Invested' : 'Refilled'} ${formatINR(amountRupees)}`, "info");
       }
     }
 
@@ -3410,6 +3422,33 @@
       if (isNaN(cr) || cr <= 0) { showToast("Enter valid Crores!", "error"); return; }
       investInVertical(type, Math.round(cr * 10000000));
       if (inp) inp.value = "";
+      updateVerticalCustomWords(type);
+    }
+
+    function setVerticalMarketFee(type, rawVal) {
+      ensureVerticalsState();
+      const v = GAME_STATE.verticals[type];
+      if (!v || !v.owned || !v.publicOpen) return;
+      const cr = parseFloat(rawVal);
+      if (isNaN(cr) || cr < 0) return;
+      v.marketFee = Math.round(cr * 10000000);
+      saveState();
+      const subtitle = document.getElementById("v-mode-sub-" + type);
+      if (subtitle) subtitle.innerText = `Listed Globally • ${formatINR(v.marketFee)}`;
+    }
+
+    function togglePublicVertical(type) {
+      ensureVerticalsState();
+      const v = GAME_STATE.verticals[type];
+      if (!v || !v.owned) return;
+      v.publicOpen = !v.publicOpen;
+      if (v.publicOpen) {
+        showToast(`${v.name}: Listed Globally`, "success");
+      } else {
+        showToast(`${v.name}: Personal Use`, "info");
+      }
+      saveState();
+      renderVerticalsTab();
     }
 
     function renderVerticalsTab() {
@@ -3466,39 +3505,38 @@
                 : `<div class="vertical-icon-badge"><i class="fa-solid ${d.icon}"></i></div>`
               }
               <div style="flex:1; min-width:0;">
-                <div style="font-weight:800; font-size:0.96rem; color:var(--gold-bright); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${v.name}</div>
-                <div style="font-size:0.7rem; color:var(--text-muted);">${d.title} • Active</div>
+                <div style="font-weight:800; font-size:0.94rem; color:var(--gold-bright); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${v.name}</div>
+                <div id="v-mode-sub-${d.type}" style="font-size:0.68rem; color:var(--text-muted);">${v.publicOpen ? (d.type === 'vfx' ? `Listed Globally • ${formatINR(v.marketFee || 50000000)}` : 'Listed Globally') : 'Personal Use'}</div>
               </div>
+              <button type="button" class="btn-outline" style="padding:5px 8px; font-size:0.74rem;" title="${v.publicOpen ? 'Listed Globally (Tap for Personal Use)' : 'Personal Use (Tap to List Globally)'}" onclick="togglePublicVertical('${d.type}')">
+                <i class="fa-solid ${v.publicOpen ? 'fa-globe' : 'fa-lock'}"></i>
+              </button>
             </div>
+            ${d.type === 'vfx' ? `
+            <div style="display:flex; align-items:center; gap:6px; margin-top:2px;">
+              <span style="font-size:0.66rem; font-weight:700; color:var(--text-muted); white-space:nowrap;">Market Fee (Cr):</span>
+              <input type="number" id="v-market-fee-${d.type}" class="input-field" value="${Math.round((v.marketFee || 50000000) / 10000000)}" min="0" ${v.publicOpen ? '' : 'disabled'} oninput="setVerticalMarketFee('${d.type}', this.value)" style="margin-bottom:0; flex:1; padding:5px 8px; font-size:0.72rem; ${v.publicOpen ? '' : 'opacity:0.55; cursor:not-allowed;'}">
+            </div>` : ''}
             <div class="vertical-stat-row">
-              <div><div class="vertical-stat-lbl">Popularity</div><div class="vertical-stat-val">${getVerticalPop(d.type)} Pop</div></div>
-              <div><div class="vertical-stat-lbl">Invested</div><div class="vertical-stat-val" style="color:var(--text-main);">${formatINR(totalInv)}</div></div>
-              <div><div class="vertical-stat-lbl">Film Fee</div><div class="vertical-stat-val" style="color:var(--success);">₹0</div></div>
+              <div><div class="vertical-stat-lbl">Pop</div><div class="vertical-stat-val">${getVerticalPop(d.type)}</div></div>
+              <div><div class="vertical-stat-lbl">${d.type === 'vfx' ? 'Invested' : 'Pool'}</div><div class="vertical-stat-val" style="color:var(--text-main);">${formatINR(totalInv)}</div></div>
+              <div><div class="vertical-stat-lbl">Mode</div><div class="vertical-stat-val" style="color:${v.publicOpen ? 'var(--success)' : 'var(--gold-bright)'};">${v.publicOpen ? 'Market' : 'Own'}</div></div>
             </div>
-            <div>
-              <div style="display:flex; justify-content:space-between; font-size:0.66rem; color:var(--text-muted); margin-bottom:4px;">
-                <span>Progress to Pop ${getVerticalPop(d.type) + 1}</span>
-                <span>${progressPct}%</span>
-              </div>
-              <div class="vertical-progress-track"><div class="vertical-progress-fill" style="width:${progressPct}%;"></div></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; text-align:center; background:var(--bg-surface); border:1px solid var(--border-color-subtle); border-radius:10px; padding:6px;">
+              <div><div class="vertical-stat-lbl">Films Contract</div><div class="vertical-stat-val" style="color:var(--text-main);">${v.contractsCount || 0}</div></div>
+              <div><div class="vertical-stat-lbl">${d.type === 'vfx' ? 'Amount Earned' : 'Amount Bet'}</div><div class="vertical-stat-val" style="color:${d.type === 'vfx' ? 'var(--success)' : 'var(--warning)'};">${formatINR(v.totalAmount || 0)}</div></div>
             </div>
-            ${d.hasLogo ? `
-              <div>
-                <input type="file" id="v-logo-file-${d.type}" accept="image/*" style="display:none;" onchange="handleVerticalLogoUpload('${d.type}', event)">
-                <button class="btn-outline" style="font-size:0.7rem; width:100%; justify-content:center;" onclick="document.getElementById('v-logo-file-${d.type}').click()">
-                  <i class="fa-solid fa-camera"></i> Change Logo
-                </button>
-              </div>
-            ` : ''}
+            <div class="vertical-progress-track"><div class="vertical-progress-fill" style="width:${progressPct}%;"></div></div>
             <div class="vertical-invest-row">
-              <button class="btn-outline" style="flex:1; justify-content:center; font-size:0.72rem;" onclick="investInVertical('${d.type}', 1000000000)">+₹100 Cr</button>
-              <button class="btn-outline" style="flex:1; justify-content:center; font-size:0.72rem;" onclick="investInVertical('${d.type}', 5000000000)">+₹500 Cr</button>
-              <button class="btn-gold" style="flex:1; justify-content:center; font-size:0.72rem;" onclick="investInVertical('${d.type}', 10000000000)">+₹1000 Cr</button>
+              <button class="btn-outline" style="flex:1; justify-content:center; font-size:0.7rem;" onclick="investInVertical('${d.type}', 1000000000)">+100 Cr</button>
+              <button class="btn-outline" style="flex:1; justify-content:center; font-size:0.7rem;" onclick="investInVertical('${d.type}', 5000000000)">+500 Cr</button>
+              <button class="btn-gold" style="flex:1; justify-content:center; font-size:0.7rem;" onclick="investInVertical('${d.type}', 10000000000)">+1000 Cr</button>
             </div>
-            <div style="display:flex; gap:6px; margin-top:6px;">
-              <input type="number" id="v-custom-inv-${d.type}" class="input-field" placeholder="Custom Cr (e.g. 250)" min="1" style="margin-bottom:0; flex:1; padding:6px 8px; font-size:0.72rem;">
-              <button class="btn-outline" style="font-size:0.72rem; padding:6px 10px;" onclick="investCustomInVertical('${d.type}')">Invest</button>
+            <div style="display:flex; gap:6px; margin-top:4px;">
+              <input type="number" id="v-custom-inv-${d.type}" class="input-field" placeholder="Custom Cr" min="1" oninput="updateVerticalCustomWords('${d.type}')" style="margin-bottom:0; flex:1; padding:6px 8px; font-size:0.72rem;">
+              <button class="btn-outline" style="font-size:0.7rem; padding:6px 10px;" onclick="investCustomInVertical('${d.type}')">${d.type === 'vfx' ? 'Invest' : 'Refill'}</button>
             </div>
+            <div id="v-custom-words-${d.type}" class="loan-words-preview" style="margin:0; min-height:14px;"></div>
           </div>
         `;
       }).join('');
@@ -4771,6 +4809,7 @@
     function advanceWeek() {
       GAME_STATE.week++;
       if (GAME_STATE.debt > 0) GAME_STATE.cash -= Math.round(GAME_STATE.debt * 0.015);
+      processVerticalMarketReturns();
       processTheatreCollections();
       let releasedAny = false;
       for (let i = GAME_STATE.activeProductions.length - 1; i >= 0; i--) {
@@ -4835,6 +4874,31 @@
             GAME_STATE.rivalPop[cat][k] += (Math.random() < 0.8 ? 1 : 2);
           }
         });
+      });
+    }
+
+    function processVerticalMarketReturns() {
+      ensureVerticalsState();
+      ["vfx", "music", "satellite"].forEach(type => {
+        const v = GAME_STATE.verticals[type];
+        if (!v || !v.owned || !v.publicOpen) return;
+        const pop = Math.max(1, getVerticalPop(type));
+        // Only VFX generates direct market fee ROI; Music & Satellite are funded rights verticals
+        if (type === "vfx" && Math.random() < 0.55) {
+          const baseFee = v.marketFee || 50000000;
+          const randomPayout = Math.round(baseFee * (0.4 + Math.random() * 1.4) * (1 + pop * 0.02));
+          GAME_STATE.cash += randomPayout;
+          v.contractsCount = (v.contractsCount || 0) + 1;
+          v.totalAmount = (v.totalAmount || 0) + randomPayout;
+          addTradeNews(`[${GAME_STATE.studioName}] VFX contract earned +${formatINR(randomPayout)} (${v.name}).`);
+        }
+        // Only Music & Satellite rights verticals drain the funding pool; track contracts & amount bet
+        if (type !== "vfx") {
+          const drain = Math.round(120000000 * (0.6 + Math.random() * 0.9));
+          v.invested = Math.max(0, (v.invested || 0) - drain);
+          v.contractsCount = (v.contractsCount || 0) + 1;
+          v.totalAmount = (v.totalAmount || 0) + drain;
+        }
       });
     }
 
